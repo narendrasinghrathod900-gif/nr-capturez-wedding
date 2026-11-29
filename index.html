@@ -256,12 +256,26 @@ function build(){
   <div class="reveal-t">${orn}<p style="max-width:380px;margin:0 auto">${esc(C.invite)}</p>
   <p class="cap" style="margin-top:18px">${fmtD(w,{day:'numeric',month:'long',year:'numeric'})}</p><p class="cap" style="margin-top:22px;font-size:.62em">Scroll down to explore all wedding events</p><span class="scrollcue" aria-hidden="true"></span><span class="arrow" aria-hidden="true"></span></div>
  </div></section>
+<div class="couple">
+  <div class="person">
+    <div class="ph rv">
+      ${img(b.photo,0,'Bride',b.full)}
+    </div>
+    <h3>${esc(b.name)}</h3>
+    <small>${esc('Daughter of ' + b.parents.replace(/^Daughter of\s*/i,''))}</small>
+    <p>${esc(b.about)}</p>
+  </div>
 
- <section id="couple" class="light"><h2>The Couple</h2>${orn}<p>Two families, one beautiful beginning.</p>
-  <div class="couple">
-   <small>${esc('Daughter of ' + b.parents.replace(/^Daughter of\s*/i,''))}</small>
- <small>${esc('Son of ' + g.parents.replace(/^Son of\s*/i,''))}</small>
-  </div></section>
+  <div class="person">
+    <div class="ph rv">
+      ${img(g.photo,1,'Groom',g.full)}
+    </div>
+    <h3>${esc(g.name)}</h3>
+    <small>${esc('Son of ' + g.parents.replace(/^Son of\s*/i,''))}</small>
+    <p>${esc(g.about)}</p>
+  </div>
+</div>
+</section>
 
  <section id="countdown" class="dark"><h2>Counting the Days</h2>${orn}<p>Until we say “I do”</p>
   <div class="cd" id="cd" aria-live="off"><div><b id="cdd">00</b><span>Days</span></div><div><b id="cdh">00</b><span>Hours</span></div><div><b id="cdm">00</b><span>Minutes</span></div><div><b id="cds">00</b><span>Seconds</span></div></div>
