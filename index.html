@@ -349,7 +349,7 @@ function build(){
   <p class="cap">With love &amp; gratitude</p><h2>Thank You</h2>${orn}
   <p style="max-width:360px;margin:0 auto 16px">${esc(C.thanks)}</p>
   <p class="script" style="font-size:44px">${esc(b.name)} &amp; ${esc(g.name)}</p>
-  <p class="cap" style="margin-top:10px">${esc(C.hashtag)}</p>
+  <p class="cap" style="margin-top:10px">#${esc(b.name.replace(/\s+/g,'').replace(/[^a-zA-Z0-9]/g,''))}Weds${esc(g.name.replace(/\s+/g,'').replace(/[^a-zA-Z0-9]/g,''))}</p>
   <div class="row"><a class="btn ghost" href="#hero">Back to Top</a></div></div></section>`;
 
  const nav=[['hero','Invite'],['couple','Couple'],['countdown','Countdown'],...C.events.map(e=>[e.id,e.title]),['venue','Map'],['rsvp','RSVP'],['thanks','Thanks']];
