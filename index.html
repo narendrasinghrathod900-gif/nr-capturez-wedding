@@ -322,24 +322,25 @@ if (slug) {
     CONFIG.whatsappNumber = d.whatsapp || CONFIG.whatsappNumber;
 
 CONFIG.events = (Array.isArray(d.events) ? d.events : []).map((item, index) => {
-  const eventDate = (d.weddingDate || CONFIG.weddingDate).slice(0, 10);
+  const eventDate = item.date || (d.weddingDate || CONFIG.weddingDate).slice(0, 10);
+  const startTime = item.startTime || '18:00';
+  const endTime = item.endTime || '20:00';
 
   return {
     id: 'customer-event-' + index,
-    icon: ['🌼', '🌿', '🐎', '🪔', '💍', '🥂'][index % 6],
+    icon: item.icon || ['🌼', '🌿', '🐎', '🪔', '💍', '🥂'][index % 6],
     title: item.name || 'Wedding Event',
-    hi: item.name || '',
-    start: eventDate + 'T18:00',
-    end: eventDate + 'T20:00',
-    venue: d.weddingVenue || '',
-    address: d.weddingVenue || '',
-    dress: '',
+    hi: item.tagline || '',
+    start: eventDate + 'T' + startTime,
+    end: eventDate + 'T' + endTime,
+    venue: item.venue || d.weddingVenue || '',
+    address: item.address || item.venue || d.weddingVenue || '',
+    dress: item.dress || '',
     note: item.detail || '',
-    map: d.mapLink || '',
+    map: item.map || d.mapLink || item.address || item.venue || '',
     dark: index % 2 === 0
   };
 });
-
 CONFIG.mainVenueMap = d.mapLink || d.weddingVenue || CONFIG.mainVenueMap;
 // Load bride and groom photos
 if (d.photos?.groom) {
