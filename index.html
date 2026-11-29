@@ -259,7 +259,7 @@ function build(){
 
  <section id="couple" class="light"><h2>The Couple</h2>${orn}<p>Two families, one beautiful beginning.</p>
   <div class="couple">
-   <div class="person">${b.photo?`<div class="ph rv">${img(b.photo,0,b.name,'Photo of '+b.name)}</div>`:''}<h3>${esc(b.full)}</h3><small>${esc(b.parents)}</small><p>${esc(b.about)}</p></div>
+   <small>${esc('Daughter of ' + b.parents.replace(/^Daughter of\s*/i,''))}</small>
    <div class="person">${g.photo?`<div class="ph rv">${img(g.photo,1,g.name,'Photo of '+g.name)}</div>`:''}<h3>${esc(g.full)}</h3><small>${esc(g.parents)}</small><p>${esc(g.about)}</p></div>
   </div></section>
 
