@@ -386,7 +386,7 @@ $$('section[id]').forEach(s=>so.observe(s));
 const rf=$('#rf');
 function waLink(){const yes=rf.att.value!=='no',nm=$('#rn').value.trim(),note=$('#rm').value.trim(),evs=$$('input[name=ev]:checked').map(i=>i.value).join(', ');
  $('#evb').style.display=yes?'':'none';
- const msg=(yes?C.rsvpYes:C.rsvpNo).replace('{from}',nm?'This is '+nm+'. ':'').replace('{events}',yes&&evs?'Events: '+evs+'. ':'').replace('{note}',note?'Message: '+note:'').trim();
+ const msg=(yes?C.rsvpYes:C.rsvpNo).replace('{bride}',C.bride.name).replace('{groom}',C.groom.name).replace('{from}',nm?'This is '+nm+'. ':'').replace('{events}',yes&&evs?'Events: '+evs+'. ':'').replace('{note}',note?'Message: '+note:'').trim();
  $('#wab').href='https://wa.me/'+C.whatsappNumber+'?text='+encodeURIComponent(msg)}
 rf.addEventListener('input',waLink);rf.addEventListener('change',waLink);rf.onsubmit=e=>e.preventDefault();waLink();
 
