@@ -197,8 +197,8 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   invite:  "request the honour of your presence at the celebration of their marriage",
   weddingDate: "2027-02-12T19:30:00+05:30",     // used by the countdown
   whatsappNumber: "918955480877",               // country code + number, no + or spaces
-  rsvpYes: "Namaste! {from}Yes, I will attend the wedding celebration of Aanya & Vihaan. {events}{note}",   // {from} = guest name, if given
-  rsvpNo:  "Namaste! {from}Sorry, I cannot attend the wedding celebration of Aanya & Vihaan, but I send my love and blessings. {note}",
+  rsvpYes: "Namaste! {from}Yes, I will attend the wedding celebration of {bride} & {groom}. {events}{note}",
+rsvpNo:  "Namaste! {from}Sorry, I cannot attend the wedding celebration of {bride} & {groom}, but I send my love and blessings. {note}",
   musicVolume: 0.5,
   musicTracks: [   // add your own: { name, note, url:"https://…/song.mp3" } – leave url empty for the built-in melodies
     { name:"Shehnai Sunrise", note:"soft & traditional", url:"", scale:[261.6,293.7,329.6,392,440,523.3,440,392,329.6,293.7], gap:1.1, decay:1.6, wave:"triangle", drone:130.8 },
