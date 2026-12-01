@@ -404,13 +404,19 @@ CONFIG.events = (Array.isArray(d.events) ? d.events : []).map((item, index) => {
 });
 CONFIG.mainVenueMap = d.mapLink || d.weddingVenue || CONFIG.mainVenueMap;
 // Load bride and groom photos
-if (d.photos?.groom) {
-  const { data: groomPhoto } =
-    db.storage.from('card-photos')
-      .getPublicUrl(d.photos.groom);
 
-  CONFIG.groom.photo = groomPhoto.publicUrl;
+if (d.photos?.groom) {
+  const { data: groomPhoto, error: groomPhotoError } =
+    await db.storage.from('card-photos')
+      .createSignedUrl(d.photos.groom, 3600);
+
+  if (groomPhotoError) {
+    console.error('Groom photo error:', groomPhotoError);
+  } else if (groomPhoto?.signedUrl) {
+    CONFIG.groom.photo = groomPhoto.signedUrl;
+  }
 }
+
 
 if (d.photos?.bride) {
   const { data: bridePhoto } =
