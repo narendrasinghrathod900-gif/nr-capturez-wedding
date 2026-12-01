@@ -418,13 +418,19 @@ if (d.photos?.groom) {
 }
 
 
-if (d.photos?.bride) {
-  const { data: bridePhoto } =
-    db.storage.from('card-photos')
-      .getPublicUrl(d.photos.bride);
 
-  CONFIG.bride.photo = bridePhoto.publicUrl;
+if (d.photos?.bride) {
+  const { data: bridePhoto, error: bridePhotoError } =
+    await db.storage.from('card-photos')
+      .createSignedUrl(d.photos.bride, 3600);
+
+  if (bridePhotoError) {
+    console.error('Bride photo error:', bridePhotoError);
+  } else if (bridePhoto?.signedUrl) {
+    CONFIG.bride.photo = bridePhoto.signedUrl;
+  }
 }
+
   }
 }
 build();
