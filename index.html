@@ -370,7 +370,7 @@ if (slug) {
     console.error('Card loading error:', error);
   } else if (card && card.data) {
     const d = card.data;
-
+CONFIG.design = card.design || 'royal-maroon-gold';
     CONFIG.bride.full = d.brideName || CONFIG.bride.full;
     CONFIG.bride.name = d.brideName || CONFIG.bride.name;
     CONFIG.groom.full = d.groomName || CONFIG.groom.full;
