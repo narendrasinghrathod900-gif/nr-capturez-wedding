@@ -541,7 +541,34 @@ bookingTop.target = "_blank";
 bookingTop.className = "nr-book-top";
 bookingTop.innerText = "BOOK NOW";
 document.body.appendChild(bookingTop);
- const b=C.bride,g=C.groom,w=C.weddingDate;
+ const bookingBottom = document.createElement("a");
+bookingBottom.href = bookingLink;
+bookingBottom.target = "_blank";
+bookingBottom.rel = "noopener";
+bookingBottom.className = "nr-book-bottom";
+bookingBottom.innerText = "BOOK NOW";
+document.body.appendChild(bookingBottom);
+
+const bookingStyle = document.createElement("style");
+bookingStyle.textContent = `
+.nr-book-top,.nr-book-bottom{
+  position:fixed;
+  right:16px;
+  z-index:99999;
+  background:#b18b52;
+  color:#190d0d;
+  padding:12px 20px;
+  border-radius:30px;
+  text-decoration:none;
+  font:bold 12px Arial;
+  letter-spacing:1px;
+  box-shadow:0 3px 12px #0006;
+}
+.nr-book-top{top:70px}
+.nr-book-bottom{bottom:18px}
+`;
+document.head.appendChild(bookingStyle);
+  const b=C.bride,g=C.groom,w=C.weddingDate;
  const evSecs=C.events.map(e=>{
   const cal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title+' – '+b.name+' & '+g.name)}&dates=${e.start.replace(/[-:]/g,'')}00/${e.end.replace(/[-:]/g,'')}00&location=${encodeURIComponent(e.venue+', '+e.address)}&ctz=Asia/Kolkata`;
   return `<section id="${e.id}" class="ev ${e.dark?'dark':'light'}"><div class="frame">${corners}
