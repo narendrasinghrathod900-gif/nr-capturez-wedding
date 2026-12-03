@@ -280,7 +280,7 @@ const img=(url,i,l,alt)=>`<img src="${esc(url||ph(i,l))}" alt="${esc(alt)}" load
 const corners=`<i><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 32V10C2 5 5 2 10 2h22M8 32V14c0-4 2-6 6-6h18M14 2c0 6-4 8-8 8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></i>`.repeat(4);
 const orn=`<svg class="orn" viewBox="0 0 170 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12h54M112 12h54"/><path d="M85 3c6 4 6 14 0 18-6-4-6-14 0-18zM85 12c-8-2-14 0-20 5 8 3 15 1 20-5zM85 12c8-2 14 0 20 5-8 3-15 1-20-5z" fill="currentColor" fill-opacity=".25"/><circle cx="62" cy="12" r="2" fill="currentColor"/><circle cx="108" cy="12" r="2" fill="currentColor"/></svg>`;
 
-function build(){
+function buildRoyal(){
  const b=C.bride,g=C.groom,w=C.weddingDate;
  const evSecs=C.events.map(e=>{
   const cal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title+' – '+b.name+' & '+g.name)}&dates=${e.start.replace(/[-:]/g,'')}00/${e.end.replace(/[-:]/g,'')}00&location=${encodeURIComponent(e.venue+', '+e.address)}&ctz=Asia/Kolkata`;
