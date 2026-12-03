@@ -600,7 +600,7 @@ document.head.appendChild(bookingStyle);
     </div>
     <h3>${esc(b.name)}</h3>
     <small>${esc('Daughter of ' + b.parents.replace(/^Daughter of\s*/i,''))}</small>
-    <p>${esc(b.about)}</p>
+  ${b.caption ? `<p>${esc(b.caption)}</p>` : ''}
   </div>
 
   <div class="person">
