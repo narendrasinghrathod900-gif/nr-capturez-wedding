@@ -43,7 +43,17 @@
 </div>
 
 <p class="hint">JPG, PNG or WEBP; each photo up to 5 MB. Existing photos stay saved if you do not choose a new one.</p>
-<hr><h3>Wedding Events</h3><p class="hint">à¤¹à¤° à¤°à¤¸à¥à¤® à¤à¥ à¤²à¤¿à¤ à¤¨à¤¾à¤®, à¤¤à¤¾à¤°à¥à¤, à¤¸à¤®à¤¯, à¤à¤à¤¹, à¤®à¥à¤ª à¤à¤° à¤¬à¤¾à¤à¥ à¤à¤¾à¤¨à¤à¤¾à¤°à¥ à¤à¤²à¤ à¤­à¤°à¥à¤à¥¤ à¤à¤ª à¤à¤¿à¤¤à¤¨à¥ à¤à¤¾à¤¹à¥à¤ à¤°à¤¸à¥à¤®à¥à¤ à¤à¥à¤¡à¤¼ à¤¸à¤à¤¤à¥ à¤¹à¥à¤à¥¤</p><div id="eventList"></div><button type="button" class="secondary" onclick="addEventRow()">+ Add Wedding Event</button>
+<div class="two">
+  <div>
+    <label>Groom Photo Caption (optional)</label>
+    <input id="groomCaption" placeholder="Enter groom photo caption">
+  </div>
+  <div>
+    <label>Bride Photo Caption (optional)</label>
+    <input id="brideCaption" placeholder="Enter bride photo caption">
+  </div>
+</div>
+  <hr><h3>Wedding Events</h3><p class="hint">à¤¹à¤° à¤°à¤¸à¥à¤® à¤à¥ à¤²à¤¿à¤ à¤¨à¤¾à¤®, à¤¤à¤¾à¤°à¥à¤, à¤¸à¤®à¤¯, à¤à¤à¤¹, à¤®à¥à¤ª à¤à¤° à¤¬à¤¾à¤à¥ à¤à¤¾à¤¨à¤à¤¾à¤°à¥ à¤à¤²à¤ à¤­à¤°à¥à¤à¥¤ à¤à¤ª à¤à¤¿à¤¤à¤¨à¥ à¤à¤¾à¤¹à¥à¤ à¤°à¤¸à¥à¤®à¥à¤ à¤à¥à¤¡à¤¼ à¤¸à¤à¤¤à¥ à¤¹à¥à¤à¥¤</p><div id="eventList"></div><button type="button" class="secondary" onclick="addEventRow()">+ Add Wedding Event</button>
 <button onclick="saveCardDetails()">Save Wedding Details</button><button type="button" onclick="unlockSelectedCard()">Unlock Wedding Card</button><button type="button" onclick="publishSelectedCard()">Publish Wedding Card</button><p id="editMessage" class="status"></p>
 </section>
 </div></main>
