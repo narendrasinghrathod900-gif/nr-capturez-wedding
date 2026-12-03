@@ -569,6 +569,7 @@ bookingStyle.textContent = `
 .nr-book-bottom{bottom:18px}
 `;
 document.head.appendChild(bookingStyle);
+    }
   const b=C.bride,g=C.groom,w=C.weddingDate;
  const evSecs=C.events.map(e=>{
   const cal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title+' – '+b.name+' & '+g.name)}&dates=${e.start.replace(/[-:]/g,'')}00/${e.end.replace(/[-:]/g,'')}00&location=${encodeURIComponent(e.venue+', '+e.address)}&ctz=Asia/Kolkata`;
