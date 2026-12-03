@@ -555,7 +555,7 @@ function build(){
 }
 
     // Load wedding card data from Supabase
-const slug = new URLSearchParams(window.location.search).get('slug');
+
 
 if (slug) {
   const { data: card, error } = await db.rpc('get_public_card', {
