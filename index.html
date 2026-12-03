@@ -409,6 +409,83 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const params = new URLSearchParams(window.location.search);
 const slug = params.get('slug');
 const demo = params.get('demo');
+    const bookingNumber = "918955480877";
+
+if (!slug && !demo) {
+  document.body.className = "nr-home";
+
+  document.body.innerHTML = `
+    <div class="home">
+      <header class="home-header">
+        <div class="brand">NR <span>INVITATIONS</span></div>
+        <p>BY NR CAPTUREZ</p>
+      </header>
+
+      <section class="home-hero">
+        <p class="eyebrow">YOUR STORY, OUR DESIGN</p>
+        <h1>Make Your Wedding<br><span>Unforgettable</span></h1>
+        <p>Beautiful digital wedding invitations, made with love.</p>
+      </section>
+
+      <section class="catalog">
+        <h2>Our Wedding Cards</h2>
+        <p class="sub">Choose your favourite invitation design</p>
+
+        <div class="design-card">
+          <div class="design-preview">
+            <span>॥ श्री गणेशाय नमः ॥</span>
+            <h2>Wedding Invitation</h2>
+            <p>ROYAL MAROON & GOLD</p>
+            <div class="ornament">❧ ❖ ❧</div>
+          </div>
+          <div class="design-info">
+            <h3>Royal Maroon Gold</h3>
+            <p>A timeless royal wedding invitation design.</p>
+            <a class="view-btn" href="?demo=royal">VIEW DEMO</a>
+            <a class="book-btn" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Royal%20Maroon%20Gold%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a>
+          </div>
+        </div>
+      </section>
+
+      <footer>© NR INVITATIONS by NR CAPTUREZ</footer>
+    </div>
+  `;
+
+  document.head.insertAdjacentHTML("beforeend", `
+    <style>
+      body.nr-home{margin:0;background:#16090d;color:#f8ead0;font-family:Georgia,serif}
+      .home{min-height:100vh;background:radial-gradient(ellipse at top,#51202c,#16090d 65%);padding:24px 18px;box-sizing:border-box}
+      .home-header{text-align:center;padding:18px 0 30px;border-bottom:1px solid #9b7545}
+      .brand{font-size:27px;letter-spacing:3px;color:#e9c98c}
+      .brand span{color:#fff1d7}
+      .home-header p{font:10px Arial;letter-spacing:4px;color:#c9a66b;margin:8px 0}
+      .home-hero{text-align:center;padding:55px 8px 48px}
+      .eyebrow{font:10px Arial;letter-spacing:3px;color:#d9b77b}
+      .home-hero h1{font-size:37px;line-height:1.2;font-weight:normal}
+      .home-hero h1 span{color:#e7c17d;font-style:italic}
+      .home-hero>p:last-child{font:14px Arial;color:#d7c6b4;line-height:1.6}
+      .catalog{max-width:520px;margin:auto;text-align:center}
+      .catalog>h2{font-size:27px;font-weight:normal;color:#e8c887;margin-bottom:8px}
+      .sub{font:12px Arial;color:#cdbcae;margin-bottom:24px}
+      .design-card{background:#f4e7d1;color:#32151c;border:1px solid #b18b52;border-radius:8px;overflow:hidden;text-align:center}
+      .design-preview{margin:14px;padding:38px 12px;background:linear-gradient(145deg,#6b1728,#310b17);border:2px solid #d6b16c;color:#f6dfad;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box}
+      .design-preview span{font-size:13px}
+      .design-preview h2{font-size:29px;font-weight:normal;margin:25px 0 12px}
+      .design-preview p{font:10px Arial;letter-spacing:3px}
+      .ornament{font-size:27px;color:#dfbd7b;margin-top:12px}
+      .design-info{padding:4px 20px 24px}
+      .design-info h3{font-size:23px;margin:8px 0}
+      .design-info p{font:13px Arial;color:#6e5960}
+      .view-btn,.book-btn{display:block;text-decoration:none;padding:14px;margin:12px auto 0;max-width:260px;border-radius:3px;font:12px Arial;letter-spacing:2px}
+      .view-btn{background:#35101b;color:#f4d79e}
+      .book-btn{background:#b18b52;color:#190d0d}
+      footer{text-align:center;padding:35px 5px 15px;font:10px Arial;letter-spacing:2px;color:#c5a978}
+      @media(min-width:600px){.home-hero h1{font-size:48px}.home{padding-top:35px}}
+    </style>
+  `);
+
+  return;
+}
     const CONFIG = {
   bride: { name:"Aanya", full:"Aanya Sharma", parents:"Daughter of Mr. & Mrs. Rakesh Sharma", about:"A lover of poetry, chai and old Hindi songs, she lights up every room she walks into.", photo:"" },
   groom: { name:"Vihaan", full:"Vihaan Rathore", parents:"Son of Mr. & Mrs. Mahendra Rathore", about:"A dreamer with a quiet heart and a loud laugh, he has found his home in her.", photo:"" },
