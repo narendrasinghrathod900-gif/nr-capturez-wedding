@@ -406,7 +406,10 @@ body[data-design="ivory-gold"] #fx {
 const SUPABASE_URL = "https://erzgumxrxcbkfvwagnpj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lxTmzwIrexM_Oew2q1iI1g_i4-RaHEr";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  const CONFIG = {
+  const params = new URLSearchParams(window.location.search);
+const slug = params.get('slug');
+const demo = params.get('demo');
+    const CONFIG = {
   bride: { name:"Aanya", full:"Aanya Sharma", parents:"Daughter of Mr. & Mrs. Rakesh Sharma", about:"A lover of poetry, chai and old Hindi songs, she lights up every room she walks into.", photo:"" },
   groom: { name:"Vihaan", full:"Vihaan Rathore", parents:"Son of Mr. & Mrs. Mahendra Rathore", about:"A dreamer with a quiet heart and a loud laugh, he has found his home in her.", photo:"" },
   tagline: "Together with their families",
