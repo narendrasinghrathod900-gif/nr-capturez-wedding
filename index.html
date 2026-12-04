@@ -653,10 +653,241 @@ document.head.appendChild(bookingStyle);
  $('#eN').textContent=b.name+' & '+g.name; $('#eD').textContent=fmtD(w,{day:'numeric',month:'long',year:'numeric'}).toUpperCase();
  $('#seal').textContent=b.name[0]+'&'+g.name[0];
 }
-    function buildIvory(){
-  buildRoyal();
-}
-/* DESIGN SYSTEM */
+   function buildIvory(){
+  const safe = v => esc(String(v || ''));
+  const bride = C.bride || C.brideName || 'Bride';
+  const groom = C.groom || C.groomName || 'Groom';
+  const events = Array.isArray(C.events) ? C.events : [];
+  const photos = Array.isArray(C.photos) ? C.photos : [];
+  const dateText = C.date ? fmtD(C.date) : '';
+  const venue = C.venue || 'Wedding Venue';
+  const mapUrl = C.map ? gmaps(C.map) : '';
+
+  const eventPages = events.map((e,i) => `
+    <section class="ivory-page ivory-event-detail" id="ivory-event-${i}">
+      <div class="ivory-content">
+        <button class="ivory-back" onclick="document.getElementById('ivory-events').scrollIntoView({behavior:'smooth'})">← Back to Events</button>
+        <div class="ivory-small">CELEBRATION ${i+1}</div>
+        <div class="ivory-ornament">❖</div>
+        <h2>${safe(e.name || 'Wedding Celebration')}</h2>
+        <p class="ivory-tagline">${safe(e.tagline || '')}</p>
+        <div class="ivory-detail-box">
+          <p>📅 ${safe(e.date || '')}</p>
+          <p>🕰 ${safe(e.start || e.time || '')}</p>
+          <p>📍 ${safe(e.venue || venue)}</p>
+          ${e.address ? `<p>${safe(e.address)}</p>` : ''}
+          ${e.dressCode ? `<p>Dress Code: ${safe(e.dressCode)}</p>` : ''}
+          ${e.description ? `<p>${safe(e.description)}</p>` : ''}
+        </div>
+        <div class="ivory-ornament">✧ ❖ ✧</div>
+      </div>
+    </section>
+  `).join('');
+
+  const eventCards = events.map((e,i) => `
+    <button class="ivory-round-event" data-event="${i}">
+      <span>✿</span>
+      <strong>${safe(e.name || 'Celebration')}</strong>
+      <small>${safe(e.date || 'Tap to view')}</small>
+    </button>
+  `).join('');
+
+  const gallery = photos.length ? `
+    <section class="ivory-page" id="ivory-gallery">
+      <div class="ivory-content">
+        <div class="ivory-small">OUR MEMORIES</div>
+        <h2>Beautiful Moments</h2>
+        <div class="ivory-gallery">
+          ${photos.map(p => {
+            const src = typeof p === 'string' ? p : (p.url || p.path || '');
+            return src ? `<img class="rv" src="${safe(src)}" alt="Wedding memory">` : '';
+          }).join('')}
+        </div>
+      </div>
+    </section>
+  ` : '';
+
+  const booking = !slug ? `
+    <a class="ivory-book" href="https://wa.me/${bookingNumber}?text=${encodeURIComponent('Hello NR INVITATIONS, I want to book the Ivory & Gold Royal Luxury Wedding Card.')}">BOOK THIS DESIGN</a>
+  ` : '';
+
+  document.getElementById('app').innerHTML = `
+    <div class="ivory-shell">
+      <section class="ivory-page" id="hero">
+        <div class="ivory-content ivory-cover">
+          <div class="ivory-small">NR INVITATIONS PRESENTS</div>
+          <div class="ivory-ornament">✧ ❖ ✧</div>
+          <p class="ivory-kicker">A ROYAL CELEBRATION OF LOVE</p>
+          <h1>${safe(bride)} <span>&</span> ${safe(groom)}</h1>
+          <div class="ivory-ornament">❖</div>
+          <p>${safe(dateText)}</p>
+          <p class="ivory-venue">${safe(venue)}</p>
+          <button class="ivory-round-main" id="ivory-unfold">
+            <span>✧</span>
+            <strong>Open Invitation</strong>
+            <small>Tap to unfold</small>
+          </button>
+          <div class="ivory-unfolded" id="ivory-main-paper">
+            <h2>Wedding Invitation</h2>
+            <p>With the blessings of our elders and the love of our family,</p>
+            <p>we invite you to celebrate the wedding of</p>
+            <h2>${safe(bride)} & ${safe(groom)}</h2>
+            <p>${safe(dateText)}</p>
+            <p>${safe(venue)}</p>
+            <div class="ivory-ornament">✧ ❖ ✧</div>
+          </div>
+          ${booking}
+        </div>
+      </section>
+
+      <section class="ivory-page" id="couple">
+        <div class="ivory-content">
+          <div class="ivory-small">TOGETHER FOREVER</div>
+          <h2>A Beautiful Beginning</h2>
+          <h1>${safe(bride)} <span>&</span> ${safe(groom)}</h1>
+          <p>Two hearts, one beautiful journey.</p>
+          <div class="ivory-ornament">✧ ❖ ✧</div>
+        </div>
+      </section>
+
+      <section class="ivory-page" id="countdown">
+        <div class="ivory-content">
+          <div class="ivory-small">THE BIG DAY</div>
+          <h2>Counting Every Moment</h2>
+          <div class="ivory-countdown">
+            <div><strong id="cdd">00</strong><small>Days</small></div>
+            <div><strong id="cdh">00</strong><small>Hours</small></div>
+            <div><strong id="cdm">00</strong><small>Minutes</small></div>
+            <div><strong id="cds">00</strong><small>Seconds</small></div>
+          </div>
+          <p id="cdmsg">The celebration is coming soon</p>
+          <span id="cd" hidden></span>
+        </div>
+      </section>
+
+      <section class="ivory-page" id="ivory-events">
+        <div class="ivory-content">
+          <div class="ivory-small">THE WEDDING FESTIVITIES</div>
+          <h2>Our Celebrations</h2>
+          <p>Tap each folded invitation to discover the celebration.</p>
+          <div class="ivory-event-grid">${eventCards || '<p>Celebrations will be announced soon.</p>'}</div>
+        </div>
+      </section>
+
+      ${eventPages}
+
+      <section class="ivory-page" id="venue">
+        <div class="ivory-content">
+          <div class="ivory-small">JOIN US</div>
+          <h2>The Wedding Venue</h2>
+          <div class="ivory-ornament">✧ ❖ ✧</div>
+          <h3>${safe(venue)}</h3>
+          <p>${safe(C.address || '')}</p>
+          ${mapUrl ? `<a class="ivory-book" href="${safe(mapUrl)}" target="_blank" rel="noopener">OPEN MAP</a>` : ''}
+        </div>
+      </section>
+
+      ${gallery}
+
+      <section class="ivory-page" id="rsvp">
+        <div class="ivory-content">
+          <div class="ivory-small">YOUR PRESENCE IS OUR GIFT</div>
+          <h2>Kindly Respond</h2>
+          <form id="rf" class="ivory-rsvp">
+            <input id="rn" name="name" placeholder="Your Name" required>
+            <input id="rm" name="message" placeholder="Your Message (Optional)">
+            <select name="ev" id="evb">
+              <option value="Wedding">Wedding</option>
+              ${events.map(e => `<option value="${safe(e.name)}">${safe(e.name)}</option>`).join('')}
+            </select>
+            <label><input type="radio" name="att" value="Yes" checked> Joyfully Accept</label>
+            <label><input type="radio" name="att" value="No"> Regretfully Decline</label>
+            <button class="ivory-book" type="submit">SEND RSVP ON WHATSAPP</button>
+          </form>
+          <a id="wab" hidden></a>
+          ${booking}
+        </div>
+      </section>
+
+      <section class="ivory-page" id="thanks">
+        <div class="ivory-content">
+          <div class="ivory-ornament">✧ ❖ ✧</div>
+          <h2>Thank You</h2>
+          <p>We look forward to celebrating with you.</p>
+          <h3>${safe(bride)} & ${safe(groom)}</h3>
+          ${booking}
+          <p class="ivory-brand">NR INVITATIONS by NR CAPTUREZ</p>
+        </div>
+      </section>
+    </div>
+  `;
+
+  document.getElementById('nav').innerHTML = `
+    <a href="#hero">Home</a>
+    <a href="#countdown">Countdown</a>
+    <a href="#ivory-events">Events</a>
+    <a href="#venue">Venue</a>
+    <a href="#rsvp">RSVP</a>
+  `;
+
+  document.getElementById('ivory-unfold').addEventListener('click', () => {
+    document.getElementById('ivory-main-paper').classList.toggle('show');
+  });
+
+  document.querySelectorAll('.ivory-round-event').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById('ivory-event-' + btn.dataset.event);
+      if (target) target.scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  const style = document.createElement('style');
+  style.id = 'ivory-layout-style';
+  style.textContent = `
+    body[data-design="ivory-gold"]{background:#f8f1e4;color:#55452f}
+    body[data-design="ivory-gold"] #app{overflow-x:hidden}
+    body[data-design="ivory-gold"] .ivory-shell{font-family:Georgia,serif}
+    body[data-design="ivory-gold"] .ivory-page{min-height:90vh;padding:70px 20px;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#fffdf7,#f1e5ce);border-bottom:1px solid #d6bd88;scroll-margin-top:25px}
+    body[data-design="ivory-gold"] .ivory-content{width:100%;max-width:680px;margin:auto}
+    body[data-design="ivory-gold"] .ivory-small{letter-spacing:4px;font-size:11px;color:#9c7a3e;margin-bottom:22px}
+    body[data-design="ivory-gold"] .ivory-kicker{letter-spacing:3px;font-size:12px}
+    body[data-design="ivory-gold"] h1{font-size:clamp(34px,8vw,62px);color:#80602b;line-height:1.2}
+    body[data-design="ivory-gold"] h1 span{color:#c29a50;font-style:italic}
+    body[data-design="ivory-gold"] h2{font-size:32px;color:#8c6a32}
+    body[data-design="ivory-gold"] .ivory-ornament{color:#bd984f;font-size:28px;margin:24px}
+    body[data-design="ivory-gold"] .ivory-venue{font-size:18px}
+    body[data-design="ivory-gold"] .ivory-round-main{width:220px;height:220px;border-radius:50%;border:3px double #b18a42;background:radial-gradient(#fffdf7,#e8d7b2);color:#745526;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:35px auto;box-shadow:0 10px 35px #8b6b3333}
+    body[data-design="ivory-gold"] .ivory-round-main span{font-size:30px}
+    body[data-design="ivory-gold"] .ivory-round-main strong{font-size:19px}
+    body[data-design="ivory-gold"] .ivory-round-main small{margin-top:8px}
+    body[data-design="ivory-gold"] .ivory-unfolded{display:none;background:#fffdf7;border:3px double #b18a42;padding:35px 22px;margin:20px auto;max-width:550px;box-shadow:0 12px 35px #80602b22}
+    body[data-design="ivory-gold"] .ivory-unfolded.show{display:block;animation:ivoryOpen .8s ease}
+    body[data-design="ivory-gold"] .ivory-event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+    body[data-design="ivory-gold"] .ivory-round-event{aspect-ratio:1;border-radius:50%;border:3px double #b18a42;background:radial-gradient(#fffdf7,#e8d7b2);color:#745526;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:15px;box-shadow:0 7px 20px #80602b22}
+    body[data-design="ivory-gold"] .ivory-round-event span{font-size:25px}
+    body[data-design="ivory-gold"] .ivory-round-event strong{font-size:16px;margin:8px 0}
+    body[data-design="ivory-gold"] .ivory-round-event small{font-size:11px}
+    body[data-design="ivory-gold"] .ivory-detail-box{background:#fffdf7;border:1px solid #d6bd88;padding:25px;margin:25px auto;line-height:1.8}
+    body[data-design="ivory-gold"] .ivory-back{background:transparent;border:1px solid #b18a42;padding:10px 18px;color:#745526;border-radius:25px;margin-bottom:25px}
+    body[data-design="ivory-gold"] .ivory-countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    body[data-design="ivory-gold"] .ivory-countdown div{border:1px solid #c9aa6b;padding:15px;min-width:65px;background:#fffdf7}
+    body[data-design="ivory-gold"] .ivory-countdown strong,body[data-design="ivory-gold"] .ivory-countdown small{display:block}
+    body[data-design="ivory-gold"] .ivory-countdown strong{font-size:25px;color:#8c6a32}
+    body[data-design="ivory-gold"] .ivory-book{display:inline-block;background:#8c6a32;color:white;text-decoration:none;padding:13px 25px;border:1px solid #d4b66e;border-radius:3px;margin:18px 6px}
+    body[data-design="ivory-gold"] .ivory-rsvp{display:grid;gap:14px;max-width:430px;margin:25px auto;text-align:left}
+    body[data-design="ivory-gold"] .ivory-rsvp input:not([type=radio]),body[data-design="ivory-gold"] .ivory-rsvp select{padding:14px;border:1px solid #c9aa6b;background:#fffdf7;width:100%;color:#55452f}
+    body[data-design="ivory-gold"] .ivory-rsvp label{padding:5px}
+    body[data-design="ivory-gold"] .ivory-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    body[data-design="ivory-gold"] .ivory-gallery img{width:100%;border-radius:4px}
+    body[data-design="ivory-gold"] .ivory-brand{letter-spacing:2px;font-size:11px;margin-top:40px}
+    @keyframes ivoryOpen{from{transform:scale(.75) rotate(-4deg);opacity:0}to{transform:scale(1);opacity:1}}
+    @media(max-width:420px){body[data-design="ivory-gold"] .ivory-page{padding:55px 14px}body[data-design="ivory-gold"] .ivory-event-grid{gap:10px}}
+  `;
+  if (!document.getElementById('ivory-layout-style')) {
+    document.head.appendChild(style);
+  }
+} 
+    /* DESIGN SYSTEM */
 
 
 
