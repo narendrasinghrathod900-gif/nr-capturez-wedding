@@ -821,7 +821,39 @@ document.head.appendChild(bookingStyle);
       </section>
     </div>
   `;
+  const ivoryIntro = document.getElementById('intro');
 
+  if (ivoryIntro) {
+    ivoryIntro.innerHTML = `
+      <div id="hintTxt" style="color:#947337;letter-spacing:3px;text-align:center;padding:20px;">
+        A ROYAL INVITATION
+      </div>
+
+      <div id="env" style="position:relative;">
+        <div style="position:absolute;inset:12px;border:2px solid #bd984f;border-radius:8px;z-index:1;pointer-events:none;"></div>
+
+        <div style="position:absolute;top:15%;left:10%;right:10%;text-align:center;color:#947337;z-index:1;pointer-events:none;">
+          <div style="font-size:38px;">✧</div>
+          <div style="font-size:13px;letter-spacing:3px;">ROYAL PALACE</div>
+          <div style="font-size:25px;margin-top:15px;">❖</div>
+        </div>
+
+        <div id="seal" style="position:absolute;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);width:85px;height:85px;border-radius:50%;background:radial-gradient(#fff5d9,#c39b50);border:5px double #8d672b;display:flex;align-items:center;justify-content:center;color:#76521e;font-size:30px;">
+          ❖
+        </div>
+      </div>
+
+      <button id="openBtn" style="display:block;margin:25px auto;padding:15px 35px;background:#96712f;color:white;border:2px solid #d6b76e;border-radius:30px;font-size:14px;letter-spacing:2px;">
+        OPEN INVITATION
+      </button>
+
+      <div id="ivoryMantra" style="opacity:0;transition:opacity 1s ease;text-align:center;color:#8b682f;padding:20px;line-height:2;">
+        <div style="font-size:27px;">॥ श्री गणेशाय नमः ॥</div>
+        <div>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।</div>
+        <div>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</div>
+      </div>
+    `;
+  }
   document.getElementById('nav').innerHTML = `
     <a href="#hero">Home</a>
     <a href="#countdown">Countdown</a>
