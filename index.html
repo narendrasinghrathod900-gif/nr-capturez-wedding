@@ -882,6 +882,52 @@ document.head.appendChild(bookingStyle);
     body[data-design="ivory-gold"] .ivory-brand{letter-spacing:2px;font-size:11px;margin-top:40px}
     @keyframes ivoryOpen{from{transform:scale(.75) rotate(-4deg);opacity:0}to{transform:scale(1);opacity:1}}
     @media(max-width:420px){body[data-design="ivory-gold"] .ivory-page{padding:55px 14px}body[data-design="ivory-gold"] .ivory-event-grid{gap:10px}}
+      body[data-design="ivory-gold"] #intro{
+      background:linear-gradient(135deg,#fffdf5,#e9d8b4,#fffaf0);
+    }
+
+    body[data-design="ivory-gold"] #env{
+      position:relative;
+      width:min(88vw,420px);
+      height:min(65vh,520px);
+      margin:auto;
+      background:linear-gradient(90deg,#9b7738,#f7e7bd,#9b7738);
+      border:8px double #b18a42;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 15px 55px #76551e55;
+    }
+
+    body[data-design="ivory-gold"] #env:before,
+    body[data-design="ivory-gold"] #env:after{
+      content:"";
+      position:absolute;
+      top:0;
+      width:50%;
+      height:100%;
+      background:linear-gradient(90deg,#fff9e9,#e5d1a5,#fff8e5);
+      border:3px solid #b18a42;
+      transition:transform 2s ease;
+      z-index:2;
+    }
+
+    body[data-design="ivory-gold"] #env:before{
+      left:0;
+      transform-origin:left;
+    }
+
+    body[data-design="ivory-gold"] #env:after{
+      right:0;
+      transform-origin:right;
+    }
+
+    body[data-design="ivory-gold"] #intro.opened #env:before{
+      transform:perspective(800px) rotateY(-105deg);
+    }
+
+    body[data-design="ivory-gold"] #intro.opened #env:after{
+      transform:perspective(800px) rotateY(105deg);
+    }
   `;
   if (!document.getElementById('ivory-layout-style')) {
     document.head.appendChild(style);
