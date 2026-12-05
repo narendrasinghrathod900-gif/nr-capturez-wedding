@@ -654,9 +654,22 @@ document.head.appendChild(bookingStyle);
  $('#seal').textContent=b.name[0]+'&'+g.name[0];
 }
    function buildIvory(){
-  const safe = v => esc(String(v || ''));
-  const bride = C.bride || C.brideName || 'Bride';
-  const groom = C.groom || C.groomName || 'Groom';
+    const safe = v => esc(String(v || ''));
+
+  const cleanName = (v, fallback) => {
+    if (v && typeof v === 'object') {
+      const first = v.first_name || v.firstName || '';
+      const last = v.last_name || v.lastName || '';
+      v = v.name || v.full_name || v.display_name ||
+          [first, last].filter(Boolean).join(' ');
+    }
+    return (typeof v === 'string' || typeof v === 'number') && String(v).trim()
+      ? String(v)
+      : fallback;
+  };
+
+  const bride = cleanName(C.bride || C.brideName, 'Bride');
+  const groom = cleanName(C.groom || C.groomName, 'Groom');
   const events = Array.isArray(C.events) ? C.events : [];
   const photos = Array.isArray(C.photos) ? C.photos : [];
   const dateText = C.date ? fmtD(C.date) : '';
