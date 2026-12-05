@@ -1177,7 +1177,7 @@ function openInv(){
     document.body.classList.remove('lock','pre');
     document.body.classList.add('go');
     scrollTo(0,0);
-  }, isIvory ? 5200 : 2600);
+}, isIvory ? 10000 : 2600);
 }
 $('#openBtn').onclick=openInv;$('#seal').onclick=openInv;
 }
