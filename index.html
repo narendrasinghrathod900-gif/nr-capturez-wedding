@@ -670,12 +670,26 @@ document.head.appendChild(bookingStyle);
 
   const bride = cleanName(C.bride || C.brideName, 'Bride');
   const groom = cleanName(C.groom || C.groomName, 'Groom');
-  const events = Array.isArray(C.events) ? C.events : [];
-  const photos = Array.isArray(C.photos) ? C.photos : [];
-  const dateText = C.date ? fmtD(C.date) : '';
-  const venue = C.venue || 'Wedding Venue';
-  const mapUrl = C.map ? gmaps(C.map) : '';
 
+  const dateText = C.weddingDate ? fmtD(C.weddingDate) : '';
+
+  const venue = C.weddingVenue || 'Wedding Venue';
+
+  const events = Array.isArray(C.events) ? C.events.map(e => ({
+    ...e,
+    name: e.title || e.name || 'Wedding Celebration',
+    tagline: e.hi || e.tagline || '',
+    date: e.start ? fmtD(e.start) : (e.date || ''),
+    time: e.start ? fmtT(e.start) : (e.time || ''),
+    venue: e.venue || venue,
+    address: e.address || '',
+    dressCode: e.dress || e.dressCode || '',
+    description: e.note || e.description || ''
+  })) : [];
+
+  const photos = Array.isArray(C.galleryPhotos) ? C.galleryPhotos : [];
+
+  const mapUrl = C.mainVenueMap ? gmaps(C.mainVenueMap) : '';
   const eventPages = events.map((e,i) => `
     <section class="ivory-page ivory-event-detail" id="ivory-event-${i}">
       <div class="ivory-content">
