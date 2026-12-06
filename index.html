@@ -1115,13 +1115,48 @@ $$('section[id]').forEach(s=>so.observe(s));
 
 
 
-/* WhatsApp RSVP: the button is a real link, rebuilt whenever the form changes */
-const rf=$('#rf');
-function waLink(){const yes=rf.att.value!=='no',nm=$('#rn').value.trim(),note=$('#rm').value.trim(),evs=$$('input[name=ev]:checked').map(i=>i.value).join(', ');
- $('#evb').style.display=yes?'':'none';
- const msg=(yes?C.rsvpYes:C.rsvpNo).replace('{bride}',C.bride.name).replace('{groom}',C.groom.name).replace('{from}',nm?'This is '+nm+'. ':'').replace('{events}',yes&&evs?'Events: '+evs+'. ':'').replace('{note}',note?'Message: '+note:'').trim();
- $('#wab').href='https://wa.me/'+C.whatsappNumber+'?text='+encodeURIComponent(msg)}
-rf.addEventListener('input',waLink);rf.addEventListener('change',waLink);rf.onsubmit=e=>e.preventDefault();waLink();
+
+const rf = $('#rf');
+
+function waLink(){
+  const ivory = document.body.dataset.design === 'ivory-gold';
+
+  const selected = rf.querySelector('input[name="att"]:checked');
+  const yes = selected
+    ? selected.value.toLowerCase() === 'yes'
+    : true;
+
+  const nm = $('#rn').value.trim();
+  const note = $('#rm').value.trim();
+
+  const evb = $('#evb');
+  const eventName = evb ? evb.value : '';
+
+  const msg = (yes ? C.rsvpYes : C.rsvpNo)
+    .replace('{bride}', C.bride.name)
+    .replace('{groom}', C.groom.name)
+    .replace('{from}', nm ? 'This is ' + nm + '. ' : '')
+    .replace('{events}', yes && eventName ? 'Event: ' + eventName + '. ' : '')
+    .replace('{note}', note ? 'Message: ' + note : '')
+    .trim();
+
+  if (evb) evb.style.display = yes ? '' : 'none';
+
+  $('#wab').href =
+    'https://wa.me/' + C.whatsappNumber + '?text=' + encodeURIComponent(msg);
+}
+
+rf.addEventListener('input', waLink);
+rf.addEventListener('change', waLink);
+
+rf.addEventListener('submit', function(e){
+  e.preventDefault();
+  waLink();
+  window.open($('#wab').href, '_blank');
+});
+
+waLink();
+
 
 /* particles + petals (single canvas, paused when hidden) */
 const cv=$('#fx'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
