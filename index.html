@@ -374,6 +374,402 @@ body[data-design="ivory-gold"] #fx {
   opacity: .35;
 }
 
+/* ==========================================
+   NR INVITATIONS - ROYAL SAPPHIRE GOLD
+   NEW DESIGN ONLY - OLD DESIGNS UNCHANGED
+========================================== */
+
+body[data-design="royal-sapphire-gold"] {
+  --maroon: #10294d;
+  --wine: #173b68;
+  --rose: #315b87;
+  --gold: #bd9650;
+  --gold2: #f1d99e;
+  --ivory: #fffaf0;
+  --ink: #182b43;
+  background: #10294d;
+  color: #fffaf0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+body[data-design="royal-sapphire-gold"] section.dark {
+  background: linear-gradient(145deg,#244a78,#10294d 65%,#091b34);
+  color: #fffaf0;
+}
+
+body[data-design="royal-sapphire-gold"] section.light {
+  background: linear-gradient(145deg,#fffdf7,#f0e6d1);
+  color: #182b43;
+}
+
+body[data-design="royal-sapphire-gold"] h2,
+body[data-design="royal-sapphire-gold"] .script,
+body[data-design="royal-sapphire-gold"] .person h3 {
+  color: #bd9650;
+}
+
+body[data-design="royal-sapphire-gold"] .cap {
+  color: #d8b66f;
+}
+
+body[data-design="royal-sapphire-gold"] .frame {
+  border: 1px solid #bd9650;
+  background: rgba(255,250,240,.06);
+}
+
+body[data-design="royal-sapphire-gold"] .frame::before {
+  border-color: rgba(189,150,80,.45);
+}
+
+body[data-design="royal-sapphire-gold"] .btn {
+  background: linear-gradient(135deg,#f3dfad,#bd9650);
+  color: #10294d;
+  border-color: #d7b66f;
+}
+
+body[data-design="royal-sapphire-gold"] .btn.ghost {
+  background: transparent;
+  color: #f1d99e;
+}
+
+body[data-design="royal-sapphire-gold"] .cd div {
+  background: rgba(255,250,240,.08);
+  border-color: #bd9650;
+}
+
+body[data-design="royal-sapphire-gold"] .cd b {
+  color: #f1d99e;
+}
+
+body[data-design="royal-sapphire-gold"] #nav {
+  background: linear-gradient(transparent,rgba(8,25,48,.97) 45%);
+}
+
+body[data-design="royal-sapphire-gold"] #nav a {
+  background: #173b68;
+  color: #f1d99e;
+  border-color: #bd9650;
+}
+
+body[data-design="royal-sapphire-gold"] #nav a.act {
+  background: #bd9650;
+  color: #10294d;
+}
+
+body[data-design="royal-sapphire-gold"] #mus {
+  background: #173b68;
+  color: #f1d99e;
+  border-color: #bd9650;
+}
+
+body[data-design="royal-sapphire-gold"] #pl {
+  background: #10294d;
+  color: #fffaf0;
+  border-color: #bd9650;
+}
+
+body[data-design="royal-sapphire-gold"] .tk {
+  color: #fffaf0;
+  border-color: #bd9650;
+}
+
+body[data-design="royal-sapphire-gold"] label {
+  color: #e1c98f;
+}
+
+body[data-design="royal-sapphire-gold"] input[type=text],
+body[data-design="royal-sapphire-gold"] input[type=number],
+body[data-design="royal-sapphire-gold"] textarea {
+  background: rgba(255,250,240,.08);
+  color: #fffaf0;
+  border-color: #bd9650;
+}
+
+body[data-design="royal-sapphire-gold"] .opt span {
+  background: rgba(255,250,240,.08);
+  color: #fffaf0;
+  border-color: #bd9650;
+}
+
+body[data-design="royal-sapphire-gold"] .opt input:checked+span {
+  background: #bd9650;
+  color: #10294d;
+}
+
+body[data-design="royal-sapphire-gold"] .mapcard {
+  background: #fffaf0;
+  border-color: #bd9650;
+}
+
+/* ROYAL SAPPHIRE OPENING SCREEN */
+
+body[data-design="royal-sapphire-gold"] #intro.sapphire-intro {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  padding: 15px;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: center;
+  background: #10294d;
+  color: #fffaf0;
+  gap: 0;
+}
+
+.sapphire-cover {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  height: min(82vh,680px);
+  min-height: 490px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  border: 2px solid #bd9650;
+  box-shadow: 0 20px 65px #0009;
+  overflow: hidden;
+}
+
+.sapphire-side {
+  position: relative;
+  background: linear-gradient(145deg,#244a78,#10294d);
+  border: 1px solid #bd9650;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 3px;
+  color: #e6c783;
+  text-align: center;
+}
+
+.sapphire-side .sg-flower {
+  font-size: clamp(24px,7vw,42px);
+}
+
+.sapphire-side .sg-elephant {
+  font-size: clamp(30px,9vw,52px);
+}
+
+.sapphire-center {
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(145deg,#fffdf7,#f0e5d0);
+  color: #183456;
+  border-left: 2px solid #bd9650;
+  border-right: 2px solid #bd9650;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px 8px;
+}
+
+.sapphire-ganesh {
+  font-size: 43px;
+  color: #bd9650;
+  line-height: 1.3;
+}
+
+.sapphire-mantra-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(15px,4vw,20px);
+  color: #173b68;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.sapphire-mantra {
+  font-size: clamp(12px,3.2vw,16px);
+  line-height: 1.9;
+  color: #354b66;
+  padding: 0 3px;
+}
+
+.sapphire-tap {
+  margin-top: 22px;
+  padding: 12px 17px;
+  background: linear-gradient(135deg,#244a78,#10294d);
+  border: 2px solid #bd9650;
+  color: #fff0c9;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  border-radius: 4px;
+}
+
+.sapphire-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  perspective: 1100px;
+}
+
+.sapphire-gate-left,
+.sapphire-gate-right {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  border: 5px double #bd9650;
+  background:
+    radial-gradient(circle at center,#315b87 0 2%,transparent 3%),
+    linear-gradient(90deg,#0b203d,#244a78 45%,#10294d);
+  box-shadow: inset 0 0 0 7px #bd9650,
+              inset 0 0 25px #07172c;
+  transition: transform 2.4s cubic-bezier(.2,.7,.2,1);
+  backface-visibility: hidden;
+}
+
+.sapphire-gate-left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.sapphire-gate-right {
+  right: 0;
+  transform-origin: right center;
+}
+
+#intro.opened .sapphire-gate-left {
+  transform: rotateY(-110deg);
+}
+
+#intro.opened .sapphire-gate-right {
+  transform: rotateY(110deg);
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-page {
+  min-height: 90vh;
+  padding: 75px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(145deg,#fffdf7,#f0e6d1);
+  color: #182b43;
+  border-bottom: 1px solid #bd9650;
+  scroll-margin-top: 20px;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-content {
+  width: 100%;
+  max-width: 680px;
+  margin: auto;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-kicker {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #9b773c;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-heading {
+  color: #173b68;
+  font-size: clamp(30px,8vw,55px);
+  line-height: 1.2;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-gold {
+  color: #bd9650;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-photo {
+  width: min(70vw,240px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 5px double #bd9650;
+  padding: 6px;
+  background: #fffaf0;
+  box-shadow: 0 12px 35px #173b6822;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-parents {
+  color: #48566a;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-gallery-strip {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 18px 5px 25px;
+  scroll-snap-type: x mandatory;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-gallery-frame {
+  flex: 0 0 68%;
+  max-width: 260px;
+  padding: 8px;
+  border: 3px double #bd9650;
+  background: #fffaf0;
+  scroll-snap-align: center;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-gallery-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-event-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+  max-width: 650px;
+  margin: 28px auto;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-event-card {
+  min-height: 220px;
+  padding: 20px 10px;
+  border: 3px double #bd9650;
+  border-radius: 90px 90px 8px 8px;
+  background: linear-gradient(145deg,#fffdf7,#e8dcc4);
+  color: #173b68;
+  box-shadow: 0 8px 25px #173b6822;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-event-card strong,
+body[data-design="royal-sapphire-gold"] .sapphire-event-card span {
+  display: block;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-event-card span {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+body[data-design="royal-sapphire-gold"] .sapphire-detail {
+  background: #fffaf0;
+  border: 1px solid #bd9650;
+  padding: 24px;
+  margin: 20px auto;
+  line-height: 1.9;
+}
+
+@media(max-width:420px) {
+  .sapphire-cover {
+    height: min(78vh,620px);
+    min-height: 450px;
+  }
+
+  .sapphire-side .sg-elephant {
+    font-size: 27px;
+  }
+
+  body[data-design="royal-sapphire-gold"] .sapphire-event-card {
+    min-height: 190px;
+    padding: 15px 7px;
+  }
+}
+
 </style>
 </head>
 <body class="lock pre">
