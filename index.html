@@ -1945,17 +1945,22 @@ function buildSapphire() {
 function build(){
   const selectedDesign = CONFIG.design || 'royal-maroon-gold';
 
-  document.body.dataset.design =
-    selectedDesign === 'ivory-gold'
-      ? 'ivory-gold'
-      : 'royal-maroon-gold';
+  document.body.dataset.design = selectedDesign;
 
-  if (selectedDesign === 'ivory-gold') {
+  if (selectedDesign === 'royal-sapphire-gold') {
+    document.getElementById('intro').classList.add('sapphire-intro');
+    buildSapphire();
+
+  } else if (selectedDesign === 'ivory-gold') {
     buildIvory();
+
   } else {
+    document.body.dataset.design = 'royal-maroon-gold';
     buildRoyal();
   }
 }
+
+
 
     // Load wedding card data from Supabase
 
