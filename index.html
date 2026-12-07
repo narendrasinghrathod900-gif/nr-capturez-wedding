@@ -1397,6 +1397,547 @@ body[data-design="ivory-gold"] #env:after{
     document.head.appendChild(style);
   }
 } 
+    
+/* ==========================================
+   NR INVITATIONS - ROYAL SAPPHIRE GOLD
+   NEW INDEPENDENT DESIGN
+========================================== */
+
+function buildSapphire() {
+  const safe = v => esc(String(v || ''));
+
+  const bride = C.bride || {};
+  const groom = C.groom || {};
+
+  const brideName = bride.name || bride.full || 'Bride';
+  const groomName = groom.name || groom.full || 'Groom';
+
+  const brideParents = bride.parents || '';
+  const groomParents = groom.parents || '';
+
+  const weddingDate = C.weddingDate || '';
+  const venue = C.weddingVenue || 'Wedding Venue';
+
+  const dateText = weddingDate
+    ? fmtD(weddingDate, {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      })
+    : '';
+
+  const bridePhoto = bride.photo || '';
+  const groomPhoto = groom.photo || '';
+
+  const events = Array.isArray(C.events) ? C.events : [];
+
+  const photos = Array.isArray(C.galleryPhotos)
+    ? C.galleryPhotos
+    : [];
+
+  const eventDetails = events.map((e, i) => `
+    <section class="sapphire-page" id="sapphire-event-${i}">
+      <div class="sapphire-content">
+
+        <button class="ivory-back"
+          onclick="document.getElementById('sapphire-events').scrollIntoView({behavior:'smooth'})">
+          ← Back to Celebrations
+        </button>
+
+        <p class="sapphire-kicker">ROYAL CELEBRATION ${i + 1}</p>
+
+        <div class="sapphire-gold">✧ ❖ ✧</div>
+
+        <h2 class="sapphire-heading">
+          ${safe(e.title || e.name || 'Wedding Celebration')}
+        </h2>
+
+        <p>${safe(e.hi || e.tagline || '')}</p>
+
+        <div class="sapphire-detail">
+
+          <p>📅 ${safe(e.start ? fmtD(e.start) : '')}</p>
+
+          <p>🕰 ${safe(e.start ? fmtT(e.start) : '')}</p>
+
+          <p>📍 ${safe(e.venue || venue)}</p>
+
+          <p>${safe(e.address || '')}</p>
+
+          ${e.dress ? `<p>Dress Code: ${safe(e.dress)}</p>` : ''}
+
+          ${e.note ? `<p>${safe(e.note)}</p>` : ''}
+
+        </div>
+
+        <a class="ivory-book"
+          href="${safe(gmaps(e.map || e.address || e.venue || venue))}"
+          target="_blank"
+          rel="noopener">
+          OPEN EVENT MAP
+        </a>
+
+      </div>
+    </section>
+  `).join('');
+
+  const eventCards = events.map((e, i) => `
+    <button class="sapphire-event-card"
+      type="button"
+      data-sapphire-event="${i}">
+
+      <span>${safe(e.icon || '✧')}</span>
+
+      <strong>
+        ${safe(e.title || e.name || 'Wedding Celebration')}
+      </strong>
+
+      <small>
+        ${safe(e.start ? fmtD(e.start) : 'Tap to view')}
+      </small>
+
+      <small>VIEW DETAILS →</small>
+
+    </button>
+  `).join('');
+
+  const galleryStrip = photos.length ? `
+    <section class="sapphire-page" id="sapphire-gallery">
+      <div class="sapphire-content">
+
+        <p class="sapphire-kicker">OUR BEAUTIFUL MEMORIES</p>
+
+        <h2 class="sapphire-heading">Captured Moments</h2>
+
+        <div class="sapphire-gallery-strip">
+
+          ${photos.map((p, i) => {
+            const src = typeof p === 'string'
+              ? p
+              : (p.url || p.path || '');
+
+            return src ? `
+              <div class="sapphire-gallery-frame">
+                <img src="${safe(src)}"
+                  alt="Wedding memory ${i + 1}"
+                  loading="lazy">
+              </div>
+            ` : '';
+          }).join('')}
+
+        </div>
+
+      </div>
+    </section>
+  ` : '';
+
+  const booking = !slug ? `
+    <a class="ivory-book"
+      href="https://wa.me/${bookingNumber}?text=${encodeURIComponent('Namaste NR INVITATIONS, mujhe Royal Sapphire Gold Wedding Card book karna hai.')}"
+      target="_blank"
+      rel="noopener">
+      BOOK THIS DESIGN
+    </a>
+  ` : '';
+
+  document.getElementById('app').innerHTML = `
+
+    <div class="sapphire-shell">
+
+      <!-- COUPLE INTRODUCTION -->
+
+      <section class="sapphire-page" id="hero">
+        <div class="sapphire-content">
+
+          <p class="sapphire-kicker">
+            WITH THE BLESSINGS OF OUR FAMILIES
+          </p>
+
+          <div class="sapphire-gold">✧ ❖ ✧</div>
+
+          <h1 class="sapphire-heading">
+            ${safe(brideName)}
+            <span class="sapphire-gold">&</span>
+            ${safe(groomName)}
+          </h1>
+
+          <p>${safe(dateText)}</p>
+
+          <p>${safe(venue)}</p>
+
+          <div class="sapphire-gold">❖</div>
+
+          <p>Two hearts, one beautiful journey.</p>
+
+        </div>
+      </section>
+
+      <!-- BRIDE AND GROOM PHOTOS -->
+
+      <section class="sapphire-page" id="couple">
+        <div class="sapphire-content">
+
+          <p class="sapphire-kicker">THE BRIDE & THE GROOM</p>
+
+          <h2 class="sapphire-heading">Introducing The Couple</h2>
+
+          <div class="couple">
+
+            <div class="person">
+
+              <img class="sapphire-photo"
+                src="${safe(bridePhoto || ph(0, 'Bride'))}"
+                alt="Bride">
+
+              <h3>${safe(brideName)}</h3>
+
+              <p class="sapphire-parents">
+                ${safe(brideParents)}
+              </p>
+
+              ${bride.caption
+                ? `<p>${safe(bride.caption)}</p>`
+                : ''}
+
+            </div>
+
+            <div class="person">
+
+              <img class="sapphire-photo"
+                src="${safe(groomPhoto || ph(1, 'Groom'))}"
+                alt="Groom">
+
+              <h3>${safe(groomName)}</h3>
+
+              <p class="sapphire-parents">
+                ${safe(groomParents)}
+              </p>
+
+              ${groom.caption
+                ? `<p>${safe(groom.caption)}</p>`
+                : ''}
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- COUNTDOWN -->
+
+      <section class="sapphire-page" id="countdown">
+        <div class="sapphire-content">
+
+          <p class="sapphire-kicker">THE BIG DAY IS COMING</p>
+
+          <h2 class="sapphire-heading">
+            Counting Every Moment
+          </h2>
+
+          <div class="ivory-countdown">
+
+            <div>
+              <strong id="cdd">00</strong>
+              <small>Days</small>
+            </div>
+
+            <div>
+              <strong id="cdh">00</strong>
+              <small>Hours</small>
+            </div>
+
+            <div>
+              <strong id="cdm">00</strong>
+              <small>Minutes</small>
+            </div>
+
+            <div>
+              <strong id="cds">00</strong>
+              <small>Seconds</small>
+            </div>
+
+          </div>
+
+          <p id="cdmsg">The celebration is coming soon</p>
+
+        </div>
+      </section>
+
+      <!-- ROYAL WEDDING INTRODUCTION -->
+
+      <section class="sapphire-page" id="sapphire-royal">
+        <div class="sapphire-content">
+
+          <p class="sapphire-kicker">
+            A ROYAL CELEBRATION
+          </p>
+
+          <h2 class="sapphire-heading">
+            A Celebration of Love
+          </h2>
+
+          <div class="sapphire-gold">✧ ❖ ✧</div>
+
+          <p>
+            With the blessings of our elders,
+            we invite you to join us in celebrating
+            this beautiful beginning.
+          </p>
+
+          <div class="sapphire-gold">
+            ♛
+          </div>
+
+          <p>
+            ${safe(brideName)} & ${safe(groomName)}
+          </p>
+
+        </div>
+      </section>
+
+      <!-- HORIZONTAL PHOTO STRIP -->
+
+      ${galleryStrip}
+
+      <!-- WEDDING EVENTS -->
+
+      <section class="sapphire-page" id="sapphire-events">
+        <div class="sapphire-content">
+
+          <p class="sapphire-kicker">
+            THE WEDDING FESTIVITIES
+          </p>
+
+          <h2 class="sapphire-heading">
+            Our Celebrations
+          </h2>
+
+          <p>
+            Tap each royal invitation to view event details.
+          </p>
+
+          <div class="sapphire-event-grid">
+            ${eventCards || '<p>Wedding celebrations will be announced soon.</p>'}
+          </div>
+
+        </div>
+      </section>
+
+      ${eventDetails}
+
+      <!-- VENUE -->
+
+      <section class="sapphire-page" id="venue">
+        <div class="sapphire-content">
+
+          <p class="sapphire-kicker">JOIN US</p>
+
+          <h2 class="sapphire-heading">
+            The Wedding Venue
+          </h2>
+
+          <div class="sapphire-gold">✧ ❖ ✧</div>
+
+          <h3>${safe(venue)}</h3>
+
+          <p>${safe(C.address || '')}</p>
+
+          <a class="ivory-book"
+            href="${safe(gmaps(C.mainVenueMap || venue))}"
+            target="_blank"
+            rel="noopener">
+            OPEN GOOGLE MAPS
+          </a>
+
+        </div>
+      </section>
+
+      <!-- RSVP -->
+
+      <section class="sapphire-page" id="rsvp">
+        <div class="sapphire-content">
+
+          <p class="sapphire-kicker">
+            YOUR PRESENCE IS OUR GIFT
+          </p>
+
+          <h2 class="sapphire-heading">
+            Kindly Respond
+          </h2>
+
+          <form id="rf" class="ivory-rsvp">
+
+            <input id="rn"
+              name="name"
+              placeholder="Your Name"
+              required>
+
+            <select id="evb" name="ev">
+              <option value="Wedding">Wedding</option>
+              ${events.map(e => `
+                <option value="${safe(e.title || e.name)}">
+                  ${safe(e.title || e.name)}
+                </option>
+              `).join('')}
+            </select>
+
+            <label>
+              <input type="radio" name="att" value="Yes" checked>
+              Joyfully Accept
+            </label>
+
+            <label>
+              <input type="radio" name="att" value="No">
+              Regretfully Decline
+            </label>
+
+            <input id="rm"
+              name="message"
+              placeholder="Your Message (Optional)">
+
+            <button class="ivory-book" type="submit">
+              SEND RSVP ON WHATSAPP
+            </button>
+
+          </form>
+
+          <a id="wab" hidden></a>
+
+        </div>
+      </section>
+
+      <!-- THANK YOU -->
+
+      <section class="sapphire-page" id="thanks">
+        <div class="sapphire-content">
+
+          <div class="sapphire-gold">✧ ❖ ✧</div>
+
+          <p class="sapphire-kicker">
+            WITH LOVE & GRATITUDE
+          </p>
+
+          <h2 class="sapphire-heading">
+            Thank You
+          </h2>
+
+          <p>
+            ${safe(C.thanks)}
+          </p>
+
+          <h3>
+            ${safe(brideName)} & ${safe(groomName)}
+          </h3>
+
+          ${booking}
+
+          <p class="ivory-brand">
+            NR INVITATIONS BY NR CAPTUREZ
+          </p>
+
+        </div>
+      </section>
+
+    </div>
+  `;
+
+  /* ROYAL GANESH MANTRA + GATE INTRO */
+
+  const intro = document.getElementById('intro');
+
+  intro.innerHTML = `
+
+    <div class="sapphire-cover">
+
+      <div class="sapphire-side">
+
+        <span class="sg-flower">✿</span>
+        <span class="sg-elephant">♛</span>
+        <span class="sg-flower">❖</span>
+
+      </div>
+
+      <div class="sapphire-center">
+
+        <div class="sapphire-ganesh">ॐ</div>
+
+        <div class="sapphire-mantra-title">
+          ॥ श्री गणेशाय नमः ॥
+        </div>
+
+        <div class="sapphire-mantra">
+          वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।
+          निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+        </div>
+
+        <button class="sapphire-tap" id="openBtn">
+          TAP TO OPEN INVITATION
+        </button>
+
+      </div>
+
+      <div class="sapphire-side">
+
+        <span class="sg-flower">❖</span>
+        <span class="sg-elephant">♛</span>
+        <span class="sg-flower">✿</span>
+
+      </div>
+
+      <div class="sapphire-gate">
+
+        <div class="sapphire-gate-left"></div>
+
+        <div class="sapphire-gate-right"></div>
+
+      </div>
+
+    </div>
+
+    <button id="seal" hidden aria-label="Open invitation"></button>
+
+  `;
+
+  /* EVENT DETAIL BUTTONS */
+
+  document.querySelectorAll('[data-sapphire-event]')
+    .forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        const index = button.dataset.sapphireEvent;
+
+        const target = document.getElementById(
+          'sapphire-event-' + index
+        );
+
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+
+      });
+
+    });
+
+  /* BOTTOM NAVIGATION */
+
+  document.getElementById('nav').innerHTML = `
+
+    <a href="#hero">Couple</a>
+    <a href="#countdown">Countdown</a>
+    <a href="#sapphire-royal">Royal</a>
+    <a href="#sapphire-events">Events</a>
+    <a href="#venue">Venue</a>
+    <a href="#rsvp">RSVP</a>
+    <a href="#thanks">Thanks</a>
+
+  `;
+
+}
+
     /* DESIGN SYSTEM */
 
 
