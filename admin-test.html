@@ -1,0 +1,175 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>NR CAPTUREZ Admin</title>  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  
+<style>  
+*{box-sizing:border-box}body{margin:0;background:#f5f1eb;color:#30251f;font-family:Arial,sans-serif}header{background:#401522;color:#e9d5a2;padding:22px}main{max-width:760px;margin:20px auto;padding:12px}section{background:#fff;padding:18px;margin:15px 0;border-radius:12px;box-shadow:0 2px 10px #0000000a}input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:7px;font-size:16px}textarea{min-height:75px;resize:vertical}button{background:#401522;color:#fff;border:0;font-weight:bold;cursor:pointer}.secondary{background:#80624b}.danger{background:#9b3434}.hidden{display:none}.event-card{border:1px solid #d9c9b5;border-radius:10px;padding:13px;margin:12px 0;background:#fffdf9}.event-card h4{margin:3px 0 8px;color:#401522}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hint{font-size:13px;color:#76695f}.status{white-space:pre-wrap;color:#401522;font-weight:bold}label{display:block;margin-top:9px;font-size:14px;color:#55463c}@media(max-width:520px){.two{grid-template-columns:1fr}main{padding:8px}section{padding:14px}}  
+</style>  
+</head>  
+<body>  
+<header><h2>NR CAPTUREZ</h2><p>Private Wedding Card Admin Panel</p></header>  
+<main>  
+<section id="login"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button></section>  
+<div id="panel" class="hidden">  
+<section><h3>Welcome Admin</h3><button class="secondary" onclick="logout()">Logout</button></section>  
+<section><h3>Available Designs</h3><div id="designs">Loading...</div></section>  
+<section><h3>Add New Customer</h3><input id="customerName" placeholder="Customer Name"><input id="customerPhone" placeholder="Phone Number"><input id="customerEmail" type="email" placeholder="Email (optional)"><input id="customerNotes" placeholder="Notes (optional)"><button onclick="addCustomer()">Save Customer</button></section>  
+<section><h3>Create Wedding Card</h3><select id="customerSelect"><option value="">Select Customer</option></select><input id="slug" placeholder="Unique card link name (example: rahul-wedding)"><select id="designSelect"><option value="">Select Design</option></select><button onclick="createCard()">Create Draft</button></section>  
+<section><h3>Your Wedding Cards</h3><div id="cards">Loading...</div></section>  
+<p id="message" class="status"></p>  
+<section>  
+<h3>Edit Wedding Card</h3><select id="editCardSelect"><option value="">Select Wedding Card</option></select>  
+<div class="two"><div><label>Groom Name</label><input id="groomName" placeholder="Groom Name"></div><div><label>Bride Name</label><input id="brideName" placeholder="Bride Name"></div></div>  
+<div class="two"><div><label>Groom's Parents' Names</label><input id="groomParents" placeholder="Example: Rakesh and Sunita Sharma"></div><div><label>Bride's Parents' Names</label><input id="brideParents" placeholder="Example: Mahendra and Suman Rathore"></div></div>  
+<div class="two"><div><label>Wedding Date</label><input id="weddingDate" type="date"></div><div><label>Wedding Time</label><input id="weddingTime" type="text" placeholder="Example: 7:00 PM"></div></div>  
+<label>Main Wedding Venue</label><input id="weddingVenue" placeholder="Wedding Venue"><label>Google Maps link or place name</label><input id="mapLink" placeholder="Paste Google Maps link or type venue/place"><label>WhatsApp Number (country code included, digits only)</label><input id="whatsapp" placeholder="Example: 919876543210">  
+<h4>Bride & Groom Photos</h4>  
+  
+<div class="two">  
+  <div>  
+    <label>Groom Photo</label>  
+    <img id="groomPhotoPreview" style="display:none;width:120px;height:120px;object-fit:cover;border-radius:10px;margin:8px 0;">  
+    <input id="groomPhoto" type="file" accept="image/jpeg,image/png,image/webp">  
+  </div>  
+  
+  <div>  
+    <label>Bride Photo</label>  
+    <img id="bridePhotoPreview" style="display:none;width:120px;height:120px;object-fit:cover;border-radius:10px;margin:8px 0;">  
+    <input id="bridePhoto" type="file" accept="image/jpeg,image/png,image/webp">  
+  </div>  
+</div>  
+  
+<p class="hint">JPG, PNG or WEBP; each photo up to 5 MB. Existing photos stay saved if you do not choose a new one.</p>  
+<div class="two">  
+  <div>  
+    <label>Groom Photo Caption (optional)</label>  
+    <input id="groomCaption" placeholder="Enter groom photo caption">  
+  </div>  
+  <div>  
+    <label>Bride Photo Caption (optional)</label>  
+    <input id="brideCaption" placeholder="Enter bride photo caption">  
+  </div>  
+</div>  
+  <hr><h3>Wedding Events</h3><p class="hint">&#2361;&#2352; &#2352;&#2360;&#2381;&#2350; &#2325;&#2375; &#2354;&#2367;&#2319; &#2344;&#2366;&#2350;, &#2340;&#2366;&#2352;&#2368;&#2326;, &#2360;&#2350;&#2351;, &#2332;&#2327;&#2361;, &#2350;&#2376;&#2346; &#2324;&#2352; &#2348;&#2366;&#2325;&#2368; &#2332;&#2366;&#2344;&#2325;&#2366;&#2352;&#2368; &#2309;&#2354;&#2327; &#2349;&#2352;&#2375;&#2306;&#2404; &#2310;&#2346; &#2332;&#2367;&#2340;&#2344;&#2368; &#2330;&#2366;&#2361;&#2375;&#2306; &#2352;&#2360;&#2381;&#2350;&#2375;&#2306; &#2332;&#2379;&#2337;&#2364; &#2360;&#2325;&#2340;&#2375; &#2361;&#2376;&#2306;&#2404;</p><div id="eventList"></div><button type="button" class="secondary" onclick="addEventRow()">+ Add Wedding Event</button>  
+<button onclick="saveCardDetails()">Save Wedding Details</button><button type="button" onclick="unlockSelectedCard()">Unlock Wedding Card</button><button type="button" onclick="publishSelectedCard()">Publish Wedding Card</button><p id="editMessage" class="status"></p>  
+</section>  
+</div></main>  
+<script>  
+const SUPABASE_URL="https://erzgumxrxcbkfvwagnpj.supabase.co";  
+const SUPABASE_KEY="sb_publishable_lxTmzwIrexM_Oew2q1iI1g_i4-RaHEr";  
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);  
+let currentUser=null;  
+const $=id=>document.getElementById(id);  
+function showMessage(m){$('message').textContent=m}  
+function editMessage(m){$('editMessage').textContent=m}  
+async function login(){const email=$('email').value.trim(),password=$('password').value;const {data,error}=await db.auth.signInWithPassword({email,password});if(error){showMessage('Login error: '+error.message);return}currentUser=data.user;await verifyAdmin()}  
+async function verifyAdmin(){const {data:admin,error}=await db.from('admins').select('user_id').eq('user_id',currentUser.id).maybeSingle();if(error||!admin){await db.auth.signOut();showMessage('Access denied. Admin account only.');return}$('login').classList.add('hidden');$('panel').classList.remove('hidden');showMessage('Welcome to NR CAPTUREZ Admin Panel!');await loadAll()}  
+async function loadAll(){await loadDesigns();await loadCustomers();await loadCards();await loadEditableCards()}  
+async function loadDesigns(){const {data,error}=await db.from('designs').select('id,name,active').eq('active',true).order('name');if(error){showMessage(error.message);return}$('designs').innerHTML=data.map(x=>'<p>'+esc(x.name)+'</p>').join('');$('designSelect').innerHTML='<option value="">Select Design</option>'+data.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')}  
+async function loadCustomers(){const {data,error}=await db.from('customers').select('id,name,phone').order('created_at',{ascending:false});if(error){showMessage(error.message);return}$('customerSelect').innerHTML='<option value="">Select Customer</option>'+data.map(x=>'<option value="'+x.id+'">'+esc(x.name)+' - '+esc(x.phone||'')+'</option>').join('')}  
+async function addCustomer(){const name=$('customerName').value.trim();if(!name){showMessage('Please enter customer name.');return}const {error}=await db.from('customers').insert({name,phone:$('customerPhone').value.trim()||null,email:$('customerEmail').value.trim()||null,notes:$('customerNotes').value.trim()||null});if(error){showMessage('Customer error: '+error.message);return}showMessage('Customer saved successfully.');['customerName','customerPhone','customerEmail','customerNotes'].forEach(id=>$(id).value='');await loadCustomers()}  
+async function createCard(){const customer_id=$('customerSelect').value,slug=$('slug').value.trim().toLowerCase(),design=$('designSelect').value;if(!customer_id||!slug||!design){showMessage('Select customer, design and enter card link name.');return}if(!/^[a-z0-9-]+$/.test(slug)){showMessage('Use lowercase English letters, numbers and hyphens only.');return}const {error}=await db.from('cards').insert({customer_id,slug,design,status:'draft',locked:false,data:{}});if(error){showMessage('Card error: '+error.message);return}showMessage('Wedding card draft created successfully.');$('slug').value='';await loadCards();await loadEditableCards()}  
+async function loadCards(){const {data,error}=await db.from('cards').select('id,slug,design,status,locked').order('created_at',{ascending:false});if(error){showMessage('Cards error: '+error.message);return}$('cards').innerHTML=data.length?data.map(x=>'<p><b>'+esc(x.slug)+'</b><br>Design: '+esc(x.design)+'<br>Status: '+esc(x.status)+'<br>Locked: '+x.locked+'</p>').join(''):'No cards created yet.'}  
+async function logout(){await db.auth.signOut();location.reload()}  
+db.auth.getSession().then(async({data})=>{if(data.session){currentUser=data.session.user;await verifyAdmin()}});  
+async function loadEditableCards(){const {data,error}=await db.from('cards').select('id,slug').order('created_at',{ascending:false});if(error){showMessage('Edit cards error: '+error.message);return}$('editCardSelect').innerHTML='<option value="">Select Wedding Card</option>'+data.map(x=>'<option value="'+x.id+'">'+esc(x.slug)+'</option>').join('');$('editCardSelect').onchange=loadSelectedCard}  
+function addEventRow(event={}){const wrap=document.createElement('div');wrap.className='event-card';wrap.innerHTML=`<h4>Event Details</h4><div class="two"><div><label>Event Name</label><input data-field="name" placeholder="Example: Sangeet Ceremony"></div><div><label>Emoji / Icon</label><input data-field="icon" placeholder="Example: &#127926;"></div></div><label>Tagline</label><input data-field="tagline" placeholder="A short beautiful line for this ceremony"><div class="two"><div><label>Event Date</label><input data-field="date" type="date"></div><div><label>Start Time</label><input data-field="startTime" type="time"></div></div><div class="two"><div><label>End Time (optional)</label><input data-field="endTime" type="time"></div><div><label>Dress Code (optional)</label><input data-field="dress" placeholder="Example: Yellow traditional attire"></div></div><label>Venue</label><input data-field="venue" placeholder="Venue name"><label>Full Address</label><input data-field="address" placeholder="Full address / city"><label>Google Maps link or location</label><input data-field="map" placeholder="Paste map link or type place name"><label>Description / Details</label><textarea data-field="detail" placeholder="Write ceremony details"></textarea><button type="button" class="danger" data-remove>Remove This Event</button>`;const fields=['name','icon','tagline','date','startTime','endTime','dress','venue','address','map','detail'];fields.forEach(k=>{const el=wrap.querySelector('[data-field="'+k+'"]');el.value=event[k]||''});wrap.querySelector('[data-remove]').onclick=()=>wrap.remove();$('eventList').appendChild(wrap)}  
+function setPhotoPreview(person, url) {  
+  const img = $(person + 'PhotoPreview');  
+  
+  if (url) {  
+    img.src = url;  
+    img.style.display = 'block';  
+  } else {  
+    img.removeAttribute('src');  
+    img.style.display = 'none';  
+  }  
+}  
+  
+async function loadPhotoPreview(path, person) {  
+  if (!path) {  
+    setPhotoPreview(person, '');  
+    return;  
+  }  
+  
+  const { data, error } = await db.storage  
+    .from('card-photos')  
+    .createSignedUrl(path, 3600);  
+  
+  if (error) {  
+    setPhotoPreview(person, '');  
+    editMessage(person + ' photo preview error: ' + error.message);  
+    return;  
+  }  
+  
+  setPhotoPreview(person, data.signedUrl);  
+}  
+  
+function previewSelectedPhoto(person) {  
+  const file = $(person + 'Photo').files[0];  
+  
+  if (file) {  
+    setPhotoPreview(person, URL.createObjectURL(file));  
+  }  
+}  
+  
+['groom', 'bride'].forEach(person => {  
+  $(person + 'Photo').addEventListener('change', () => {  
+    previewSelectedPhoto(person);  
+  });  
+});  
+async function loadSelectedCard() {  
+  const id = $('editCardSelect').value;  
+  if (!id) return;  
+  
+  const { data: card, error } = await db  
+    .from('cards')  
+    .select('data')  
+    .eq('id', id)  
+    .single();  
+  
+  if (error) {  
+    showMessage('Load card error: ' + error.message);  
+    return;  
+  }  
+  
+  const d = card.data || {};  
+  
+  [  
+    'groomName',  
+    'brideName',  
+    'groomParents',  
+    'brideParents',  
+   'groomCaption',  
+'brideCaption',  
+    'weddingDate',  
+    'weddingVenue',  
+    'weddingTime',  
+    'mapLink',  
+    'whatsapp'  
+  ].forEach(k => $(k).value = d[k] || '');  
+  
+  $('groomPhoto').value = '';  
+  $('bridePhoto').value = '';  
+  
+  await Promise.all([  
+    loadPhotoPreview(d.photos?.groom, 'groom'),  
+    loadPhotoPreview(d.photos?.bride, 'bride')  
+  ]);  
+  
+  $('eventList').innerHTML = '';  
+  
+  (Array.isArray(d.events) ? d.events : []).forEach(addEventRow);  
+  
+  editMessage('Card loaded. Make changes and tap Save Wedding Details.');  
+}  
+async function saveCardDetails(){const id=$('editCardSelect').value;if(!id){editMessage('Please select a wedding card.');return}editMessage('Saving wedding details and photos...');const {data:oldCard,error:fetchError}=await db.from('cards').select('data').eq('id',id).single();if(fetchError){editMessage('Error loading card: '+fetchError.message);return}const oldData=oldCard.data||{};const photos={...(oldData.photos||{})};const allowed=['image/jpeg','image/png','image/webp'];async function uploadPhoto(file,person){if(!file)return photos[person];if(!allowed.includes(file.type))throw new Error('Please use JPG, PNG or WEBP photos.');if(file.size>5*1024*1024)throw new Error('Each photo must be smaller than 5 MB.');const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type];const path=id+'/'+person+'-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;const {error}=await db.storage.from('card-photos').upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;return path}  
+try{photos.groom=await uploadPhoto($('groomPhoto').files[0],'groom');photos.bride=await uploadPhoto($('bridePhoto').files[0],'bride');const events=Array.from($('eventList').querySelectorAll('.event-card')).map(row=>{const obj={};row.querySelectorAll('[data-field]').forEach(el=>obj[el.dataset.field]=el.value.trim());return obj}).filter(e=>e.name);const details={...oldData,groomName:$('groomName').value.trim(),brideName:$('brideName').value.trim(),groomParents:$('groomParents').value.trim(),brideParents:$('brideParents').value.trim(),groomCaption:$('groomCaption').value.trim(),  
+brideCaption:$('brideCaption').value.trim(), weddingDate:$('weddingDate').value,weddingVenue:$('weddingVenue').value.trim(),weddingTime:$('weddingTime').value.trim(),mapLink:$('mapLink').value.trim(),whatsapp:$('whatsapp').value.trim(),events,photos};const {error}=await db.from('cards').update({data:details}).eq('id',id);if(error)throw error;editMessage('Wedding details and photo paths saved successfully!')}catch(e){editMessage('Save error: '+e.message)}}  
+async function publishSelectedCard(){const id=$('editCardSelect').value;if(!id){editMessage('Please select a wedding card.');return}if(!confirm('Are you sure you want to publish this wedding card?'))return;editMessage('Publishing wedding card...');const {error}=await db.rpc('publish_card',{p_id:id});if(error){editMessage('Publish error: '+error.message);return}editMessage('Wedding card published successfully!');await loadCards()}  
+async function unlockSelectedCard(){const id=$('editCardSelect').value;if(!id){editMessage('Please select a wedding card.');return}if(!confirm('Are you sure you want to unlock this wedding card?'))return;editMessage('Unlocking wedding card...');const {error}=await db.rpc('unlock_card',{p_id:id});if(error){editMessage('Unlock error: '+error.message);return}editMessage('Wedding card unlocked successfully!');await loadCards()}  
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}  
+</script></body></html>  
