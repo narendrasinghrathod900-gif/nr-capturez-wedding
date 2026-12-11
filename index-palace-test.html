@@ -898,6 +898,38 @@ body[data-design="royal-palace-book"] #intro.rpb-intro{display:block;padding:0;g
 .rpb-hi{margin:2px 0 8px;font-family:'Tiro Devanagari Hindi',var(--serif);font-size:17px;color:#9a7424}
 .rpb-row{margin:7px 0;font-size:16px;line-height:1.45;color:#4a3418}.rpb-row small{display:block;font-family:var(--cap);font-size:10px;letter-spacing:.26em;color:#9a7424}
 .rpb-note{margin:10px 0 4px;font-size:15px;font-style:italic;color:#6b5330}
+
+/* Royal Palace Book: uniform event cards and date placement */
+.rpb-book .rpb-ev,.rpb-book .rpb-ev.v1,.rpb-book .rpb-ev.v2{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:10px;margin:0;padding:18px 14px;border:1px solid rgba(184,144,63,.6);
+  outline:1px solid rgba(184,144,63,.25);outline-offset:3px;
+  background:rgba(255,250,240,.48);width:100%;
+}
+.rpb-book .rpb-event-date{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:150px;padding:9px 18px;border:1px solid #b8903f;
+  border-radius:3px;background:linear-gradient(160deg,#fff4d5,#efd994);
+  color:#5b4119;font-family:var(--cap);text-align:center;
+}
+.rpb-book .rpb-event-date b{font-family:var(--serif);font-size:23px;line-height:1.2}
+.rpb-book .rpb-event-date small{font-size:10px;letter-spacing:.14em;color:#8a6420}
+.rpb-book .rpb-eb{width:100%;text-align:center}
+.rpb-book .rpb-eb h3{margin:2px 0 0}
+.rpb-book .rpb-ev .rpb-row{width:100%;text-align:center}
+.rpb-book .rpb-event-date.missing{background:#fffdf6;border-style:dashed}
+.rpb-book .rpb-event-date.missing b{font-size:14px;letter-spacing:.06em}
+.rpb-book .rpb-event-picks{display:grid;gap:8px;margin:8px 0}
+.rpb-book .rpb-event-picks label{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border:1px solid rgba(184,144,63,.65);border-radius:4px;
+  background:#fffdf6;color:#4a3418;font-family:var(--serif);
+  font-size:15px;letter-spacing:0;cursor:pointer
+}
+.rpb-book .rpb-event-picks input{width:18px;height:18px;accent-color:#a67c2e;flex:0 0 auto}
+.rpb-book .rpb-event-picks .all-pick{font-weight:600;background:#f8edcf}
+.rpb-book .rpb-event-hint{margin:0;font-size:12px;color:#7a5a1c}
+
 .rpb-ev.v1{flex-direction:row;text-align:left;align-items:stretch;gap:16px}
 .rpb-ev.v1 .rpb-dt{border-radius:6px 40px 40px 6px;justify-content:center;min-width:70px}
 .rpb-ev.v2{flex-direction:column-reverse;padding:18px 10px;border:1px solid rgba(184,144,63,.6);outline:1px solid rgba(184,144,63,.35);outline-offset:4px}
@@ -2212,10 +2244,12 @@ function rpbBook(){
     const em = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(e.date||'').trim());
     let d0 = em ? new Date(+em[1], +em[2]-1, +em[3]) : null;   /* date only, no time involved */
     if (em && (d0.getFullYear() !== +em[1] || d0.getMonth() !== +em[2]-1 || d0.getDate() !== +em[3])) d0 = null;
+    const dateLabel = d0 ? dt(d0,{weekday:'long',day:'numeric',month:'long',year:'numeric'}) : 'DATE TO BE ANNOUNCED';
     const time = has(e.t1) ? rpbTime(e.t1) + (has(e.t2) ? ' – ' + rpbTime(e.t2) : '') : '';
     const loc = e.map || e.address || e.venue || '';
     const row = (l,v) => has(v) ? `<div class="rpb-row"><small>${l}</small>${S(v)}</div>` : '';
-    P.push({h:`<div class="rpb-ev v${i%3}">${ok(d0)?`<div class="rpb-dt"><b>${S(dt(d0,{day:'numeric'}))}</b><i>${S(dt(d0,{month:'short'}).toUpperCase())}</i><u>${S(dt(d0,{weekday:'short'}).toUpperCase())}</u></div>`:''}
+    P.push({h:`<div class="rpb-ev">
+      <div class="rpb-event-date${d0?'':' missing'}"><small>${d0?'EVENT DATE':'DATE'}</small><b>${S(dateLabel)}</b></div>
       <div class="rpb-eb">${has(e.icon)?`<div class="rpb-ic">${S(e.icon)}</div>`:''}${has(e.title)?`<h3>${S(e.title)}</h3>`:''}${has(e.hi)?`<p class="rpb-hi">${S(e.hi)}</p>`:''}
       ${row('TIME',time)}${row('VENUE',[...new Set([e.venue,e.address].filter(has))].join(', '))}${row('DRESS CODE',e.dress)}
       ${has(e.note)?`<p class="rpb-note">${S(e.note)}</p>`:''}
@@ -2233,12 +2267,17 @@ function rpbBook(){
     P.push({h:`<p class="rpb-k">॥ शुभ स्थान ॥</p>${orn}<h3 class="rpb-sc" style="text-align:center;font-size:30px;font-weight:500;margin:6px 0">${S(vname||'Venue')}</h3>
       ${has(vaddr)?`<p class="rpb-t">${S(vaddr)}</p>`:''}<div style="text-align:center">${has(vlink)?`<a class="rpb-bt" target="_blank" rel="noopener" href="${S(gm(vlink))}">OPEN IN GOOGLE MAPS</a>`:''}</div>`});
 
-  const opts = '<option value="All celebrations">All celebrations</option>' + evs.filter(e => has(e.title)).map(e => `<option>${S(e.title)}</option>`).join('');
+  const eventChoices = evs.filter(e => has(e.title));
+  const eventChecks = eventChoices.map((e,i) => `<label><input type="checkbox" name="rpbEvent" value="${S(e.title)}"><span>${S(e.title)}</span></label>`).join('');
   P.push({h:`<p class="rpb-k">॥ आपकी प्रतीक्षा में ॥</p>${orn}
     <div class="rpb-cd"${W.hasTime?'':' hidden'}><div><b id="rpbCdD">--</b><small>DAYS</small></div><div><b id="rpbCdH">--</b><small>HRS</small></div><div><b id="rpbCdM">--</b><small>MIN</small></div><div><b id="rpbCdS">--</b><small>SEC</small></div></div><p id="rpbCdMsg"${W.hasTime?'':' hidden'}></p>
     <form id="rpbRf" class="rpb-rf"${has(C.whatsappNumber)?'':' hidden'}><input id="rpbRn" type="text" placeholder="Your name" autocomplete="name">
       <div class="rpb-ch"><label><input type="radio" name="rpbAtt" value="Yes" checked><span>Joyfully Accept</span></label><label><input type="radio" name="rpbAtt" value="No"><span>Regretfully Decline</span></label></div>
-      <select id="rpbEvb">${opts}</select><textarea id="rpbRm" placeholder="Your blessings (optional)"></textarea>
+      <div id="rpbEvb"><label>Which celebrations will you attend?</label><div class="rpb-event-picks">
+        <label class="all-pick"><input type="checkbox" id="rpbAllEvents"><span>All celebrations</span></label>
+        ${eventChecks || '<p class="rpb-event-hint">Event details will be shared soon.</p>'}
+      </div><p class="rpb-event-hint">You can select more than one celebration.</p></div>
+      <textarea id="rpbRm" placeholder="Your blessings (optional)"></textarea>
       <a id="rpbWab" class="rpb-bt" target="_blank" rel="noopener">SEND RSVP ON WHATSAPP</a></form>`});
 
   P.push({h:`<p class="rpb-k">॥ धन्यवाद ॥</p>${orn}${has(C.thanks)?`<p class="rpb-t">${S(C.thanks)}</p>`:''}
@@ -2313,14 +2352,28 @@ function rpbInit(){
     const upd = () => {
       if (!num) { wab.removeAttribute('href'); return ''; }
       const sel = rf.querySelector('input[name="rpbAtt"]:checked'), yes = !sel || sel.value === 'Yes';
-      const evb = $('#rpbEvb'), nm = val('#rpbRn'), note = val('#rpbRm');
+      const evb = $('#rpbEvb'), all = $('#rpbAllEvents'), nm = val('#rpbRn'), note = val('#rpbRm');
+      const picks = Array.from(rf.querySelectorAll('input[name="rpbEvent"]:checked')).map(x => x.value);
+      const allNames = Array.from(rf.querySelectorAll('input[name="rpbEvent"]')).map(x => x.value);
+      const selectedEvents = all && all.checked ? allNames : picks;
       const tpl = (yes ? C.rsvpYes : C.rsvpNo) || (yes ? 'Namaste! {from}{events}We will be delighted to attend the wedding of {bride} & {groom}. {note}' : 'Namaste! {from}We are sorry, we will not be able to attend the wedding of {bride} & {groom}. {note}');
+      const eventText = yes && selectedEvents.length ? 'Events: ' + selectedEvents.join(', ') + '. ' : '';
       const msg = fill(String(tpl), { bride:(C.bride && C.bride.name) || '', groom:(C.groom && C.groom.name) || '', from: nm ? 'This is ' + nm + '. ' : '',
-        events: yes && evb && evb.value ? 'Event: ' + evb.value + '. ' : '', note: note ? 'Message: ' + note : '' }).trim();
+        events: eventText, note: note ? 'Message: ' + note : '' }).trim();
       if (evb) evb.style.display = yes ? '' : 'none';
       const u = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
       wab.href = u; return u;
     };
+    const allEvents = $('#rpbAllEvents', rf);
+    const eventInputs = Array.from(rf.querySelectorAll('input[name="rpbEvent"]'));
+    if (allEvents) allEvents.addEventListener('change', () => {
+      eventInputs.forEach(x => { x.checked = allEvents.checked; });
+      upd();
+    });
+    eventInputs.forEach(x => x.addEventListener('change', () => {
+      if (allEvents) allEvents.checked = eventInputs.length > 0 && eventInputs.every(y => y.checked);
+      upd();
+    }));
     rf.addEventListener('input', upd); rf.addEventListener('change', upd);
     rf.addEventListener('submit', e => { e.preventDefault(); const u = upd(); if (u) window.open(u, '_blank', 'noopener'); });
     upd();
