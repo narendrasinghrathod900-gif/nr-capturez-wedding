@@ -4,9 +4,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aanya & Vihaan – Wedding Invitation</title>
+<title>Wedding Invitation – NR INVITATIONS</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Cinzel:wght@500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Playfair+Display:wght@400;500;600&family=Lora:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
 <style>
 :root{--maroon:#4a0a17;--wine:#7a1428;--rose:#a3203a;--gold:#d8b76a;--gold2:#f1dc9e;--ivory:#fbf4e4;--ink:#3a0b14;
 --serif:'Cormorant Garamond',Georgia,serif;--script:'Pinyon Script','Snell Roundhand',cursive;--cap:'Cinzel',Georgia,serif;
@@ -838,7 +838,7 @@ body[data-design="royal-palace-book"] #intro.rpb-intro{display:block;padding:0;g
 .rpb-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(184,144,63,.55);border-radius:inherit;pointer-events:none}
 .rpb-kick{margin:0;font-family:'Tiro Devanagari Hindi',var(--serif);font-size:20px;color:#8a6420}
 .rpb-sub{margin:0;font-size:15px;color:#6b5330}
-.rpb-names{margin:6px 0 4px;font-family:'Pinyon Script','Tiro Devanagari Hindi',cursive;font-weight:400;font-size:clamp(46px,14vw,64px);line-height:1.05;color:#8a6420;overflow-wrap:anywhere}
+.rpb-names{font-weight:500;margin:6px 0 4px;font-family:'Playfair Display','Tiro Devanagari Hindi',cursive;font-weight:400;font-size:clamp(34px,10.5vw,50px);line-height:1.12;color:#8a6420;overflow-wrap:anywhere}
 .rpb-names span{display:block}
 .rpb-names i{display:block;font-style:normal;font-size:.5em;color:#b8903f;line-height:1}
 .rpb-intro[data-stage="names"] .rpb-names span{animation:nm 1.8s .3s both}
@@ -861,6 +861,85 @@ body[data-design="royal-palace-book"] #intro.rpb-intro{display:block;padding:0;g
 @keyframes rpbGlow{50%{box-shadow:0 0 0 14px rgba(184,144,63,.12),0 0 70px rgba(217,189,106,.6)}}
 @keyframes rpbBreath{50%{opacity:.82}}
 @keyframes rpbTw{50%{opacity:.2}}
+
+/* ===== ROYAL PALACE BOOK - STAGES 2-6 : book, pages, gallery, venue, RSVP, music ===== */
+.rpb-book{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));background:radial-gradient(90% 70% at 50% 40%,#fffaf0,#e9dab5);color:#4a3418;overflow:hidden}
+.rpb-book.on{display:flex;animation:rpbPop 1.1s both}
+.rpb-stage{position:relative;width:min(90vw,440px);height:min(78vh,720px);height:min(78dvh,720px);perspective:1800px;-webkit-perspective:1800px;touch-action:pan-y}
+.rpb-stage::after{content:"";position:absolute;inset:6px -7px 6px 7px;z-index:-1;border-radius:4px 10px 10px 4px;background:#efe2c0;box-shadow:5px 0 0 #e2d0a0,10px 0 0 #d4bf8a,0 18px 34px rgba(90,62,16,.35)}
+.rpb-pg{position:absolute;inset:0;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;visibility:hidden;transition:transform 1.1s cubic-bezier(.5,.1,.2,1),visibility 0s 1.1s;border:1px solid #b8903f;border-radius:4px 10px 10px 4px;overflow:hidden;background:linear-gradient(100deg,#e9dcb8,#fffaf0 7%,#fbf4e0);box-shadow:inset 14px 0 18px -12px rgba(90,62,16,.4)}
+.rpb-pg.cur{visibility:visible;transition-delay:0s}
+.rpb-pg.fl{transform:rotateY(-172deg)}
+.rpb-pg::after{content:"";position:absolute;inset:9px 9px 9px 14px;border:1px solid rgba(184,144,63,.6);pointer-events:none}
+.rpb-cvp{background:linear-gradient(145deg,#fbf3dc,#e3cf9c);border:2px solid #a67c2e;box-shadow:inset 0 0 0 7px #f6ead0,inset 0 0 0 8px #b8903f}
+.rpb-cvp::after{inset:16px;border:1px solid #b8903f}
+.rpb-cv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:34px;text-align:center;color:#7a5a1c}
+.rpb-cn{font-weight:500;font-size:clamp(34px,10vw,48px);line-height:1.12;margin:6px 0;overflow-wrap:anywhere}
+.rpb-cn i{display:block;font-style:normal;font-size:.5em;color:#b8903f}
+.rpb-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:34px 28px 44px 34px;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:1}
+.rpb-in>*:first-child{margin-top:auto}.rpb-in>*:last-child{margin-bottom:auto}
+.rpb-pn{position:absolute;bottom:15px;left:0;right:0;text-align:center;font-family:var(--cap);font-size:11px;letter-spacing:.22em;color:#9a7424;z-index:2}
+.rpb-sc{font-family:'Playfair Display','Tiro Devanagari Hindi',cursive;color:#8a6420}
+.rpb-k{margin:0;text-align:center;font-family:'Tiro Devanagari Hindi',var(--serif);font-size:19px;color:#8a6420}
+.rpb-in .orn,.rpb-cv .orn{color:#b8903f;margin:8px auto;display:block}
+.rpb-t{margin:8px 0;text-align:center;font-size:17px;line-height:1.55;color:#5a4220}
+.rpb-q{margin:12px 0 0;text-align:center;font-family:'Tiro Devanagari Hindi',var(--serif);font-size:15px;line-height:1.7;color:#7a5a1c}
+.rpb-fam{text-align:center;margin:6px 0}.rpb-fam b{display:block;font-family:'Playfair Display','Tiro Devanagari Hindi',cursive;font-weight:500;font-size:29px;color:#8a6420;line-height:1.2}
+.rpb-fam small{display:block;font-size:15px;color:#6b5330;margin-top:3px}
+.rpb-amp{display:block;text-align:center;font-style:normal;font-size:22px;color:#b8903f}
+.rpb-when{margin:12px auto 4px;padding:12px 22px;border:1px solid #b8903f;text-align:center;background:rgba(255,250,240,.7)}
+.rpb-when u{display:block;text-decoration:none;font-family:var(--cap);font-size:11px;letter-spacing:.3em;color:#9a7424}
+.rpb-when b{display:block;font-size:26px;font-weight:600;color:#7a5a1c;margin:3px 0}.rpb-when span{font-size:16px;color:#6b5330}
+.rpb-ev{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin:auto 0}
+.rpb-dt{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:12px 10px 10px;background:linear-gradient(160deg,#efd994,#b8903f);color:#2e1d08;border-radius:60px 60px 6px 6px}
+.rpb-dt b{font-size:34px;line-height:1}.rpb-dt i{font-style:normal;font-family:var(--cap);font-size:12px;letter-spacing:.2em}.rpb-dt u{text-decoration:none;font-size:11px;letter-spacing:.14em;opacity:.8}
+.rpb-ic{font-size:34px;line-height:1}
+.rpb-eb h3{font-family:'Playfair Display','Tiro Devanagari Hindi',serif;margin:6px 0 0;font-size:28px;font-weight:600;color:#7a5a1c;line-height:1.15}
+.rpb-hi{margin:2px 0 8px;font-family:'Tiro Devanagari Hindi',var(--serif);font-size:17px;color:#9a7424}
+.rpb-row{margin:7px 0;font-size:16px;line-height:1.45;color:#4a3418}.rpb-row small{display:block;font-family:var(--cap);font-size:10px;letter-spacing:.26em;color:#9a7424}
+.rpb-note{margin:10px 0 4px;font-size:15px;font-style:italic;color:#6b5330}
+.rpb-ev.v1{flex-direction:row;text-align:left;align-items:stretch;gap:16px}
+.rpb-ev.v1 .rpb-dt{border-radius:6px 40px 40px 6px;justify-content:center;min-width:70px}
+.rpb-ev.v2{flex-direction:column-reverse;padding:18px 10px;border:1px solid rgba(184,144,63,.6);outline:1px solid rgba(184,144,63,.35);outline-offset:4px}
+.rpb-ev.v2 .rpb-dt{border-radius:50%;width:92px;height:92px;min-width:0;padding:0;justify-content:center}
+.rpb-bt{display:inline-block;margin-top:10px;padding:12px 22px;border-radius:40px;border:1px solid #8a6420;background:linear-gradient(135deg,#efd994,#b8903f);color:#2e1d08;font-family:var(--cap);font-size:11px;letter-spacing:.14em;text-decoration:none;text-align:center}
+.rpb-bt.g{background:transparent;color:#7a5a1c}
+.rpb-gl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.rpb-fr{margin:0;padding:7px;background:linear-gradient(135deg,#f3e2a8,#b8903f);box-shadow:0 6px 14px rgba(90,62,16,.3)}
+.rpb-fr img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid #fffaf0}
+.rpb-cd{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.rpb-cd div{width:62px;padding:9px 0;text-align:center;border:1px solid #b8903f;background:rgba(255,250,240,.75)}
+.rpb-cd b{display:block;font-size:26px;color:#7a5a1c;line-height:1}.rpb-cd small{font-family:var(--cap);font-size:8px;letter-spacing:.18em;color:#9a7424}
+#rpbCdMsg{margin:2px 0 8px;text-align:center;color:#7a5a1c}
+.rpb-book .rpb-rf{display:flex;flex-direction:column;gap:9px}
+.rpb-book .rpb-rf input[type=text],.rpb-book .rpb-rf select,.rpb-book .rpb-rf textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #b8903f;border-radius:4px;background:#fffdf6;color:#3a2a14;font:16px var(--serif);margin:0}
+.rpb-book .rpb-rf textarea{min-height:64px;resize:none}
+.rpb-ch{display:flex;gap:8px}.rpb-book .rpb-ch label{flex:1;position:relative;margin:0;padding:0;background:none;border:0}
+.rpb-ch input{position:absolute;opacity:0;pointer-events:none}
+.rpb-book .rpb-ch span{display:block;padding:10px 6px;border:1px solid #b8903f;text-align:center;font-size:14px;color:#7a5a1c;background:#fffdf6}
+.rpb-ch input:checked+span{background:linear-gradient(135deg,#efd994,#b8903f);color:#2e1d08;font-weight:600}
+.rpb-ctl{display:flex;align-items:center;gap:16px;color:#7a5a1c;font-family:var(--cap);font-size:12px;letter-spacing:.18em}
+.rpb-ctl button{width:46px;height:46px;border-radius:50%;border:1px solid #8a6420;background:linear-gradient(135deg,#efd994,#b8903f);color:#2e1d08;font-size:24px;line-height:1}
+.rpb-ctl button:disabled{opacity:.35}
+.rpb-ctl span{min-width:70px;text-align:center}
+.rpb-mu{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:3;padding:9px 14px;border-radius:24px;border:1px solid #8a6420;background:rgba(255,250,240,.9);color:#7a5a1c;font-family:var(--cap);font-size:11px;letter-spacing:.12em}
+.rpb-mu[data-s=start]{animation:tapg 1.8s ease-in-out infinite}
+/* hidden parts keep their ids (shared countdown/RSVP code) */
+.rpb-cd[hidden],.rpb-book .rpb-rf[hidden]{display:none}
+.rpb-mu[data-s=none],.rpb-mu[data-s=err]{opacity:.75}
+/* fonts: Playfair Display (names/titles) + Lora (text) + Marcellus (small caps) - palace design only */
+body[data-design="royal-palace-book"],.rpb-intro,.rpb-book{--serif:'Lora',Georgia,'Times New Roman',serif;--script:'Playfair Display','Tiro Devanagari Hindi',Georgia,serif;--cap:'Marcellus',Georgia,serif;font-family:var(--serif)}
+.rpb-fr{text-align:center}.rpb-fr img{cursor:zoom-in}
+.rpb-fr figcaption{margin-top:6px;padding:0 2px 2px;font-size:13px;line-height:1.35;color:#3a2a14}
+.rpb-lb{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(30,20,6,.92)}
+.rpb-lb[hidden]{display:none}
+.rpb-lb img{max-width:100%;max-height:86%;object-fit:contain;border:6px solid #f3e2a8;box-shadow:0 10px 40px #000}
+.rpb-lbx{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;border:1px solid #d9bd6a;background:rgba(255,250,240,.12);color:#f3e2a8;font-size:28px;line-height:1}
+.rpb-mu:disabled{opacity:.75}
+/* page-turn shading: the turning leaf darkens towards its spine while it lifts */
+.rpb-pg::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(60,40,10,.38),rgba(60,40,10,.08) 60%,transparent);transition:opacity 1.1s}
+.rpb-pg.fl::before{opacity:1}
+@keyframes rpbPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 
 </style>
 </head>
@@ -1026,8 +1105,13 @@ if (demo === 'sapphire') {
   CONFIG.design = 'royal-sapphire-gold';
 }
 
-if (demo === 'palace') {
+if (demo === 'palace' && !slug) {
   CONFIG.design = 'royal-palace-book';
+  /* generic sample data - used ONLY by this demo, never by real cards */
+  Object.assign(CONFIG.bride, { name:'Priya', full:'Priya Verma', parents:'Daughter of Mr. & Mrs. Verma' });
+  Object.assign(CONFIG.groom, { name:'Rohan', full:'Rohan Singh', parents:'Son of Mr. & Mrs. Singh' });
+  CONFIG.hashtag = '#PriyaWedsRohan';
+  CONFIG.events.forEach(e => { e.venue = e.venue.replace('Sharma Niwas','Bride’s Residence').replace('Rathore Bhawan','Groom’s Residence'); });
 }
 /* ============================================================ */
 
@@ -2055,6 +2139,215 @@ function buildSapphire() {
 
 
 
+/* ===== ROYAL PALACE BOOK - STAGES 2-6 =====
+   Put a Rajasthani folk audio URL (mp3/m4a, with permission/licence) here, or set musicUrl in CONFIG, or test with ?music=URL */
+const RPB_MUSIC_URL = '';   /* e.g. './rajasthani-folk.mp3' (your own licensed file uploaded next to this page) */
+
+/* Real customer cards must never show sample defaults (names, parents, hashtag, venue, phone, date). */
+const rpbTime = s => {
+  const raw = String(s || '').trim(), m = /^(\d{1,2}):(\d{2})$/.exec(raw);
+  if (!m) return raw;
+  const h = +m[1], min = +m[2];
+  if (h > 23 || min > 59) return '';
+  return ((h % 12) || 12) + ':' + m[2] + ' ' + (h >= 12 ? 'PM' : 'AM');
+};
+function rpbWhen(){   /* validates the stored date/time; never normalizes impossible dates */
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{1,2}):(\d{2}))?$/.exec(String(C.weddingDate || '').trim());
+  if (!m) return { obj:null, hasTime:false };
+  const y = +m[1], mo = +m[2], day = +m[3];
+  const date = new Date(y, mo - 1, day);
+  if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== day)
+    return { obj:null, hasTime:false };
+  let ht = m[4] != null, hh = +m[4], mm = +m[5];
+  if (ht && (hh > 23 || mm > 59)) ht = false;
+  return { obj:new Date(y, mo - 1, day, ht ? hh : 0, ht ? mm : 0), hasTime:ht, hh:m[4], mm:m[5] };
+}
+function rpbSafeData(){
+  if (!slug) return;
+  C.bride = C.bride || {}; C.groom = C.groom || {};
+  const d = window.RPB_CARD || {}, t = v => (typeof v === 'string' ? v.trim() : '');
+  C.bride.name = C.bride.full = t(d.brideName) || '';
+  C.groom.name = C.groom.full = t(d.groomName) || '';
+  C.bride.parents = t(d.brideParents); C.groom.parents = t(d.groomParents);
+  C.weddingVenue = t(d.weddingVenue); C.mainVenueMap = t(d.mapLink) || t(d.weddingVenue);
+  C.hashtag = t(d.hashtag);            /* the database has no hashtag field yet, so none is shown */
+  C.galleryPhotos = []; C.musicUrl = '';
+  C.tagline = ''; C.invite = ''; C.thanks = '';      /* these texts are not stored per customer in the database */
+  let n = String(d.whatsapp || '').replace(/\D/g, ''); if (n.length === 10) n = '91' + n; C.whatsappNumber = (n.length >= 11 && n.length <= 15) ? n : '';
+  const dd = t(d.weddingDate), tm = t(d.weddingTime);
+  const md = /^(\d{4}-\d{2}-\d{2})/.exec(dd), mt = /^(\d{1,2}):(\d{2})/.exec(tm) || /T(\d{1,2}):(\d{2})/.exec(dd);
+  /* date only, unless the customer really saved a time - a time is never invented */
+  C.weddingDate = md ? md[1] + (mt ? 'T' + mt[1].padStart(2, '0') + ':' + mt[2] : '') : '';
+}
+
+function rpbBook(){
+  rpbSafeData();
+  const S = v => esc(String(v == null ? '' : v)), has = v => v != null && String(v).trim() !== '';
+  const ok = d => d && !isNaN(new Date(d));
+  const dt = (d,o) => ok(d) ? fmtD(d,o) : '';
+  const bn = S((C.bride && C.bride.name) || ''), gn = S((C.groom && C.groom.name) || '');
+  const bf = S((C.bride && (C.bride.full || C.bride.name)) || ''), gf = S((C.groom && (C.groom.full || C.groom.name)) || '');
+  const W = rpbWhen(), wd = W.obj, wdate = dt(wd,{day:'numeric',month:'long',year:'numeric'});
+  const wtime = W.hasTime ? rpbTime(W.hh + ':' + W.mm) : '';
+  const gm = q => /^https?:\/\//i.test(q) ? q : 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
+  const raw = window.RPB_CARD || {};
+  /* real card: events come straight from that customer's own saved fields (nothing is invented); demo: sample events */
+  const evs = slug
+    ? (Array.isArray(raw.events) ? raw.events : []).filter(x => x && typeof x === 'object').map(x => ({ title:x.name, hi:x.tagline, icon:x.icon, date:x.date, t1:x.startTime, t2:x.endTime, venue:x.venue, address:x.address, dress:x.dress, note:x.detail, map:x.map }))
+    : (Array.isArray(C.events) ? C.events : []).map(e => ({ id:e.id, title:e.title||e.name, hi:e.hi||e.tagline, icon:e.icon, date:String(e.start||'').slice(0,10), t1:String(e.start||'').slice(11,16), t2:String(e.end||'').slice(11,16), venue:e.venue, address:e.address, dress:e.dress, note:e.note, map:e.map }));
+  const P = [];
+
+  P.push({cover:1, h:`<div class="rpb-cv"><p class="rpb-k">॥ श्री गणेशाय नमः ॥</p>${orn}<p class="cap">WEDDING INVITATION</p>
+    <h1 class="rpb-sc rpb-cn">${bn}<i>&amp;</i>${gn}</h1>${orn}<p class="rpb-t">${S(wdate)}</p></div>`});
+
+  P.push({h:`<p class="rpb-k">॥ शुभ विवाह ॥</p>${orn}${has(C.tagline)?`<p class="rpb-t">${S(C.tagline)}</p>`:''}
+    <div class="rpb-fam"><b>${bf}</b>${has(C.bride&&C.bride.parents)?`<small>${S(C.bride.parents)}</small>`:''}</div><i class="rpb-amp">&amp;</i>
+    <div class="rpb-fam"><b>${gf}</b>${has(C.groom&&C.groom.parents)?`<small>${S(C.groom.parents)}</small>`:''}</div>
+    ${has(C.invite)?`<p class="rpb-t">${S(C.invite)}</p>`:''}
+    ${ok(wd)?`<div class="rpb-when"><u>${S(dt(wd,{weekday:'long'}).toUpperCase())}</u><b>${S(wdate)}</b>${wtime?`<span>${S(wtime)}</span>`:''}</div>`:''}
+    ${has(C.weddingVenue)?`<p class="rpb-t">${S(C.weddingVenue)}</p>`:''}
+    ${!slug?'<p class="rpb-q">आपके आशीर्वाद और उपस्थिति से हमारा यह शुभ अवसर पूर्ण होगा।</p>':''}`});
+
+  evs.forEach((e,i) => {
+    const em = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(e.date||'').trim());
+    let d0 = em ? new Date(+em[1], +em[2]-1, +em[3]) : null;   /* date only, no time involved */
+    if (em && (d0.getFullYear() !== +em[1] || d0.getMonth() !== +em[2]-1 || d0.getDate() !== +em[3])) d0 = null;
+    const time = has(e.t1) ? rpbTime(e.t1) + (has(e.t2) ? ' – ' + rpbTime(e.t2) : '') : '';
+    const loc = e.map || e.address || e.venue || '';
+    const row = (l,v) => has(v) ? `<div class="rpb-row"><small>${l}</small>${S(v)}</div>` : '';
+    P.push({h:`<div class="rpb-ev v${i%3}">${ok(d0)?`<div class="rpb-dt"><b>${S(dt(d0,{day:'numeric'}))}</b><i>${S(dt(d0,{month:'short'}).toUpperCase())}</i><u>${S(dt(d0,{weekday:'short'}).toUpperCase())}</u></div>`:''}
+      <div class="rpb-eb">${has(e.icon)?`<div class="rpb-ic">${S(e.icon)}</div>`:''}${has(e.title)?`<h3>${S(e.title)}</h3>`:''}${has(e.hi)?`<p class="rpb-hi">${S(e.hi)}</p>`:''}
+      ${row('TIME',time)}${row('VENUE',[...new Set([e.venue,e.address].filter(has))].join(', '))}${row('DRESS CODE',e.dress)}
+      ${has(e.note)?`<p class="rpb-note">${S(e.note)}</p>`:''}
+      ${has(loc)?`<a class="rpb-bt g" target="_blank" rel="noopener" href="${S(gm(loc))}">OPEN MAP</a>`:''}</div></div>`});
+  });
+
+  const ph = [[C.bride && C.bride.photo, C.bride && C.bride.caption], [C.groom && C.groom.photo, C.groom && C.groom.caption]].filter(x => typeof x[0] === 'string' && x[0]);
+  for (let i = 0; i < ph.length; i += 4)
+    P.push({gal:1,h:`<p class="rpb-k">॥ यादें ॥</p>${orn}<div class="rpb-gl">${ph.slice(i,i+4).map(([u,c])=>`<figure class="rpb-fr"><img src="${S(u)}" alt="${S(c||'')}" loading="lazy">${has(c)?`<figcaption>${S(c)}</figcaption>`:''}</figure>`).join('')}</div>`});
+
+  const main = slug ? {} : (evs.find(e => e.id === 'wedding') || {});
+  const vname = C.weddingVenue || main.venue || '', vlink = C.mainVenueMap || vname || main.address || '';
+  let vaddr = (C.mainVenueMap && !/^https?:/i.test(C.mainVenueMap)) ? C.mainVenueMap : (main.address || ''); if (vaddr === vname) vaddr = '';
+  if (has(vname) || has(vaddr) || has(vlink))
+    P.push({h:`<p class="rpb-k">॥ शुभ स्थान ॥</p>${orn}<h3 class="rpb-sc" style="text-align:center;font-size:30px;font-weight:500;margin:6px 0">${S(vname||'Venue')}</h3>
+      ${has(vaddr)?`<p class="rpb-t">${S(vaddr)}</p>`:''}<div style="text-align:center">${has(vlink)?`<a class="rpb-bt" target="_blank" rel="noopener" href="${S(gm(vlink))}">OPEN IN GOOGLE MAPS</a>`:''}</div>`});
+
+  const opts = '<option value="All celebrations">All celebrations</option>' + evs.filter(e => has(e.title)).map(e => `<option>${S(e.title)}</option>`).join('');
+  P.push({h:`<p class="rpb-k">॥ आपकी प्रतीक्षा में ॥</p>${orn}
+    <div class="rpb-cd"${W.hasTime?'':' hidden'}><div><b id="rpbCdD">--</b><small>DAYS</small></div><div><b id="rpbCdH">--</b><small>HRS</small></div><div><b id="rpbCdM">--</b><small>MIN</small></div><div><b id="rpbCdS">--</b><small>SEC</small></div></div><p id="rpbCdMsg"${W.hasTime?'':' hidden'}></p>
+    <form id="rpbRf" class="rpb-rf"${has(C.whatsappNumber)?'':' hidden'}><input id="rpbRn" type="text" placeholder="Your name" autocomplete="name">
+      <div class="rpb-ch"><label><input type="radio" name="rpbAtt" value="Yes" checked><span>Joyfully Accept</span></label><label><input type="radio" name="rpbAtt" value="No"><span>Regretfully Decline</span></label></div>
+      <select id="rpbEvb">${opts}</select><textarea id="rpbRm" placeholder="Your blessings (optional)"></textarea>
+      <a id="rpbWab" class="rpb-bt" target="_blank" rel="noopener">SEND RSVP ON WHATSAPP</a></form>`});
+
+  P.push({h:`<p class="rpb-k">॥ धन्यवाद ॥</p>${orn}${has(C.thanks)?`<p class="rpb-t">${S(C.thanks)}</p>`:''}
+    ${!slug?'<p class="rpb-q">आपका आशीर्वाद ही हमारी सबसे बड़ी भेंट है।<br>May your blessings guide our journey.</p>':''}
+    <h2 class="rpb-sc" style="text-align:center;font-size:32px;font-weight:500;margin:14px 0 2px;line-height:1.2">${bn} &amp; ${gn}</h2>
+    ${has(C.hashtag)?`<p class="rpb-t cap">${S(C.hashtag)}</p>`:''}
+    <div style="text-align:center"><button class="rpb-bt g" type="button" data-go="0">↺ BACK TO COVER</button>
+    ${!slug?`<br><a class="rpb-bt" target="_blank" rel="noopener" href="https://wa.me/${bookingNumber}?text=${encodeURIComponent('Namaste NR INVITATIONS, mujhe Royal Palace Book Wedding Card pasand aaya hai. Kripya price aur booking process batayein.')}">BOOK THIS DESIGN</a>`:''}</div>`});
+
+  const n = P.length;
+  const leaves = P.map((p,i) => `<section class="rpb-pg${p.cover?' rpb-cvp':''}"${p.gal?' data-gal':''} style="z-index:${n-i}">${p.cover ? p.h : `<div class="rpb-in">${p.h}</div><div class="rpb-pn">— ${i} / ${n-1} —</div>`}</section>`).join('');
+  return `<div class="rpb-book" id="rpbBook"><button class="rpb-mu" id="rpbMu" type="button"></button>
+    <div class="rpb-lb" id="rpbLb" hidden><button class="rpb-lbx" id="rpbLbx" type="button" aria-label="Close photo">×</button><img alt=""></div>
+    <div class="rpb-stage" id="rpbStage">${leaves}</div>
+    <div class="rpb-ctl"><button id="rpbPrev" type="button" aria-label="Previous page">‹</button><span id="rpbLbl"></span><button id="rpbNx" type="button" aria-label="Next page">›</button></div></div>`;
+}
+
+function rpbInit(){
+  if (window.__rpbInit) return; window.__rpbInit = true;     /* never initialise twice */
+  const bk = $('#rpbBook'); if (!bk) return;
+  const lbl = $('#rpbLbl'), pv = $('#rpbPrev'), nx = $('#rpbNx');
+  if (!lbl || !pv || !nx || !$('#rpbStage')) return;
+  let pgs = $$('.rpb-pg', bk), n = pgs.length, cur = 0;
+  function go(k){
+    k = Math.max(0, Math.min(n-1, k)); cur = k;
+    pgs.forEach((p,i) => { p.classList.toggle('fl', i < k); p.classList.toggle('cur', i === k); });
+    lbl.textContent = k ? k + ' / ' + (n-1) : 'COVER'; pv.disabled = !k; nx.disabled = k === n-1;
+  }
+  /* gallery: only photos that really load are kept; a gallery page with no photo is removed */
+  const reindex = () => { pgs = $$('.rpb-pg', bk); n = pgs.length;
+    pgs.forEach((p,i) => { p.style.zIndex = n - i; const pn = $('.rpb-pn', p); if (pn) pn.textContent = '— ' + i + ' / ' + (n-1) + ' —'; }); go(cur); };
+  let pend = 0;
+  const settle = () => { if (--pend > 0) return; $$('.rpb-pg[data-gal]', bk).forEach(g => { if (!$('.rpb-fr', g)) g.remove(); }); reindex(); };
+  $$('.rpb-fr img', bk).forEach(im => { pend++; const pr = new Image(); pr.onload = settle; pr.onerror = () => { im.closest('figure').remove(); settle(); }; pr.src = im.src; });
+  pv.onclick = () => go(cur-1); nx.onclick = () => go(cur+1);
+  bk.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(+g.dataset.go); });
+  let sx = 0, sy = 0, sw = true; const st = $('#rpbStage');
+  st.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; sw = !(e.target.closest && e.target.closest('input,textarea,select')); }, {passive:true});
+  st.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (sw && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) go(cur + (dx < 0 ? 1 : -1)); }, {passive:true});
+  document.addEventListener('keydown', e => { if (!bk.classList.contains('on') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || (lb && !lb.hidden)) return;
+    if (e.key === 'ArrowRight') go(cur+1); if (e.key === 'ArrowLeft') go(cur-1); });
+  document.title = ((C.bride && C.bride.name) || '') + ' & ' + ((C.groom && C.groom.name) || '') + ' – Wedding Invitation';
+  /* photo lightbox (tap a photo to enlarge, tap anywhere / × / Esc to close) */
+  const lb = $('#rpbLb'), lbi = lb && $('img', lb);
+  bk.addEventListener('click', e => { const im = e.target.closest && e.target.closest('.rpb-fr img'); if (im && lb && lbi) { lbi.src = im.src; lbi.alt = im.alt; lb.hidden = false; } });
+  if (lb) lb.addEventListener('click', () => { lb.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb) lb.hidden = true; });
+  go(0);
+  document.addEventListener('rpb:open', () => { bk.classList.add('on'); document.body.classList.add('lock'); go(0); setTimeout(() => go(1), 1100); });
+
+  /* countdown (own ids) */
+  const cdBox = $('.rpb-cd', bk), cdMsg = $('#rpbCdMsg'), cdEl = ['D','H','M','S'].map(k => $('#rpbCd' + k));
+  const cdW = rpbWhen(), cdT = cdW.hasTime ? cdW.obj.getTime() : NaN;   /* no stored time = no countdown */
+  if (cdBox && cdEl.every(Boolean) && isFinite(cdT)) {
+    const p2 = n => String(n).padStart(2, '0'); let cdIv = null;
+    const tick = () => {
+      const d = cdT - Date.now();
+      if (d <= 0) { cdEl.forEach(e => { e.textContent = '00'; }); if (d < -1.5 * 864e5) { cdBox.hidden = true; if (cdMsg) cdMsg.hidden = true; if (cdIv) { clearInterval(cdIv); cdIv = null; } } else if (cdMsg) cdMsg.textContent = 'Today we celebrate!'; return; }
+      cdEl[0].textContent = p2(Math.floor(d / 864e5)); cdEl[1].textContent = p2(Math.floor(d % 864e5 / 36e5));
+      cdEl[2].textContent = p2(Math.floor(d % 36e5 / 6e4)); cdEl[3].textContent = p2(Math.floor(d % 6e4 / 1e3));
+    };
+    tick(); if (!cdBox.hidden) cdIv = setInterval(() => { if (!document.hidden) tick(); }, 1000);
+  }
+
+  /* WhatsApp RSVP (own ids); only works when the card has a WhatsApp number */
+  const rf = $('#rpbRf'), wab = $('#rpbWab');
+  if (rf && wab) {
+    const num = String(C.whatsappNumber || '').replace(/\D/g, '');
+    const val = id => { const e = $(id); return e ? String(e.value || '').trim() : ''; };
+    const fill = (s, m) => Object.keys(m).reduce((a, k) => a.split('{' + k + '}').join(m[k]), s);
+    const upd = () => {
+      if (!num) { wab.removeAttribute('href'); return ''; }
+      const sel = rf.querySelector('input[name="rpbAtt"]:checked'), yes = !sel || sel.value === 'Yes';
+      const evb = $('#rpbEvb'), nm = val('#rpbRn'), note = val('#rpbRm');
+      const tpl = (yes ? C.rsvpYes : C.rsvpNo) || (yes ? 'Namaste! {from}{events}We will be delighted to attend the wedding of {bride} & {groom}. {note}' : 'Namaste! {from}We are sorry, we will not be able to attend the wedding of {bride} & {groom}. {note}');
+      const msg = fill(String(tpl), { bride:(C.bride && C.bride.name) || '', groom:(C.groom && C.groom.name) || '', from: nm ? 'This is ' + nm + '. ' : '',
+        events: yes && evb && evb.value ? 'Event: ' + evb.value + '. ' : '', note: note ? 'Message: ' + note : '' }).trim();
+      if (evb) evb.style.display = yes ? '' : 'none';
+      const u = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+      wab.href = u; return u;
+    };
+    rf.addEventListener('input', upd); rf.addEventListener('change', upd);
+    rf.addEventListener('submit', e => { e.preventDefault(); const u = upd(); if (u) window.open(u, '_blank', 'noopener'); });
+    upd();
+  }
+
+  /* background music: no licensed file configured = clear "not configured" status and no controls */
+  const url = (!slug && new URLSearchParams(location.search).get('music')) || RPB_MUSIC_URL;
+  const mu = $('#rpbMu');
+  if (mu) {
+    const lab = s => { mu.dataset.s = s; mu.textContent = {none:'♪ MUSIC NOT CONFIGURED', start:'▶ START MUSIC', on:'🔊 MUTE', mute:'🔇 UNMUTE', err:'♪ MUSIC UNAVAILABLE'}[s]; };
+    if (!url) { lab('none'); mu.disabled = true; }
+    else {
+      const au = new Audio(url); let want = false;
+      au.loop = true; au.preload = 'none'; au.volume = .5;
+      const play = () => au.play().then(() => { want = true; lab(au.muted ? 'mute' : 'on'); }).catch(() => { if (mu.dataset.s !== 'err') lab('start'); });
+      lab('start');
+      mu.onclick = () => { if (au.paused) play(); else { au.muted = !au.muted; lab(au.muted ? 'mute' : 'on'); } };
+      au.onerror = () => lab('err');
+      au.addEventListener('playing', () => lab(au.muted ? 'mute' : 'on'));
+      au.addEventListener('pause', () => { if (!document.hidden && mu.dataset.s !== 'err') lab('start'); });
+      /* delegated, so it never depends on #rpbOpen existing at this moment; the tap is the gesture iPhone Safari needs */
+      document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#rpbOpen')) play(); });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) au.pause(); else if (want) au.play().catch(() => {}); });
+    }
+  }
+}
+
 /* ==========================================================
    NR INVITATIONS - ROYAL PALACE BOOK  (STAGE 1)
    Royal Ivory + Antique Gold
@@ -2062,33 +2355,17 @@ function buildSapphire() {
    Stage 2 will listen to the "rpb:open" event and build the Book.
 ========================================================== */
 function buildPalace(){
+  rpbSafeData();                       /* real cards: never fall back to sample data */
   const safe = v => esc(String(v || ''));
   const nameOf = p => safe((p && (p.name || p.full)) || '');
-  const bName = nameOf(C.bride) || 'Bride';
-  const gName = nameOf(C.groom) || 'Groom';
-  const dateText = C.weddingDate
-    ? fmtD(C.weddingDate,{day:'numeric',month:'long',year:'numeric'})
-    : '';
+  const bName = nameOf(C.bride) || '';
+  const gName = nameOf(C.groom) || '';
+  const W0 = rpbWhen();
+  const dateText = W0.obj ? fmtD(W0.obj,{day:'numeric',month:'long',year:'numeric'}) : '';
 
-  /* Elements the shared code (countdown / RSVP / open buttons) expects.
-     Hidden in Stage 1; Stage 2 replaces them with real pages. */
-  const hold = `<div class="rpb-hold" hidden>
-    <b id="cdd"></b><b id="cdh"></b><b id="cdm"></b><b id="cds"></b><p id="cdmsg"></p>
-    <form id="rf"><input id="rn"><input id="rm"><select id="evb"></select>
-    <input type="radio" name="att" value="Yes" checked><input type="radio" name="att" value="No">
-    <a id="wab"></a></form></div>`;
-
-  const bookLink = !slug
-    ? `<a class="rpb-btn ghost" target="_blank" rel="noopener" href="https://wa.me/${bookingNumber}?text=${encodeURIComponent('Namaste NR INVITATIONS, mujhe Royal Palace Book Wedding Card pasand aaya hai. Kripya price aur booking process batayein.')}">BOOK THIS DESIGN</a>`
-    : '';
-
-  $('#app').innerHTML = hold + `
-  <div class="rpb-next" id="rpbNext" hidden>
-    <p class="cap">STAGE 1 COMPLETE</p>${orn}
-    <h2>${bName} &amp; ${gName}</h2>
-    <p>📖 Book Invitation अगले चरण (Stage 2) में खुलेगी।</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px"><button class="rpb-btn" id="rpbReplay" type="button">↺ INTRO फिर देखें</button>${bookLink}</div>
-  </div>`;
+  /* Stages 2-6: the whole book (with the ids the shared countdown/RSVP code needs) */
+  const app = $('#app'); if (!app) return;
+  app.innerHTML = rpbBook();
 
   /* ivory palace in daylight, gold domes */
   const palaceSvg = `<svg class="rpb-bg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -2144,7 +2421,7 @@ function buildPalace(){
     </g></svg>`;
   };
 
-  const intro = $('#intro');
+  const intro = $('#intro'); if (!intro) return;
   intro.classList.add('rpb-intro');
   intro.dataset.stage = 'mantra';
   intro.innerHTML = `
@@ -2177,15 +2454,13 @@ function buildPalace(){
     <div class="rpb-s3" id="rpbS3">
       <div class="rpb-card">
         <p class="rpb-kick">॥ शुभ विवाह ॥</p>${orn}
-        <p class="rpb-sub">With the blessings of our families</p>
+        ${!slug?'<p class="rpb-sub">With the blessings of our families</p>':''}
         <h1 class="rpb-names"><span>${bName}</span><i>&amp;</i><span>${gName}</span></h1>
         <p class="rpb-date">${safe(dateText)}</p>
         <button class="rpb-open" id="rpbOpen" type="button">OPEN INVITATION</button>
       </div>
     </div>
-  </div>
-  <button id="seal" hidden aria-label="Open invitation"></button>
-  <button id="openBtn" hidden aria-label="Open invitation"></button>`;
+  </div>`;
 
   /* gate arch: one shape used for both the clip and the gold outline */
   const L = [];
@@ -2196,11 +2471,11 @@ function buildPalace(){
   const R = L.slice(0, -1).reverse().map(p => [100 - p[0], p[1]]);
   const poly = [[0,100], ...L, ...R, [100,100]];
   const clip = 'polygon(' + poly.map(p => p[0].toFixed(2) + '% ' + p[1].toFixed(2) + '%').join(',') + ')';
-  const body = $('#rpbGateBody');
+  const body = $('#rpbGateBody'); if (!body) return;
   body.style.clipPath = clip;
   body.style.webkitClipPath = clip;
-  $('#rpbLine').setAttribute('points', poly.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' '));
-  $('#rpbLine2').setAttribute('points', poly.map(p => (50 + (p[0]-50)*.93).toFixed(2) + ',' + (100 + (p[1]-100)*.95).toFixed(2)).join(' '));
+  if ($('#rpbLine')) $('#rpbLine').setAttribute('points', poly.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' '));
+  if ($('#rpbLine2')) $('#rpbLine2').setAttribute('points', poly.map(p => (50 + (p[0]-50)*.93).toFixed(2) + ',' + (100 + (p[1]-100)*.95).toFixed(2)).join(' '));
 
   /* automatic timeline: mantra -> gate -> opening -> names -> leaving */
   const timers = [];
@@ -2223,7 +2498,6 @@ function buildPalace(){
     later(() => {
       intro.classList.add('done');
       document.body.classList.remove('lock', 'pre');
-      const next = $('#rpbNext'); if (next) next.hidden = false;
       scrollTo(0, 0);
       document.dispatchEvent(new CustomEvent('rpb:open', { detail: { stage: 1 } }));
     }, 1500);
@@ -2231,10 +2505,11 @@ function buildPalace(){
 
   body.addEventListener('click', openGate);
   body.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGate(); } });
-  $('#rpbSkip').addEventListener('click', e => { e.stopPropagation(); clearAll(); setStage('names'); });
-  $('#rpbOpen').addEventListener('click', openInvitation);
-  $('#rpbReplay').addEventListener('click', () => location.reload());
+  const sk = $('#rpbSkip'), ob = $('#rpbOpen');
+  if (sk) sk.addEventListener('click', e => { e.stopPropagation(); clearAll(); setStage('names'); });
+  if (ob) ob.addEventListener('click', openInvitation);
 
+  rpbInit();
   later(toGate, 7600);
 }
 
@@ -2264,15 +2539,19 @@ function build(){
     // Load wedding card data from Supabase
 
 
+let rpbCardLoaded = false;
 if (slug) {
-  const { data: card, error } = await db.rpc('get_public_card', {
-    p_slug: slug
-  });
+  let card = null, error = null;
+  try {
+    ({ data: card, error } = await db.rpc('get_public_card', { p_slug: slug }));
+  } catch (err) { error = err; }
 
   if (error) {
     console.error('Card loading error:', error);
-  } else if (card && card.data) {
+  } else if (card && card.data && typeof card.data === 'object' && String(card.data.brideName || '').trim() && String(card.data.groomName || '').trim()) {
+    rpbCardLoaded = true;
     const d = card.data;
+    window.RPB_CARD = d;
 CONFIG.design = demo === 'sapphire' ? 'royal-sapphire-gold' : (card.design || 'royal-maroon-gold');
     CONFIG.bride.full = d.brideName || CONFIG.bride.full;
     CONFIG.bride.name = d.brideName || CONFIG.bride.name;
@@ -2311,34 +2590,46 @@ CONFIG.mainVenueMap = d.mapLink || d.weddingVenue || CONFIG.mainVenueMap;
 // Load bride and groom photos
 
 if (d.photos?.groom) {
-  const { data: groomPhoto, error: groomPhotoError } =
-    await db.storage.from('card-photos')
-      .createSignedUrl(d.photos.groom, 3600);
-
-  if (groomPhotoError) {
-    console.error('Groom photo error:', groomPhotoError);
-  } else if (groomPhoto?.signedUrl) {
-    CONFIG.groom.photo = groomPhoto.signedUrl;
+  try {
+    const { data: groomPhoto, error: groomPhotoError } =
+      await db.storage.from('card-photos')
+        .createSignedUrl(d.photos.groom, 3600);
+    if (groomPhotoError) console.error('Groom photo error:', groomPhotoError);
+    else if (groomPhoto?.signedUrl) CONFIG.groom.photo = groomPhoto.signedUrl;
+  } catch (photoErr) {
+    console.error('Groom photo request failed:', photoErr);
   }
 }
 
 
 
 if (d.photos?.bride) {
-  const { data: bridePhoto, error: bridePhotoError } =
-    await db.storage.from('card-photos')
-      .createSignedUrl(d.photos.bride, 3600);
-
-  if (bridePhotoError) {
-    console.error('Bride photo error:', bridePhotoError);
-  } else if (bridePhoto?.signedUrl) {
-    CONFIG.bride.photo = bridePhoto.signedUrl;
+  try {
+    const { data: bridePhoto, error: bridePhotoError } =
+      await db.storage.from('card-photos')
+        .createSignedUrl(d.photos.bride, 3600);
+    if (bridePhotoError) console.error('Bride photo error:', bridePhotoError);
+    else if (bridePhoto?.signedUrl) CONFIG.bride.photo = bridePhoto.signedUrl;
+  } catch (photoErr) {
+    console.error('Bride photo request failed:', photoErr);
   }
 }
 
   }
+}
+if (slug && !rpbCardLoaded) {
+  /* invalid / unpublished / unreachable card: never fall back to the sample CONFIG data */
+  ['intro','fx','mus','mh','pl','nav'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+  document.body.classList.remove('lock','pre');
+  document.body.style.background = '#f3ead3';
+  document.title = 'Invitation not available';
+  const appEl = document.getElementById('app');
+  if (appEl) appEl.innerHTML = '<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;color:#4a3418;font-family:Georgia,serif"><h1 style="margin:0 0 10px;font-size:28px;font-weight:600;color:#7a5a1c">Invitation not available</h1><p style="margin:0;max-width:320px;line-height:1.6;font-size:17px">This invitation link is not available right now. Please check the link or contact the person who sent it to you.</p></div>';
+  return;
 }
 build();
+/* Royal Palace Book has its own init (rpbInit): skip the old shared countdown/RSVP/canvas/music/open handlers */
+if (document.body.dataset.design === 'royal-palace-book') return;
 
 /* countdown */
 (function(){const t=new Date(C.weddingDate).getTime(),p=n=>String(n).padStart(2,'0');
