@@ -3083,8 +3083,8 @@ CONFIG.design = demo === 'sapphire' ? 'royal-sapphire-gold' : (card.design || 'r
     CONFIG.bride.name = d.brideName || CONFIG.bride.name;
     CONFIG.groom.full = d.groomName || CONFIG.groom.full;
     CONFIG.groom.name = d.groomName || CONFIG.groom.name;
-CONFIG.bride.parents = d.brideParents || CONFIG.bride.parents;
-CONFIG.groom.parents = d.groomParents || CONFIG.groom.parents;
+CONFIG.bride.parents = (d.brideParents || '').trim();
+CONFIG.groom.parents = (d.groomParents || '').trim();
    CONFIG.bride.caption = (d.brideCaption || '').trim();
 CONFIG.groom.caption = (d.groomCaption || '').trim();
     CONFIG.weddingDate = d.weddingDate || CONFIG.weddingDate;
