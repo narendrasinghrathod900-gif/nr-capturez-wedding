@@ -2977,7 +2977,7 @@ function buildPink(){
 
   /* ribbon pull-to-open */
   const wrap = document.getElementById('prRibbon');
-  const bow = document.getElementById('prBow');
+  const bow = wrap.querySelector('.pr-ribbon-photo') || document.getElementById('prBow');
   let opened = false;
   function petals(){
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
