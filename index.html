@@ -1108,8 +1108,9 @@ body[data-design="lotus-lake-palace"] #intro{padding:0;overflow:hidden;backgroun
 .ll-galbtn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid #d9a94f;background:rgba(7,51,47,.8);color:#ffe9b8;font-size:26px;cursor:pointer}
 .ll-prev{left:12px}.ll-next{right:12px}
 .ll-dots{display:flex;gap:2px;justify-content:center;flex-wrap:wrap;margin:12px 0 6px}
-.ll-dots button{width:24px;height:24px;padding:0;border:0;border-radius:50%;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent!important;background-image:radial-gradient(circle,rgba(217,169,79,.55) 0 4px,transparent 5px)!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
-.ll-dots button.on{background:transparent!important;background-image:radial-gradient(circle,#ffd9e4 0 5px,transparent 6px)!important}
+.ll-dots{gap:10px;padding:8px 0}
+.ll-dots span{display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(217,169,79,.55);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ll-dots span.on{background:#ffd9e4;transform:scale(1.25)}
 .ll-galcount{letter-spacing:.3em;font-size:11px;color:#d9c48f}
 .ll-map{width:100%;height:320px;border:2px solid rgba(217,169,79,.55);border-radius:20px}
 .ll-btn{display:inline-block;background:linear-gradient(135deg,#b7791f,#d9a94f);color:#fff;text-decoration:none;border:0;border-radius:999px;padding:15px 28px;letter-spacing:.14em;font-size:13px;cursor:pointer;box-shadow:0 12px 28px rgba(124,90,23,.22);margin-top:18px;font-family:inherit}
@@ -3188,8 +3189,15 @@ function buildLotus(){
   const dateText = wdate.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const dateShort = wdate.toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,' · ');
   const timeText = C.weddingTime || wdate.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
-  const cityText = (venue || mapQ || '').split(',')[0].trim();
-  const hashtag = C.hashtag || ('#' + groom.replace(/\s+/g,'') + 'Weds' + bride.replace(/\s+/g,''));
+  const cityParts = String(venue || '').split(',').map(x => x.trim()).filter(Boolean);
+  const mapParts = String(mapQ || '').split(',').map(x => x.trim()).filter(Boolean);
+  const cityText = cityParts.length > 1 ? cityParts[cityParts.length - 1]
+    : (mapParts.length > 1 && cityParts.length && mapParts[0].toLowerCase().includes(cityParts[0].toLowerCase())
+        ? mapParts[mapParts.length - 1] : '');
+  const firstWord = n => { const w = String(n || '').trim().split(/\s+/)[0].replace(/[^A-Za-z0-9]/g,'');
+    return w ? w.charAt(0).toUpperCase() + w.slice(1) : ''; };
+  const groomFirst = firstWord(C.groom && C.groom.name), brideFirst = firstWord(C.bride && C.bride.name);
+  const hashtag = (groomFirst && brideFirst) ? '#' + groomFirst + 'Weds' + brideFirst : '';
   const heroPhoto = C.couplePhoto || LL_IMG.hero;
 
   const intro = $('#intro');
@@ -3215,10 +3223,13 @@ function buildLotus(){
     const when = isNaN(st) ? '' : st.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short',year:'numeric'})
       + ' · ' + st.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
     const evMap = e.map || e.address || e.venue || mapQ;
+    const evVenue = String(e.venue || '').trim(), evAddr = String(e.address || '').trim();
+    const evAddrExtra = evAddr.split(',').map(x => x.trim()).filter(x => x && !evVenue.toLowerCase().includes(x.toLowerCase())).join(', ');
+    const evPlace = evVenue && evAddrExtra ? evVenue + ', ' + evAddrExtra : (evVenue || evAddr);
     return `<article class="ll-event"><img src="${llEventImg(e.title)}" alt="${esc(e.title)}" loading="lazy"><div class="ll-in">
       <h3>${esc(e.title)}</h3>
       ${when ? `<div class="ll-when">${esc(when)}</div>` : ''}
-      ${e.venue ? `<p>${esc(e.venue)}</p>` : ''}
+      ${evPlace ? `<p>${esc(evPlace)}</p>` : ''}
       ${e.note ? `<p>${esc(e.note)}</p>` : ''}
       ${e.dress ? `<p><b>Dress code:</b> ${esc(e.dress)}</p>` : ''}
       ${evMap ? `<a class="ll-btn teal" target="_blank" rel="noopener" href="${gmaps(evMap)}">VIEW LOCATION</a>` : ''}
@@ -3285,7 +3296,7 @@ function buildLotus(){
   ${galleryHtml}
 
   <section class="ll-sec">
-    <div class="ll-eyebrow">Venue</div><div class="ll-h2">Meet Us${cityText ? ' in ' + esc(cityText) : ''}</div>
+    <div class="ll-eyebrow">Venue</div><div class="ll-h2">${cityText ? 'Meet Us in ' + esc(cityText) : 'Find the Venue'}</div>
     ${venue ? `<p class="ll-lead">${esc(venue)}</p>` : ''}
     ${mapQ ? `<iframe class="ll-map" title="Map" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&amp;output=embed"></iframe>
     <br><a class="ll-btn teal" target="_blank" rel="noopener" href="${gmaps(mapQ)}">GET DIRECTIONS</a>` : ''}
@@ -3306,10 +3317,10 @@ function buildLotus(){
     <div class="ll-thanks" id="llThanks"><div class="ll-script">Thank You!</div>
       <p class="ll-lead" style="color:#e8ddc4" id="llThanksMsg">Your reply has been received with love.</p>
       <a class="ll-btn" id="llWaBtn" target="_blank" rel="noopener" href="#">OPEN WHATSAPP</a></div>
-    <div class="ll-rule"></div>
+    ${hashtag ? `<div class="ll-rule"></div>
     <div class="ll-hash">${esc(hashtag)}</div>
     <button class="ll-btn teal" id="llCopyHash" type="button">COPY HASHTAG</button>
-    <p class="ll-note" id="llCopyMsg"></p>
+    <p class="ll-note" id="llCopyMsg"></p>` : ''}
   </section>
 
   <section class="ll-sec ll-closing">
@@ -3342,9 +3353,12 @@ function buildLotus(){
       dots.forEach((b,i) => b.className = i === gi ? 'on' : '');
     };
     galleryPhotos.forEach((src,i) => {
-      const b = document.createElement('button'); b.type = 'button';
+      const b = document.createElement('span');
+      b.setAttribute('role','button'); b.setAttribute('tabindex','0');
       b.setAttribute('aria-label','Photo ' + (i+1));
-      b.onclick = () => showGal(i); dotsBox.appendChild(b); dots.push(b);
+      b.onclick = () => showGal(i);
+      b.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showGal(i); } };
+      dotsBox.appendChild(b); dots.push(b);
     });
     document.getElementById('llPrev').onclick = () => showGal(gi-1);
     document.getElementById('llNext').onclick = () => showGal(gi+1);
@@ -3381,7 +3395,8 @@ function buildLotus(){
     window.open(waUrl, '_blank');
   });
 
-  document.getElementById('llCopyHash').onclick = () => {
+  const llCopyBtn = document.getElementById('llCopyHash');
+  if (llCopyBtn) llCopyBtn.onclick = () => {
     const done = () => { document.getElementById('llCopyMsg').textContent = 'Copied: ' + hashtag; };
     if (navigator.clipboard && navigator.clipboard.writeText)
       navigator.clipboard.writeText(hashtag).then(done, done);
