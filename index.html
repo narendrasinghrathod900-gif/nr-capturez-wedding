@@ -1457,11 +1457,11 @@ body[data-design="shaadi-wala-ghar"] section{padding:0;overflow:visible}
 @media (prefers-reduced-motion:reduce){.sg-root .sg-rick img,.sg-root .sg-rick .sg-frameB{animation:none}}
 .sg-root .sg-board{position:absolute;transform:translate(-50%,-50%);z-index:5;text-align:center;pointer-events:none;width:44%}
 .sg-root .sg-board span{display:block;font-size:22px;color:#5a2c14;font-weight:700;text-shadow:0 1px 0 rgba(255,250,235,.8);white-space:nowrap}
-.sg-root .sg-gate-scene{background:#e9cf9f}
-.sg-root .sg-interior-img{z-index:1;opacity:1}
-.sg-root .sg-gateworld{position:absolute;inset:0;z-index:2;overflow:hidden}
+.sg-root .sg-gate-scene{background:#e9cf9f;container-type:size}
+.sg-root .sg-interior-img{position:absolute;left:32.74%;top:45.02%;width:30%;height:48%;object-fit:fill;display:block;z-index:1;opacity:1}
+.sg-root .sg-gateworld{position:absolute;left:50%;top:50%;width:max(100%,calc(100dvh*.73678));width:max(100cqw,73.678cqh);aspect-ratio:641/870;transform:translate(-50%,-50%);transform-origin:47.74% 69.02%;z-index:2}.sg-root .sg-facade-img{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}.sg-root #sgGateBoard{left:48.2%;top:50%;width:40%;z-index:5}.sg-root #sgGateBoard span{font-size:clamp(15px,5.4cqw,28px)}
 .sg-root .sg-gate-road{z-index:1}
-.sg-root .sg-leaves{position:absolute;display:flex;perspective:900px;z-index:4;pointer-events:none}
+.sg-root .sg-leaves{position:absolute;left:35.88%;top:62.30%;width:23.71%;height:25.72%;display:flex;perspective:900px;z-index:4;pointer-events:none}
 .sg-root .sg-leaf2{flex:1;height:100%}
 .sg-root .sg-leaf2.sg-l{transform-origin:0% 50%}
 .sg-root .sg-leaf2.sg-r{transform-origin:100% 50%}
@@ -4513,7 +4513,7 @@ function buildGhar(){
   <div class="sg-progress" id="sgProgress"></div>
   <button class="sg-musicbtn" id="sgMusicBtn" aria-label="Song on or off">&#9834;&nbsp; SONG</button>
   <audio id="sgSong" src="${SG_IMG.song}" loop preload="none"></audio>
-  ${isDemo ? '<div class="sg-ver">Shaadi Wala Ghar v8</div>' : ''}
+  ${isDemo ? '<div class="sg-ver">Shaadi Wala Ghar v9</div>' : ''}
 
   <div class="sg-scene" data-dur="16000" id="sgOpenScene">
     <img class="sg-bgimg sg-roadcam" style="object-position:6% 62%" src="${SG_IMG.road}" alt="Camera travelling along the road with the rickshaw, houses sliding past, arriving at the decorated wedding house">
@@ -4528,9 +4528,9 @@ function buildGhar(){
   </div>
 
   <div class="sg-scene sg-gate-scene" data-dur="30000" data-hold="1" data-pill="17500" id="sgGateScene">
-    <img class="sg-bgimg sg-interior-img" id="sgInteriorImg" src="${SG_IMG.interior}" alt="Two girls standing at the two sides inside the gate, both showering flower petals from raised hands">
     <div class="sg-gateworld" id="sgGateWorld">
-      <img class="sg-bgimg sg-facade-img" id="sgFacadeImg" src="${SG_IMG.facade}" alt="The decorated wedding house gate, camera slowly moving in as both wooden leaves open inward">
+      <img class="sg-interior-img" id="sgInteriorImg" src="${SG_IMG.interior}" alt="Two girls standing at the two sides inside the gate, both showering flower petals from raised hands">
+      <img class="sg-facade-img" id="sgFacadeImg" src="${SG_IMG.facade}" alt="The decorated wedding house gate, camera slowly moving in as both wooden leaves open inward">
       <div class="sg-leaves" id="sgLeaves">
         <div class="sg-leaf2 sg-l" id="sgLeafL"><img src="${SG_IMG.leafL}" alt=""></div>
         <div class="sg-leaf2 sg-r" id="sgLeafR"><img src="${SG_IMG.leafR}" alt=""></div>
@@ -4675,7 +4675,7 @@ function buildGhar(){
   }
   function animateGate(scene,dur){
     const W = player.clientWidth, H = player.clientHeight;
-    const world = q('#sgGateWorld',scene), interior = q('#sgInteriorImg',scene);
+    const world = q('#sgGateWorld',scene), facade = q('#sgFacadeImg',scene);
     const leaves = q('#sgLeaves',scene), leafL = q('#sgLeafL',scene), leafR = q('#sgLeafR',scene);
     const board = q('#sgGateBoard',scene), panel = q('.sg-wallnames',scene);
     const D = (dur||20000)/1000, t0 = performance.now();
@@ -4683,51 +4683,39 @@ function buildGhar(){
     const seg = (t,a,b) => clamp01((t-a)/(b-a));
     const easeIO = v => { v = clamp01(v); return v<.5 ? 4*v*v*v : 1-Math.pow(-2*v+2,3)/2; };
     const heavy = v => { v = clamp01(v); return v*v*v*(v*(v*6-15)+10); };
-    /* facade painting (641x870) shown cover; door measured in the painting */
+    /* Percentage geometry inside the facade box (641x870, cover-sized in
+       CSS): doorway x 35.88-59.59%, y 62.30-88.02% of the painting;
+       interior box left 32.74%, top 45.02%, width 30%, height 48%, so
+       the doorway always frames the two girls and courtyard at any
+       screen size. Only ratios are computed here, never fixed px. */
     const FA = 641/870;
-    const dispH = Math.max(H, W/FA), dispW = FA*dispH;
-    const ox = (dispW-W)/2, oy = (dispH-H)/2;
-    const doorL = .3567*dispW-ox, doorT = .6216*dispH-oy;
-    const doorW = (.6004-.3567)*dispW, doorH = (.8836-.6216)*dispH;
-    leaves.style.left = doorL+'px'; leaves.style.top = doorT+'px';
-    leaves.style.width = doorW+'px'; leaves.style.height = doorH+'px';
+    const Fw = Math.max(W, H*FA), Fh = Fw/FA;
+    const cx = (W-Fw)/2 + .4774*Fw, cy = (H-Fh)/2 + .6902*Fh;
+    const dxPct = (W/2-cx)/Fw*100, dyPct = (H/2-cy)/Fh*100;
+    const finalScale = Math.max(1.6, W/(.30*Fw));
     leaves.style.opacity = '1';
-    board.style.left = (W/2)+'px'; board.style.top = (.5*dispH-oy)+'px';
-    board.style.width = (dispW*.40)+'px';
-    board.firstElementChild.style.fontSize = Math.max(15, W*.055)+'px';
-    board.style.transform = 'translate(-50%,-50%)'; board.style.opacity = '1';
+    facade.style.opacity = '1'; board.style.opacity = '1';
     if (panel){ panel.style.opacity = '0'; panel.style.transform = 'translateX(-50%) translateY(16px)'; }
-    world.style.transformOrigin = (doorL+doorW/2)+'px '+(doorT+doorH*.55)+'px';
-    /* interior starts small, centred on the doorway, so the girls and
-       courtyard are what shows between the opening leaves */
-    interior.style.transformOrigin = (doorL+doorW/2)+'px '+(doorT+doorH/2)+'px';
-    interior.style.transform = 'translateY('+(doorH*.32)+'px) scale(.42)';
-    world.style.opacity = '1';
     leafL.style.transform = 'rotateY(0deg)'; leafR.style.transform = 'rotateY(0deg)';
     (function step(now){
       if (!scene.classList.contains('sg-active')) return;
       const t = Math.min(D,(now-t0)/1000);
-      /* one gate only: facade has a real doorway, interior is behind it.
-         Camera pushes in, leaves open inward, camera passes through. */
-      /* clear stages: 0-2.6 camera arrives at gate; 2.6-5.7 leaves open
-         slowly, girls/courtyard visible through doorway (interior is
-         scaled to the doorway); 5.9-8.7 camera passes through as the
-         facade grows past the edges and the interior grows to full
-         screen; only then, 8.8-9.6, names panel arrives with its text. */
+      /* one gate only: facade has a real transparent doorway, interior
+         sits behind it inside the same box. 0-2.6 camera arrives;
+         2.6-5.8 leaves open slowly, girls visible through doorway;
+         5.9-8.7 camera passes through (whole box grows, interior
+         centre moves to screen centre); facade/leaves/board fade
+         8.2-9.0; only then names panel arrives with its text. */
       const push = easeIO(seg(t,.4,2.6));
       const through = easeIO(seg(t,5.9,8.7));
-      const scale = lerp(1,1.14,push) + through*1.25;
-      world.style.transform = 'scale('+scale+')';
-      world.style.opacity = String(1-seg(t,8.2,9.0));
+      const scale = lerp(lerp(1,1.14,push), finalScale, through);
+      world.style.transform = 'translate(calc(-50% + '+(dxPct*through).toFixed(3)+'%), calc(-50% + '+(dyPct*through).toFixed(3)+'%)) scale('+scale.toFixed(4)+')';
+      const fade = String(1-seg(t,8.2,9.0));
+      facade.style.opacity = fade; board.style.opacity = fade;
       const openL = heavy(seg(t,2.6,5.6)), openR = heavy(seg(t,2.8,5.8));
       leafL.style.transform = 'rotateY('+(80*openL)+'deg)';
       leafR.style.transform = 'rotateY('+(-80*openR)+'deg)';
-      leaves.style.opacity = String(1-seg(t,8.4,9.0));
-      const inP = easeIO(seg(t,5.9,9.2));
-      const settle = easeIO(seg(t,9.2,30));
-      const iScale = lerp(lerp(.42,1.02,inP),1,settle);
-      const iY = lerp(doorH*.32,0,inP);
-      interior.style.transform = 'translateY('+iY+'px) scale('+iScale+')';
+      leaves.style.opacity = fade;
       if (panel){
         const pp = easeIO(seg(t,8.8,9.6));
         panel.style.opacity = String(pp);
