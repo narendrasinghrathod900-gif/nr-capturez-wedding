@@ -1466,7 +1466,7 @@ body[data-design="shaadi-wala-ghar"] section{padding:0;overflow:visible}
 .sg-root .sg-leaf2.sg-l{transform-origin:0% 50%}
 .sg-root .sg-leaf2.sg-r{transform-origin:100% 50%}
 .sg-root .sg-leaf2 img{width:100%;height:100%;display:block}
-.sg-root .sg-wallnames{position:absolute;top:6.5%;left:50%;transform:translateX(-50%);width:min(92%,430px);text-align:center;z-index:6;padding:14px 18px 13px;pointer-events:none;background:linear-gradient(180deg,rgba(253,246,233,.93),rgba(250,238,214,.90));border:1px solid rgba(220,188,126,.85);border-radius:18px;box-shadow:0 18px 44px rgba(74,36,24,.30)}
+.sg-root .sg-wallnames{opacity:0;position:absolute;top:6.5%;left:50%;transform:translateX(-50%);width:min(92%,430px);text-align:center;z-index:6;padding:14px 18px 13px;pointer-events:none;background:linear-gradient(180deg,rgba(253,246,233,.93),rgba(250,238,214,.90));border:1px solid rgba(220,188,126,.85);border-radius:18px;box-shadow:0 18px 44px rgba(74,36,24,.30)}
 .sg-root .sg-wallnames .sg-shubh{font-size:15px;color:var(--sg-maroon)}
 .sg-root .sg-wallnames .sg-with{font-style:italic;font-size:14.5px;color:#7a4a2a;margin-top:1px;line-height:1.25}
 .sg-root .sg-wallnames h1,.sg-root .sg-wallnames h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(30px,8.2vw,40px);color:var(--sg-maroon);line-height:1.12;white-space:nowrap}
@@ -1475,13 +1475,13 @@ body[data-design="shaadi-wala-ghar"] section{padding:0;overflow:visible}
 .sg-root .sg-wallnames .sg-date{margin-top:6px;font-family:'Jost',sans-serif;letter-spacing:.22em;font-size:11.5px;line-height:1.5;color:#6b3a1c}
 .sg-root .sg-write{clip-path:inset(-10% 102% -10% 0)}
 .sg-root .sg-scene.sg-active .sg-write{animation:sg-writing 1.5s ease forwards}
-.sg-root .sg-scene.sg-active .sg-w1{animation-delay:9.4s}
-.sg-root .sg-scene.sg-active .sg-w2{animation-delay:10s}
-.sg-root .sg-scene.sg-active .sg-w3{animation-delay:10.7s}
-.sg-root .sg-scene.sg-active .sg-w4{animation-delay:11.4s}
-.sg-root .sg-scene.sg-active .sg-w5{animation-delay:12s}
-.sg-root .sg-scene.sg-active .sg-w6{animation-delay:12.6s}
-.sg-root .sg-scene.sg-active .sg-w7{animation-delay:13.2s}
+.sg-root .sg-scene.sg-active .sg-w1{animation-delay:9.2s}
+.sg-root .sg-scene.sg-active .sg-w2{animation-delay:9.8s}
+.sg-root .sg-scene.sg-active .sg-w3{animation-delay:10.5s}
+.sg-root .sg-scene.sg-active .sg-w4{animation-delay:11.2s}
+.sg-root .sg-scene.sg-active .sg-w5{animation-delay:11.9s}
+.sg-root .sg-scene.sg-active .sg-w6{animation-delay:12.5s}
+.sg-root .sg-scene.sg-active .sg-w7{animation-delay:13.1s}
 @keyframes sg-writing{to{clip-path:inset(-10% -2% -10% 0)}}
 .sg-root .sg-evplaque{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 56px);transform:translateX(-50%) translateY(-22px);z-index:6;width:min(88%,400px);text-align:center;background:linear-gradient(180deg,rgba(253,246,233,.95),rgba(250,238,214,.92));border:1px solid #dcbc7e;border-radius:8px;padding:12px 18px 11px;box-shadow:0 16px 40px rgba(50,20,0,.38);opacity:0;transition:opacity 1.3s ease 1.2s,transform 1.3s ease 1.2s;pointer-events:none}
 .sg-root .sg-evplaque.sg-bottom{top:auto;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 86px);transform:translateX(-50%) translateY(22px)}
@@ -4513,7 +4513,7 @@ function buildGhar(){
   <div class="sg-progress" id="sgProgress"></div>
   <button class="sg-musicbtn" id="sgMusicBtn" aria-label="Song on or off">&#9834;&nbsp; SONG</button>
   <audio id="sgSong" src="${SG_IMG.song}" loop preload="none"></audio>
-  ${isDemo ? '<div class="sg-ver">Shaadi Wala Ghar v6</div>' : ''}
+  ${isDemo ? '<div class="sg-ver">Shaadi Wala Ghar v7</div>' : ''}
 
   <div class="sg-scene" data-dur="16000" id="sgOpenScene">
     <img class="sg-bgimg sg-roadcam" style="object-position:6% 62%" src="${SG_IMG.road}" alt="Camera travelling along the road with the rickshaw, houses sliding past, arriving at the decorated wedding house">
@@ -4527,7 +4527,7 @@ function buildGhar(){
     </div>
   </div>
 
-  <div class="sg-scene sg-gate-scene" data-dur="20000" id="sgGateScene">
+  <div class="sg-scene sg-gate-scene" data-dur="30000" data-hold="1" data-pill="17500" id="sgGateScene">
     <img class="sg-bgimg sg-interior-img" id="sgInteriorImg" src="${SG_IMG.interior}" alt="Two girls standing at the two sides inside the gate, both showering flower petals from raised hands">
     <div class="sg-gateworld" id="sgGateWorld">
       <img class="sg-bgimg sg-facade-img" id="sgFacadeImg" src="${SG_IMG.facade}" alt="The decorated wedding house gate, camera slowly moving in as both wooden leaves open inward">
@@ -4642,8 +4642,8 @@ function buildGhar(){
     const g = roadGeom(W,H,posX,posY);
     board.style.left = (g.left+.685*g.dispW)+'px';
     board.style.top = (g.top+.480*g.dispH)+'px';
-    board.style.width = (g.dispW*.118)+'px';
-    board.firstElementChild.style.fontSize = Math.max(13,g.dispW*.0132)+'px';
+    board.style.width = (g.dispW*.104)+'px';
+    board.firstElementChild.style.fontSize = Math.max(12,g.dispW*.0116)+'px';
     board.style.transform = 'translate(-50%,-50%)';
     return g;
   }
@@ -4658,10 +4658,12 @@ function buildGhar(){
     (function step(now){
       if (!scene.classList.contains('sg-active')) return;
       const tt = Math.min(D,(now-t0)/1000);
-      const pan = smooth(1.8,14.2,tt);
-      const posX = lerp(6,68,pan);
+      const pan = smooth(1.8,11.8,tt);
+      const posX = lerp(6,70,pan);
       img.style.objectPosition = posX+'% 62%';
-      boardPos(board,W,H,posX,62);
+      const bg = boardPos(board,W,H,posX,62);
+      const bcx = bg.left+.685*bg.dispW, bhw = bg.dispW*.052;
+      board.style.opacity = String(clamp01((W-6-(bcx+bhw))/30) * clamp01(((bcx-bhw)-6)/30));
       let x;
       if (tt < 1.8) x = lerp(-rickW*1.18, trackX, smooth(0,1.8,tt));
       else if (tt < 10.5) x = trackX;
@@ -4675,7 +4677,7 @@ function buildGhar(){
     const W = player.clientWidth, H = player.clientHeight;
     const world = q('#sgGateWorld',scene), interior = q('#sgInteriorImg',scene);
     const leaves = q('#sgLeaves',scene), leafL = q('#sgLeafL',scene), leafR = q('#sgLeafR',scene);
-    const board = q('#sgGateBoard',scene);
+    const board = q('#sgGateBoard',scene), panel = q('.sg-wallnames',scene);
     const D = (dur||20000)/1000, t0 = performance.now();
     if (raf) cancelAnimationFrame(raf);
     const seg = (t,a,b) => clamp01((t-a)/(b-a));
@@ -4694,6 +4696,7 @@ function buildGhar(){
     board.style.width = (dispW*.40)+'px';
     board.firstElementChild.style.fontSize = Math.max(15, W*.055)+'px';
     board.style.transform = 'translate(-50%,-50%)'; board.style.opacity = '1';
+    if (panel){ panel.style.opacity = '0'; panel.style.transform = 'translateX(-50%) translateY(16px)'; }
     world.style.transformOrigin = (doorL+doorW/2)+'px '+(doorT+doorH*.55)+'px';
     world.style.opacity = '1';
     leafL.style.transform = 'rotateY(0deg)'; leafR.style.transform = 'rotateY(0deg)';
@@ -4702,20 +4705,28 @@ function buildGhar(){
       const t = Math.min(D,(now-t0)/1000);
       /* one gate only: facade has a real doorway, interior is behind it.
          Camera pushes in, leaves open inward, camera passes through. */
-      const push = easeIO(seg(t,.6,4.6));
-      const through = easeIO(seg(t,5,8.6));
-      const scale = lerp(1,1.22,push) + through*.55;
+      /* clear stages: 0-2.6 camera arrives at gate; 2.6-5.7 leaves open
+         slowly, interior visible through doorway; 5.9-8.7 camera passes
+         through; only then, 8.6-9.4, names panel arrives with its text. */
+      const push = easeIO(seg(t,.4,2.6));
+      const through = easeIO(seg(t,5.9,8.7));
+      const scale = lerp(1,1.14,push) + through*.8;
       world.style.transform = 'scale('+scale+')';
-      world.style.opacity = String(1-seg(t,7.2,8.8));
-      const openL = heavy(seg(t,3.8,6.8)), openR = heavy(seg(t,4.1,7.1));
+      world.style.opacity = String(1-seg(t,7.7,8.7));
+      const openL = heavy(seg(t,2.6,5.6)), openR = heavy(seg(t,2.8,5.8));
       leafL.style.transform = 'rotateY('+(80*openL)+'deg)';
       leafR.style.transform = 'rotateY('+(-80*openR)+'deg)';
-      leaves.style.opacity = String(1-seg(t,6.9,8.2));
-      const inP = easeIO(seg(t,4,9.2));
-      const settle = easeIO(seg(t,9.2,20));
-      const iScale = lerp(lerp(1.28,1.04,inP),1,settle);
-      const iY = lerp(-5,0,inP);
+      leaves.style.opacity = String(1-seg(t,7.9,8.7));
+      const inP = easeIO(seg(t,5.9,9.4));
+      const settle = easeIO(seg(t,9.4,30));
+      const iScale = lerp(lerp(1.16,1.02,inP),1,settle);
+      const iY = lerp(-4,0,inP);
       interior.style.transform = 'scale('+iScale+') translateY('+iY+'%)';
+      if (panel){
+        const pp = easeIO(seg(t,8.6,9.4));
+        panel.style.opacity = String(pp);
+        panel.style.transform = 'translateX(-50%) translateY('+lerp(16,0,pp)+'px)';
+      }
       if (t < D) raf = requestAnimationFrame(step);
     })(performance.now());
   }
@@ -4764,7 +4775,7 @@ function buildGhar(){
     const scene = scenes[cur];
     holding = false; tapPill.classList.remove('sg-show'); tapPill.hidden = true;
     const dur = parseInt(scene.dataset.dur||'0',10);
-    if (scene.id === 'sgGateScene'){ animateGate(scene,dur); petals(scene,7.6,true); }
+    if (scene.id === 'sgGateScene'){ animateGate(scene,dur); petals(scene,8.4,true); }
     else if (scene.id === 'sgOpenScene') animateOpening(scene,dur);
     else animateCam(scene,dur||9000);
     if (scene.dataset.mandap) petals(scene,1.2,false);
