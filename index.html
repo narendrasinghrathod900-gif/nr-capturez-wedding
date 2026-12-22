@@ -1473,7 +1473,7 @@ body[data-design="shaadi-wala-ghar"] section{padding:0;overflow:visible}
 .sg-root .sg-wallnames .sg-parents{font-size:13.5px;color:#5f3a20;line-height:1.28}
 .sg-root .sg-wallnames .sg-amp{font-family:'Great Vibes',cursive;font-size:24px;color:var(--sg-gold);line-height:1}
 .sg-root .sg-wallnames .sg-date{margin-top:6px;font-family:'Jost',sans-serif;letter-spacing:.22em;font-size:11.5px;line-height:1.5;color:#6b3a1c}
-.sg-root .sg-write{clip-path:inset(-10% 102% -10% 0)}
+.sg-root .sg-write{clip-path:inset(-10% 102% -10% 0)} .sg-root .sg-wallnames .sg-write{clip-path:none;animation:none}
 .sg-root .sg-scene.sg-active .sg-write{animation:sg-writing 1.5s ease forwards}
 .sg-root .sg-scene.sg-active .sg-w1{animation-delay:9.2s}
 .sg-root .sg-scene.sg-active .sg-w2{animation-delay:9.8s}
@@ -4513,7 +4513,7 @@ function buildGhar(){
   <div class="sg-progress" id="sgProgress"></div>
   <button class="sg-musicbtn" id="sgMusicBtn" aria-label="Song on or off">&#9834;&nbsp; SONG</button>
   <audio id="sgSong" src="${SG_IMG.song}" loop preload="none"></audio>
-  ${isDemo ? '<div class="sg-ver">Shaadi Wala Ghar v7</div>' : ''}
+  ${isDemo ? '<div class="sg-ver">Shaadi Wala Ghar v8</div>' : ''}
 
   <div class="sg-scene" data-dur="16000" id="sgOpenScene">
     <img class="sg-bgimg sg-roadcam" style="object-position:6% 62%" src="${SG_IMG.road}" alt="Camera travelling along the road with the rickshaw, houses sliding past, arriving at the decorated wedding house">
@@ -4698,6 +4698,10 @@ function buildGhar(){
     board.style.transform = 'translate(-50%,-50%)'; board.style.opacity = '1';
     if (panel){ panel.style.opacity = '0'; panel.style.transform = 'translateX(-50%) translateY(16px)'; }
     world.style.transformOrigin = (doorL+doorW/2)+'px '+(doorT+doorH*.55)+'px';
+    /* interior starts small, centred on the doorway, so the girls and
+       courtyard are what shows between the opening leaves */
+    interior.style.transformOrigin = (doorL+doorW/2)+'px '+(doorT+doorH/2)+'px';
+    interior.style.transform = 'translateY('+(doorH*.32)+'px) scale(.42)';
     world.style.opacity = '1';
     leafL.style.transform = 'rotateY(0deg)'; leafR.style.transform = 'rotateY(0deg)';
     (function step(now){
@@ -4706,24 +4710,26 @@ function buildGhar(){
       /* one gate only: facade has a real doorway, interior is behind it.
          Camera pushes in, leaves open inward, camera passes through. */
       /* clear stages: 0-2.6 camera arrives at gate; 2.6-5.7 leaves open
-         slowly, interior visible through doorway; 5.9-8.7 camera passes
-         through; only then, 8.6-9.4, names panel arrives with its text. */
+         slowly, girls/courtyard visible through doorway (interior is
+         scaled to the doorway); 5.9-8.7 camera passes through as the
+         facade grows past the edges and the interior grows to full
+         screen; only then, 8.8-9.6, names panel arrives with its text. */
       const push = easeIO(seg(t,.4,2.6));
       const through = easeIO(seg(t,5.9,8.7));
-      const scale = lerp(1,1.14,push) + through*.8;
+      const scale = lerp(1,1.14,push) + through*1.25;
       world.style.transform = 'scale('+scale+')';
-      world.style.opacity = String(1-seg(t,7.7,8.7));
+      world.style.opacity = String(1-seg(t,8.2,9.0));
       const openL = heavy(seg(t,2.6,5.6)), openR = heavy(seg(t,2.8,5.8));
       leafL.style.transform = 'rotateY('+(80*openL)+'deg)';
       leafR.style.transform = 'rotateY('+(-80*openR)+'deg)';
-      leaves.style.opacity = String(1-seg(t,7.9,8.7));
-      const inP = easeIO(seg(t,5.9,9.4));
-      const settle = easeIO(seg(t,9.4,30));
-      const iScale = lerp(lerp(1.16,1.02,inP),1,settle);
-      const iY = lerp(-4,0,inP);
-      interior.style.transform = 'scale('+iScale+') translateY('+iY+'%)';
+      leaves.style.opacity = String(1-seg(t,8.4,9.0));
+      const inP = easeIO(seg(t,5.9,9.2));
+      const settle = easeIO(seg(t,9.2,30));
+      const iScale = lerp(lerp(.42,1.02,inP),1,settle);
+      const iY = lerp(doorH*.32,0,inP);
+      interior.style.transform = 'translateY('+iY+'px) scale('+iScale+')';
       if (panel){
-        const pp = easeIO(seg(t,8.6,9.4));
+        const pp = easeIO(seg(t,8.8,9.6));
         panel.style.opacity = String(pp);
         panel.style.transform = 'translateX(-50%) translateY('+lerp(16,0,pp)+'px)';
       }
