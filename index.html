@@ -1601,6 +1601,7 @@ if (!slug && !demo) {
         <div class="phones"><a class="phone l" href="?demo=ghat" aria-label="Peacock Temple Ghat demo"><img decoding="async" fetchpriority="high" src="assets/home/ghat-hero.webp" alt="Peacock Temple Ghat"></a><a class="phone mid" href="?demo=nakshatra" aria-label="Nakshatra Mandap demo"><img decoding="async" fetchpriority="high" src="assets/home/nakshatra-hero.webp" alt="Nakshatra Mandap"></a><a class="phone r" href="?demo=lotus" aria-label="Lotus Lake Palace demo"><img decoding="async" fetchpriority="high" src="assets/home/lotus-hero.webp" alt="Lotus Lake Palace"></a></div>
       </section>
       <section class="catalog" id="designs"><h2>Apna Design Chunein, <em>Live Dekhkar</em></h2><div class="grid">
+        <article class="dcard"><a class="pv" href="?demo=jheel" aria-label="Jheel Mahal Film demo dekhein"><img loading="lazy" decoding="async" src="assets/home/jheel.webp" alt="Jheel Mahal Film first page"><span class="live-pill">▶ LIVE</span></a><div class="dinfo"><p class="dtag">Sunset · Jheel &amp; Mahal</p><h3>Jheel Mahal Film</h3><div class="btns"><a class="view" href="?demo=jheel">VIEW DEMO</a><a class="book" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Jheel%20Mahal%20Film%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a></div></div></article>
         <article class="dcard"><a class="pv" href="?demo=nagada" aria-label="Nagada Courtyard demo dekhein"><img loading="lazy" decoding="async" src="assets/home/nagada.webp" alt="Nagada Courtyard first page"><span class="live-pill">▶ LIVE</span></a><div class="dinfo"><p class="dtag">Plum · Nagada &amp; Courtyard</p><h3>Nagada Courtyard</h3><div class="btns"><a class="view" href="?demo=nagada">VIEW DEMO</a><a class="book" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Nagada%20Courtyard%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a></div></div></article>
         <article class="dcard"><a class="pv" href="?demo=ghat" aria-label="Peacock Temple Ghat demo dekhein"><img loading="lazy" decoding="async" src="assets/home/ghat-hero.webp" alt="Peacock Temple Ghat first page"><span class="live-pill">▶ LIVE</span></a><div class="dinfo"><p class="dtag">Teal · Temple & Diya</p><h3>Peacock Temple Ghat</h3><div class="btns"><a class="view" href="?demo=ghat">VIEW DEMO</a><a class="book" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Peacock%20Temple%20Ghat%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a></div></div></article>
         <article class="dcard"><a class="pv" href="?demo=nakshatra" aria-label="Nakshatra Mandap demo dekhein"><img loading="lazy" decoding="async" src="assets/home/nakshatra-hero.webp" alt="Nakshatra Mandap first page"><span class="live-pill">▶ LIVE</span></a><div class="dinfo"><p class="dtag">Midnight · Moon & Shankh</p><h3>Nakshatra Mandap</h3><div class="btns"><a class="view" href="?demo=nakshatra">VIEW DEMO</a><a class="book" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Nakshatra%20Mandap%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a></div></div></article>
@@ -1844,6 +1845,28 @@ if (demo === 'nagada') {
     { id:'sangeet', icon:'🎶', title:'Sangeet', hi:'नगाड़ा बजे, पाँव थिरके', start:'2027-02-20T19:00', end:'', venue:'City Palace', address:'Udaipur', dress:'झिलमिल शाम का पहनावा', note:'जब नगाड़ा गूँजेगा तो आँगन नाच उठेगा। परिवार की प्रस्तुतियाँ, ढोल की थाप और रात भर का जश्न — तैयार रहिए थिरकने के लिए।', map:'City Palace, Udaipur', dark:true },
     { id:'reception', icon:'🌹', title:'Reception', hi:'रोशनी की शाम, आशीर्वादों की बौछार', start:'2027-02-21T17:00', end:'', venue:'City Palace', address:'Udaipur', dress:'शाही शाम का पहनावा', note:'फेरों से पहले महल की रोशनी में स्वागत की शाम सजेगी। फूलों से सजा मंच, अपनों की बधाइयाँ और शाही दावत — Aarav और Meera के साथ इस ख़ास शाम की शुरुआत कीजिए।', map:'City Palace, Udaipur', dark:false },
     { id:'wedding', icon:'🪔', title:'Wedding', hi:'अग्नि के फेरे, जन्मों का साथ', start:'2027-02-21T19:00', end:'', venue:'City Palace', address:'Udaipur', dress:'शाही पारंपरिक', note:'सूर्यास्त के बाद, दीयों की रोशनी में पवित्र अग्नि के सात फेरे होंगे। Aarav और Meera का यह पल आप सबके आशीर्वाद से पूरा होगा।', map:'City Palace, Udaipur', dark:true }
+  ];
+}
+
+if (demo === 'jheel') {
+  CONFIG.design = 'jheel-mahal-film';
+  Object.assign(CONFIG.bride, { name:'Meera', full:'Meera', parents:'Daughter of Mr. Arjun Mehta & Mrs. Kavita Mehta', caption:'', photo:'' });
+  Object.assign(CONFIG.groom, { name:'Aarav', full:'Aarav', parents:'Son of Mr. Vikram Singh Rathore & Mrs. Sunita Rathore', caption:'', photo:'' });
+  CONFIG.weddingDate = '2027-02-21T19:00:00+05:30';
+  CONFIG.weddingVenue = 'City Palace, Udaipur';
+  CONFIG.weddingTime = '7:00 PM';
+  CONFIG.mainVenueMap = 'City Palace, Udaipur';
+  CONFIG.hashtag = '#AaravWedsMeera';
+  CONFIG.inviteMessage = '';
+  CONFIG.dressCode = '';
+  CONFIG.couplePhoto = '';
+  CONFIG.galleryPhotos = [];
+  CONFIG.events = [
+    { id:'haldi', icon:'🌼', title:'Haldi', hi:'पीली सुबह, गेंदे की खुशबू', start:'2027-02-18T10:00', end:'2027-02-18T13:00', venue:'City Palace', address:'Udaipur', dress:'Peela · Yellow traditional', note:'सूरज की पहली किरणों के साथ हल्दी का रंग चढ़ेगा — गेंदे के फूल, ढोलक की थाप और परिवार की हँसी के बीच आरव और मीरा की शुभ शुरुआत होगी।', map:'City Palace, Udaipur', dark:false },
+    { id:'mehendi', icon:'🌿', title:'Mehendi', hi:'हाथों पर रचेगा प्यार का रंग', start:'2027-02-19T16:00', end:'2027-02-19T19:00', venue:'City Palace', address:'Udaipur', dress:'Hara · Green festive', note:'मीरा के हाथों पर आरव के नाम की मेहंदी रचेगी। हरी चूड़ियाँ, लोकगीत और चाट की खुशबू — आँगन में रंग और रौनक दोनों होंगे।', map:'City Palace, Udaipur', dark:false },
+    { id:'sangeet', icon:'🎶', title:'Sangeet', hi:'मंच सजेगा, थिरकेगी रात', start:'2027-02-20T19:00', end:'2027-02-20T22:00', venue:'City Palace', address:'Udaipur', dress:'Chamkeela · Glam evening', note:'परिवार की प्रस्तुतियाँ, दोस्तों का धमाल और झूमती रोशनी — संगीत की रात में हर कदम ताल पर होगा। अपनी performance तैयार रखिए!', map:'City Palace, Udaipur', dark:true },
+    { id:'reception', icon:'🌹', title:'Reception', hi:'शाम की रोशनी में स्वागत', start:'2027-02-21T17:00', end:'2027-02-21T18:30', venue:'City Palace', address:'Udaipur', dress:'Shahi · Royal formal', note:'विवाह से ठीक पहले, झील किनारे जगमगाते महल में मेहमानों का स्वागत होगा — मुलाकात, मुस्कान और शाही आतिथ्य की शाम।', map:'City Palace, Udaipur', dark:false },
+    { id:'wedding', icon:'🪔', title:'Wedding', hi:'अग्नि के फेरे, जन्मों का साथ', start:'2027-02-21T19:00', end:'2027-02-21T23:00', venue:'City Palace', address:'Udaipur', dress:'Paramparik · Traditional royal', note:'पवित्र अग्नि के सामने सात फेरे और सात वचन — आरव और मीरा का शुभ विवाह। आपकी उपस्थिति और आशीर्वाद ही सबसे बड़ा उपहार है।', map:'City Palace, Udaipur', dark:true }
   ];
 }
 
@@ -6087,6 +6110,656 @@ if("IntersectionObserver" in window){
 
 }
 
+/* ===== JHEEL MAHAL FILM design (final demo v5, frozen reference) ===== */
+const JH_IMG={opening:"assets/jheel/opening.webp",courtyard:"assets/jheel/courtyard.webp",diya:"assets/jheel/diya.webp",haldi:"assets/jheel/haldi.webp",mehendi:"assets/jheel/mehendi.webp",sangeet:"assets/jheel/sangeet.webp",reception:"assets/jheel/reception.webp",wedding:"assets/jheel/wedding.webp",thali:"assets/jheel/thali.webp",couple1:"assets/jheel/couple1.webp",couple2:"assets/jheel/couple2.webp"};
+
+function buildJheel(){
+  document.documentElement.classList.remove('nr-loading');
+  const isDemo=!slug;
+  const groom=(C.groom.name||'').trim()||'Aarav', bride=(C.bride.name||'').trim()||'Meera';
+  document.title=groom+' & '+bride+' — शुभ विवाह';
+  const firstWord=n=>{const w=String(n||'').trim().split(/\s+/)[0].replace(/[^A-Za-z0-9]/g,'');return w?w.charAt(0).toUpperCase()+w.slice(1):'';};
+  const hashtag=(firstWord(groom)&&firstWord(bride))?'#'+firstWord(groom)+'Weds'+firstWord(bride):(C.hashtag||'');
+  /* IST-correct date handling: naive admin date-times are IST wall time */
+  const jhInstant=s=>{
+    s=String(s||'').trim(); if(!s) return null;
+    let iso=s;
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)) iso=s+'T00:00:00+05:30';
+    else if(/^\d{4}-\d{2}-\d{2}[T ]\d{1,2}:\d{2}(:\d{2})?$/.test(s)) iso=s.replace(' ','T')+(s.length===16?':00':'')+'+05:30';
+    const d=new Date(iso); return isNaN(d)?null:d;
+  };
+  let wdate=jhInstant(C.weddingDate);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(String(C.weddingDate||'').trim())){
+    let hh=19,mm=0; const m=String(C.weddingTime||'').match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+    if(m){hh=+m[1];mm=+(m[2]||0);const ap=(m[3]||'').toLowerCase();if(ap==='pm'&&hh<12)hh+=12;if(ap==='am'&&hh===12)hh=0;}
+    wdate=jhInstant(String(C.weddingDate).trim()+'T'+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'));
+  }
+  if(!wdate) wdate=new Date('2027-02-21T19:00:00+05:30');
+  const dateLong=wdate.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'long',year:'numeric'});
+  const timeLong=(C.weddingTime||'').trim()||wdate.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true}).toUpperCase();
+  const venueTitle=(C.weddingVenue||'').trim()||'City Palace, Udaipur';
+  const city=venueTitle.includes(',')?venueTitle.split(',').pop().trim():venueTitle;
+  const mapQ=(C.mainVenueMap||venueTitle).trim();
+  const mapEmbedQ=/^https?:\/\//i.test(mapQ)?venueTitle:mapQ;
+  const mapHref=q=>/^https?:\/\//i.test(q||'')?q:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q||venueTitle);
+  const couplePhoto=C.couplePhoto||(isDemo?JH_IMG.couple1:'');
+  const gallery=(Array.isArray(C.galleryPhotos)&&C.galleryPhotos.length?C.galleryPhotos.slice()
+    :(isDemo?[JH_IMG.couple1,JH_IMG.couple2,JH_IMG.mehendi,JH_IMG.haldi,JH_IMG.courtyard,JH_IMG.wedding]:[]));
+  const parentCard=(name,raw,relation,photo)=>{
+    let p=String(raw||'').trim().replace(/^(son|daughter) of\s+/i,'');
+    const photoHtml=photo?'<img class="jh-famPhoto" src="'+esc(photo)+'" alt="'+esc(name)+'">':'';
+    if(!p) return '<div class="jh-famCard jh-reveal jh-d2">'+photoHtml+'<div class="jh-who">'+esc(name)+'</div></div>';
+    const parts=p.split(/\s*&\s*/);
+    return '<div class="jh-famCard jh-reveal jh-d2">'+photoHtml+'<div class="jh-who">'+esc(name)+'</div><div class="jh-rel">'+relation+' of</div><div class="jh-parents">'+parts.map(x=>esc(x)).join('<br>&amp; ')+'</div></div>';
+  };
+  const evType=t=>{
+    t=String(t||'').toLowerCase();
+    if(/haldi|हल्दी/.test(t))return'haldi';
+    if(/meh|मेहंदी/.test(t))return'mehendi';
+    if(/sangeet|music|dance|संगीत/.test(t))return'sangeet';
+    if(/reception|प्रीतिभोज|स्वागत/.test(t))return'reception';
+    if(/wed|vivah|phere|muhur|विवाह|फेरे/.test(t))return'wedding';
+    return'other';
+  };
+  const evHindi={haldi:'हल्दी',mehendi:'मेहंदी',sangeet:'संगीत',reception:'स्वागत समारोह',wedding:'विवाह',other:''};
+  const evPhoto=e=>{
+    if(e.photo) return e.photo;
+    const t=evType(e.title);
+    return JH_IMG[t]||JH_IMG.courtyard;
+  };
+  const evParts=s=>{
+    const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2}))?/);
+    if(!m) return null;
+    return {y:+m[1],mo:+m[2],d:+m[3],h:m[4]==null?null:+m[4],mi:m[5]==null?0:+m[5]};
+  };
+  const fmtEvDate=s=>{
+    const p=evParts(s); if(!p) return '';
+    return new Date(Date.UTC(p.y,p.mo-1,p.d)).toLocaleDateString('en-IN',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
+  };
+  const fmtEvTime=(h,mi)=>{
+    if(h==null) return '';
+    const ap=h>=12?'PM':'AM'; let hh=h%12; if(hh===0)hh=12;
+    return hh+':'+String(mi).padStart(2,'0')+' '+ap;
+  };
+  const timeLabel=h=>(h==null?'':(h>=5&&h<12)?'Morning':(h>=12&&h<17)?'Afternoon':(h>=17&&h<21)?'Evening':'Night');
+  const JH_EVENTS=(C.events||[]).map((e,i)=>{
+    const a=evParts(e.start), b=evParts(e.end);
+    const time=a?(b&&e.end&&String(e.end)!==String(e.start)?fmtEvTime(a.h,a.mi)+' – '+fmtEvTime(b.h,b.mi):fmtEvTime(a.h,a.mi)):'';
+    const when=a?(new Date(Date.UTC(a.y,a.mo-1,a.d)).toLocaleDateString('en-IN',{timeZone:'UTC',day:'numeric',month:'short'})+(a.h!=null?' · '+fmtEvTime(a.h,a.mi).replace(':00 ',' '):'')):'';
+    return {
+      idx:i, type:evType(e.title), name:e.title||'Wedding Event', hindi:evHindi[evType(e.title)],
+      tagline:e.hi||'', desc:e.note||'', date:fmtEvDate(e.start), time:time, when:when,
+      label:a?timeLabel(a.h):'', dress:e.dress||'', img:evPhoto(e),
+      venue:e.venue||venueTitle, address:e.address||'',
+      mapLink:mapHref(e.map||e.address||e.venue||mapQ)
+    };
+  });
+  const JH_TARGET=wdate.getTime();
+  const JH_WA=isDemo?'':String(C.whatsappNumber||'').replace(/\D/g,'');
+  const namesHtml=esc(groom)+' <span class="jh-amp">&amp;</span> '+esc(bride);
+  const eventsHtml=JH_EVENTS.map(ev=>{
+    const extras=ev.type==='haldi'?'<div class="jh-rays"></div>'
+      :ev.type==='mehendi'?'<div class="jh-vine"></div>'
+      :ev.type==='sangeet'?'<div class="jh-beam jh-l"></div><div class="jh-beam jh-r"></div>':'';
+    const facts=[
+      ev.date?'<div class="jh-fact"><small>Date</small><b>'+esc(ev.date)+'</b></div>':'',
+      ev.time?'<div class="jh-fact"><small>Time</small><b>'+esc(ev.time)+'</b></div>':'',
+      ev.venue?'<div class="jh-fact"><small>Venue</small><b>'+esc(ev.venue)+'</b></div>':'',
+      (ev.address&&ev.address!==ev.venue)?'<div class="jh-fact"><small>Address</small><b>'+esc(ev.address)+'</b></div>':'',
+      ev.dress?'<div class="jh-fact"><small>Dress Code</small><b>'+esc(ev.dress)+'</b></div>':''
+    ].join('');
+    return '<section class="jh-scene" id="jh-ev-'+ev.idx+'" data-anim="'+ev.type+'">'
+      +'<div class="jh-bgwrap"><img src="'+esc(ev.img)+'" alt="'+esc(ev.name)+'" loading="lazy"></div>'
+      +extras+'<div class="jh-shade"></div><div class="jh-content">'
+      +'<div class="jh-kicker jh-reveal">Function '+String(ev.idx+1).padStart(2,'0')+(ev.label?' · '+ev.label:'')+'</div>'
+      +'<h2 class="jh-reveal jh-d1">'+(ev.hindi?'<span class="jh-hindi">'+ev.hindi+'</span>':'')+esc(ev.name)+'</h2>'
+      +(ev.tagline?'<p class="jh-tagline jh-reveal jh-d2">'+esc(ev.tagline)+'</p>':'')
+      +'<div class="jh-panel jh-reveal jh-d3">'
+      +(ev.desc?'<p>'+esc(ev.desc)+'</p>':'')
+      +'<div class="jh-facts">'+facts+'</div>'
+      +'<a class="jh-mapLink" target="_blank" rel="noopener" href="'+esc(ev.mapLink)+'">📍 Map देखें</a>'
+      +'</div></div></section>';
+  }).join('\n');
+  const galleryHtml=gallery.length?(
+    '<section class="jh-scene" id="jh-gallery">'
+    +'<div class="jh-bgwrap"><img src="'+esc(couplePhoto||gallery[0])+'" alt="" loading="lazy"></div>'
+    +'<div class="jh-shade"></div><div class="jh-content" style="max-width:1100px">'
+    +'<h2 class="jh-reveal jh-d1"><span class="jh-hindi">झलकियाँ</span>Gallery</h2>'
+    +'<div class="jh-film jh-reveal jh-d2" aria-label="चलती हुई फ़ोटो फ़िल्म"><div class="jh-filmTrack" id="jh-filmTrack"></div></div>'
+    +'<p class="jh-galHint jh-reveal jh-d3">Photo पर tap करें — बड़ी दिखेगी</p>'
+    +'</div></section>'):'';
+  const rsvpHtml=JH_EVENTS.length?(
+    '<section class="jh-scene" id="jh-rsvp">'
+    +'<div class="jh-bgwrap"><img src="'+JH_IMG.thali+'" alt="गेंदे के फूल और दिया — शगुन थाली" loading="lazy"></div>'
+    +'<div class="jh-shade"></div><div class="jh-content">'
+    +'<h2 class="jh-reveal jh-d1"><span class="jh-hindi">उपस्थिति</span>RSVP</h2>'
+    +'<p class="jh-tagline jh-reveal jh-d2">हर function के लिए अलग बताएँ</p>'
+    +'<div class="jh-panel jh-reveal jh-d2">'
+    +'<input id="jh-guestName" type="text" placeholder="आपका नाम · Your name" autocomplete="name">'
+    +'<div id="jh-rsvpRows"></div>'
+    +'<a id="jh-waSend" target="_blank" rel="noopener" href="https://wa.me/'+JH_WA+'?text=">WhatsApp पर जवाब भेजें</a>'
+    +'</div></div></section>'):'';
+  const styleEl=document.createElement('style');
+  styleEl.textContent=`:root{
+  --jh-ink:#17110d; --jh-ivory:#f7ecda; --jh-gold:#d9b45c; --jh-gold2:#f0d48a; --jh-rose:#c96f52; --jh-teal:#17544d;
+  --jh-glass:rgba(20,13,8,.58); --jh-line:rgba(240,212,138,.45);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--jh-ink);color:var(--jh-ivory);font-family:Jost,system-ui,sans-serif;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body.jh-locked{overflow:hidden;height:100svh}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3{margin:0;font-weight:400}
+.jh-hindi{font-family:"Rozha One",serif}
+.jh-serif-it{font-family:"Cormorant Garamond",serif;font-style:italic}
+
+/* ---------- film grain + petals + progress ---------- */
+#jh-grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+  animation:jh-grain 1.2s steps(4) infinite}
+@keyframes jh-grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}100%{transform:translate(2%,-1%)}}
+#jh-petals{position:fixed;inset:0;pointer-events:none;z-index:55}
+#jh-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--jh-rose),var(--jh-gold2));z-index:80}
+
+/* ---------- INTRO : moving film opening ---------- */
+#jh-intro{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;background:#000}
+#jh-intro .jh-bgwrap{position:absolute;inset:-6%}
+#jh-intro img{width:100%;height:100%;object-fit:cover;object-position:32% 45%;
+  animation:jh-kenburns 26s ease-in-out infinite alternate;transform-origin:32% 45%}
+@keyframes jh-kenburns{from{transform:scale(1.06) translate(1.5%,1%)}to{transform:scale(1.28) translate(-2.5%,-2%)}}
+#jh-intro .jh-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,3,.5),transparent 30%,rgba(10,6,3,.28) 52%,rgba(10,6,3,.72) 82%,rgba(10,6,3,.85))}
+.jh-bar{position:absolute;left:0;right:0;height:6svh;z-index:3;transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+.jh-bar.jh-top{top:0;background:linear-gradient(180deg,rgba(5,3,2,.92),rgba(5,3,2,.55) 65%,transparent)}
+.jh-bar.jh-bot{bottom:0;background:linear-gradient(0deg,rgba(5,3,2,.92),rgba(5,3,2,.55) 65%,transparent)}
+#jh-introTxt{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  text-align:center;padding:0 22px 13svh;transition:opacity .7s,transform .7s}
+.jh-mantra{font-family:"Rozha One",serif;font-size:clamp(17px,4.6vw,23px);color:var(--jh-gold2);letter-spacing:0;
+  text-shadow:0 2px 10px #000,0 0 26px rgba(0,0,0,.9);animation:jh-rise 1s .1s both}
+.jh-shubh{font-family:"Rozha One",serif;font-size:clamp(30px,9vw,54px);line-height:1.15;margin-top:10px;
+  background:linear-gradient(180deg,#fff6df,#e9c877 60%,#b98a2e);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 14px rgba(0,0,0,.65));animation:jh-rise 1s .25s both}
+.jh-names{font-family:Italiana,serif;font-size:clamp(38px,11.5vw,72px);letter-spacing:.04em;line-height:1.05;margin-top:6px;
+  text-shadow:0 3px 12px rgba(0,0,0,.95),0 0 42px rgba(0,0,0,.85),0 6px 34px rgba(0,0,0,.9);animation:jh-rise 1s .4s both;white-space:nowrap}
+.jh-names .jh-amp{color:var(--jh-gold2);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.72em}
+.jh-introDate{letter-spacing:.42em;font-size:clamp(11px,3.2vw,14px);text-transform:uppercase;margin-top:14px;color:#ffeecb;
+  text-shadow:0 2px 12px #000;animation:jh-rise 1s .55s both}
+@keyframes jh-rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+#jh-tapHint{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:8px;animation:jh-rise 1s .7s both}
+.jh-diyaGlow{width:46px;height:58px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;position:relative;
+  background:radial-gradient(ellipse 42% 52% at 50% 58%,#fff8dc 0 22%,#ffc95e 48%,rgba(255,140,40,.4) 72%,transparent 88%);
+  animation:jh-flick 1.6s ease-in-out infinite}
+.jh-diyaGlow::after{content:"";position:absolute;left:50%;bottom:6px;width:30px;height:11px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 0,#8a4b1d,#4a2408 75%);border-radius:0 0 30px 30px}
+@keyframes jh-flick{0%,100%{transform:scale(1);opacity:.95}45%{transform:scale(1.14,1.22);opacity:1}70%{transform:scale(.94,1.05)}}
+#jh-tapHint span{font-family:"Rozha One",serif;font-size:16px;color:#fff3d9;text-shadow:0 2px 14px #000;letter-spacing:.04em}
+#jh-tapHint small{letter-spacing:.3em;font-size:9px;text-transform:uppercase;color:rgba(255,238,203,.85)}
+/* camera dive into the palace */
+#jh-intro.jh-dive img{animation:none;transition:transform 2.1s cubic-bezier(.65,0,.85,.4),filter 2.1s;
+  transform:scale(3.1) translate(-4%,-3%);filter:blur(3px) brightness(1.25)}
+#jh-intro.jh-dive #jh-introTxt{opacity:0;transform:translateY(-40px) scale(1.06)}
+#jh-intro.jh-dive .jh-bar.jh-top{transform:translateY(-100%)}
+#jh-intro.jh-dive .jh-bar.jh-bot{transform:translateY(100%)}
+#jh-flash{position:fixed;inset:0;background:radial-gradient(circle,#fff8e6,#f3cf7e 55%,transparent 80%);
+  opacity:0;pointer-events:none;z-index:101}
+#jh-flash.jh-go{animation:jh-flash 1.5s ease-out both}
+@keyframes jh-flash{0%{opacity:0}35%{opacity:.95}100%{opacity:0}}
+
+/* ---------- scenes (scroll = camera) ---------- */
+.jh-scene{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.jh-scene .jh-bgwrap{position:absolute;inset:-9% 0;will-change:transform}
+.jh-scene .jh-bgwrap img{width:100%;height:100%;object-fit:cover}
+.jh-scene .jh-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,7,4,.42),transparent 30%,transparent 46%,rgba(12,7,4,.82) 88%)}
+.jh-scene .jh-content{position:relative;z-index:5;padding:96px 20px 118px;max-width:760px;margin:0 auto;width:100%}
+.jh-kicker{letter-spacing:.4em;font-size:10px;text-transform:uppercase;color:var(--jh-gold2);display:flex;align-items:center;gap:12px}
+.jh-kicker::after{content:"";height:1px;flex:0 0 44px;background:var(--jh-line)}
+.jh-scene h2{font-family:Italiana,serif;font-size:clamp(44px,13vw,84px);line-height:1.02;margin-top:8px;text-shadow:0 3px 14px rgba(0,0,0,.9),0 6px 38px rgba(0,0,0,.75)}
+.jh-scene h2 .jh-hindi{font-size:.62em;color:var(--jh-gold2);display:block;letter-spacing:.02em}
+.jh-tagline{font-family:"Rozha One",serif;font-size:clamp(17px,4.8vw,22px);color:#ffe9bd;margin-top:12px;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 26px rgba(0,0,0,.8)}
+.jh-panel{margin-top:20px;background:var(--jh-glass);border:1px solid var(--jh-line);border-radius:20px;padding:20px;
+  backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.jh-panel p{margin:0;font-size:16.5px;line-height:1.65;font-weight:300;color:#fdf3df}
+.jh-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:18px}
+.jh-fact small{display:block;letter-spacing:.3em;font-size:9px;text-transform:uppercase;color:var(--jh-gold2);margin-bottom:4px}
+.jh-fact b{font-weight:500;font-size:16px;line-height:1.35}
+.jh-mapLink{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:44px;padding:10px 18px;border-radius:999px;
+  border:1px solid var(--jh-gold);color:#1c1206;background:linear-gradient(180deg,var(--jh-gold2),var(--jh-gold));
+  text-decoration:none;font-weight:600;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+/* reveal choreography */
+.jh-reveal{transform:translateY(46px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+body.jh-open .jh-reveal{opacity:0}
+.jh-scene.jh-in .jh-reveal{opacity:1!important;transform:none}
+.jh-scene.jh-in .jh-d1{transition-delay:.15s}.jh-scene.jh-in .jh-d2{transition-delay:.35s}.jh-scene.jh-in .jh-d3{transition-delay:.55s}
+
+/* event scenes: one smooth reveal for every function (no curtain opening) */
+.jh-scene[data-anim] .jh-bgwrap img{transition:transform 2.4s cubic-bezier(.2,.7,.2,1),filter 2.4s;
+  transform:scale(1.14);filter:brightness(.82)}
+.jh-scene[data-anim].jh-in .jh-bgwrap img{transform:scale(1.02);filter:brightness(1.04)}
+.jh-rays{position:absolute;inset:-30%;z-index:2;pointer-events:none;opacity:0;
+  background:conic-gradient(from 200deg at 50% 0%,transparent 0 8deg,rgba(255,205,90,.28) 12deg,transparent 18deg 30deg,rgba(255,205,90,.22) 36deg,transparent 44deg 360deg)}
+.jh-scene.jh-in .jh-rays{animation:jh-rays 3.2s ease-out both}
+@keyframes jh-rays{0%{opacity:0;transform:rotate(-7deg)}35%{opacity:1}100%{opacity:.35;transform:rotate(5deg)}}
+.jh-vine{position:absolute;inset:14px;z-index:3;pointer-events:none;border:2px solid rgba(120,200,140,.0);border-radius:26px}
+.jh-scene[data-anim="mehendi"].jh-in .jh-vine{animation:jh-vine 2.6s ease both}
+@keyframes jh-vine{0%{border-color:rgba(140,220,160,0);box-shadow:inset 0 0 0 rgba(60,160,90,0)}
+  55%{border-color:rgba(150,230,170,.85);box-shadow:inset 0 0 60px rgba(40,140,80,.45)}
+  100%{border-color:rgba(150,230,170,.28);box-shadow:inset 0 0 30px rgba(40,140,80,.18)}}
+.jh-beam{position:absolute;top:-6%;width:34vw;height:78%;z-index:2;pointer-events:none;opacity:0;transform-origin:top center;
+  background:linear-gradient(180deg,rgba(255,225,160,.5),rgba(255,190,90,.06) 75%,transparent);
+  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+.jh-beam.jh-l{left:4%}.jh-beam.jh-r{right:4%}
+.jh-scene.jh-in .jh-beam.jh-l{animation:jh-beamL 3.4s ease-in-out both}
+.jh-scene.jh-in .jh-beam.jh-r{animation:jh-beamR 3.4s ease-in-out both}
+@keyframes jh-beamL{0%{opacity:0;transform:rotate(24deg)}25%{opacity:1}60%{transform:rotate(-16deg)}100%{opacity:.35;transform:rotate(6deg)}}
+@keyframes jh-beamR{0%{opacity:0;transform:rotate(-24deg)}25%{opacity:1}60%{transform:rotate(16deg)}100%{opacity:.35;transform:rotate(-6deg)}}
+.jh-spark{position:absolute;bottom:-10px;border-radius:50%;z-index:2;pointer-events:none;
+  background:radial-gradient(circle,#fff6d8,rgba(255,200,90,.25) 60%,transparent 72%);animation:jh-sparkUp linear both}
+@keyframes jh-sparkUp{to{transform:translateY(-105svh) translateX(30px);opacity:0}}
+
+/* welcome / family */
+.jh-fam{display:grid;gap:14px;margin-top:20px}
+@media(min-width:640px){.jh-fam{grid-template-columns:1fr 1fr}}
+.jh-famCard{background:var(--jh-glass);border:1px solid var(--jh-line);border-radius:20px;padding:22px;backdrop-filter:blur(14px);text-align:center}
+.jh-famCard .jh-who{font-family:Italiana,serif;font-size:34px}
+.jh-famCard .jh-rel{letter-spacing:.34em;font-size:10px;text-transform:uppercase;color:var(--jh-gold2);margin:8px 0 6px}
+.jh-famCard .jh-parents{font-size:16.5px;line-height:1.55;font-weight:300}
+.jh-scrollCue{text-align:center;margin-top:26px;color:#ffeecb;font-size:12px;letter-spacing:.32em;text-transform:uppercase}
+.jh-scrollCue i{display:block;width:1px;height:44px;margin:10px auto 0;background:linear-gradient(180deg,var(--jh-gold2),transparent);
+  animation:jh-cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes jh-cue{0%,100%{transform:scaleY(.4);opacity:.5}50%{transform:scaleY(1);opacity:1}}
+
+/* countdown : swinging lanterns inside the scene */
+#jh-countdown{justify-content:center}
+#jh-countdown .jh-content{padding-top:110px}
+.jh-lanterns{display:flex;justify-content:center;gap:clamp(8px,3.4vw,26px);margin-top:44px}
+.jh-lantern{display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:jh-swing 4.6s ease-in-out infinite}
+.jh-lantern:nth-child(2){animation-delay:-1.2s}.jh-lantern:nth-child(3){animation-delay:-2.3s}.jh-lantern:nth-child(4){animation-delay:-.6s}
+@keyframes jh-swing{0%,100%{transform:rotate(3.2deg)}50%{transform:rotate(-3.2deg)}}
+.jh-string{width:1px;height:64px;background:linear-gradient(180deg,transparent,rgba(240,212,138,.9))}
+.jh-lamp{width:clamp(66px,19vw,96px);height:clamp(84px,24vw,122px);border-radius:46% 46% 48% 48%/38% 38% 52% 52%;
+  background:radial-gradient(circle at 50% 42%,#fff8dc 0 18%,#ffd97a 42%,#e79a35 72%,#9c5a14 100%);
+  border:2px solid rgba(255,226,150,.85);box-shadow:0 0 44px rgba(255,190,80,.65),inset 0 -14px 24px rgba(120,60,0,.45);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4a2703}
+.jh-lamp b{font-family:Italiana,serif;font-size:clamp(30px,8.6vw,44px);line-height:1;font-weight:400}
+.jh-lamp b.jh-tick{animation:jh-tick .45s ease}
+@keyframes jh-tick{40%{transform:scale(1.22)}}
+.jh-lamp small{letter-spacing:.04em;font-size:8px;white-space:nowrap;text-transform:uppercase;font-weight:600;margin-top:3px}
+.jh-cdNote{text-align:center;margin-top:34px;font-size:15px;font-weight:300;color:#ffeecb;text-shadow:0 2px 14px #000}
+
+/* gallery : moving filmstrip */
+#jh-gallery{justify-content:center}
+.jh-film{margin-top:30px;background:rgba(8,5,3,.88);padding:16px 0;position:relative;overflow:hidden;
+  border-top:1px solid var(--jh-line);border-bottom:1px solid var(--jh-line)}
+.jh-film::before,.jh-film::after{content:"";position:absolute;left:0;right:0;height:12px;z-index:2;
+  background-image:repeating-linear-gradient(90deg,#f7ecda 0 14px,transparent 14px 34px);opacity:.85}
+.jh-film::before{top:2px}.jh-film::after{bottom:2px}
+.jh-filmTrack{display:flex;gap:14px;width:max-content;padding:14px 7px;animation:jh-filmMove 38s linear infinite}
+.jh-film:hover .jh-filmTrack,.jh-film:active .jh-filmTrack{animation-play-state:paused}
+@keyframes jh-filmMove{to{transform:translateX(-50%)}}
+.jh-filmTrack button{padding:0;border:2px solid rgba(240,212,138,.55);border-radius:6px;overflow:hidden;background:#000;flex:0 0 auto}
+.jh-filmTrack img{width:150px;height:210px;object-fit:cover}
+@media(min-width:700px){.jh-filmTrack img{width:200px;height:270px}}
+.jh-galHint{text-align:center;margin-top:16px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#ffeecb;text-shadow:0 2px 12px #000}
+
+/* map */
+.jh-mapFrame{margin-top:20px;border:1px solid var(--jh-line);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.jh-mapFrame iframe{width:100%;height:320px;border:0;display:block}
+
+/* RSVP */
+.jh-rsvpRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid rgba(240,212,138,.22)}
+.jh-rsvpRow:last-of-type{border-bottom:0}
+.jh-rsvpRow .jh-ev{flex:1 1 118px;font-family:Italiana,serif;font-size:23px}
+.jh-rsvpRow .jh-ev small{display:block;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.18em;color:var(--jh-gold2);text-transform:uppercase;margin-top:2px}
+.jh-choice{display:flex;gap:8px;flex-wrap:wrap}
+.jh-choice button{min-height:46px;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(247,236,218,.55);
+  background:rgba(0,0,0,.35);color:var(--jh-ivory);font-size:14.5px;font-weight:500;letter-spacing:.02em;transition:all .25s}
+.jh-choice button[aria-pressed="true"].jh-yes{background:linear-gradient(180deg,#2e7d5b,#175c3f);border-color:#7fd6a8;color:#fff;
+  box-shadow:0 0 22px rgba(70,200,140,.45)}
+.jh-choice button[aria-pressed="true"].jh-no{background:linear-gradient(180deg,#a63a2e,#7c2418);border-color:#ff9d8a;color:#fff;
+  box-shadow:0 0 22px rgba(230,90,70,.45)}
+#jh-guestName{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--jh-line);background:rgba(0,0,0,.4);
+  color:var(--jh-ivory);font-size:17px;padding:12px 16px;font-family:inherit;margin-bottom:6px}
+#jh-guestName::placeholder{color:rgba(247,236,218,.55)}
+#jh-waSend{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;min-height:56px;border-radius:999px;
+  background:linear-gradient(180deg,#2fbf71,#1d9e57);color:#fff;text-decoration:none;font-weight:600;font-size:16px;
+  letter-spacing:.04em;box-shadow:0 16px 40px rgba(30,170,90,.4)}
+
+/* thank you */
+#jh-thanks{text-align:center;align-items:center}
+#jh-thanks .jh-content{text-align:center}
+.jh-hash{font-family:Italiana,serif;font-size:clamp(18px,5vw,26px);color:var(--jh-gold2);margin-top:18px;text-shadow:0 3px 24px #000}
+.jh-brand{margin-top:44px;letter-spacing:.5em;font-size:11px;text-transform:uppercase;color:rgba(255,238,203,.9);text-shadow:0 2px 12px #000}
+.jh-brand b{display:block;font-family:Italiana,serif;font-size:22px;letter-spacing:.34em;margin-bottom:6px;color:#fff}
+
+/* fixed nav + music */
+#jh-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:80;display:flex;gap:4px;background:rgba(14,9,5,.72);border:1px solid var(--jh-line);border-radius:999px;
+  padding:5px;backdrop-filter:blur(14px);pointer-events:none;transition:opacity .6s;max-width:calc(100vw - 16px)}
+body.jh-open #jh-nav{opacity:1;pointer-events:auto}
+#jh-nav a{color:var(--jh-ivory);text-decoration:none;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:11px 13px;border-radius:999px;white-space:nowrap}
+#jh-nav a:active{background:rgba(240,212,138,.25)}
+#jh-musicBtn{position:fixed;right:14px;z-index:80;width:52px;height:52px;border-radius:50%;border:1px solid var(--jh-gold);
+  bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(14,9,5,.72);color:var(--jh-gold2);font-size:21px;backdrop-filter:blur(10px);
+  pointer-events:none;transition:opacity .6s}
+body.jh-open #jh-musicBtn{opacity:1;pointer-events:auto}
+#jh-musicBtn.jh-playing{animation:jh-spinSlow 7s linear infinite;box-shadow:0 0 26px rgba(240,212,138,.5)}
+@keyframes jh-spinSlow{to{transform:rotate(360deg)}}
+
+/* lightbox */
+#jh-lightbox{position:fixed;inset:0;z-index:120;background:rgba(5,3,2,.94);display:none;align-items:center;justify-content:center;padding:22px}
+#jh-lightbox.jh-show{display:flex}
+#jh-lightbox img{max-height:86svh;max-width:100%;border-radius:14px;border:2px solid var(--jh-line)}
+#jh-lbClose{position:absolute;top:16px;right:16px;width:50px;height:50px;border-radius:50%;border:1px solid var(--jh-gold);
+  background:rgba(0,0,0,.6);color:#fff;font-size:22px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+/* guard against shared site CSS: keep final-demo look */
+.jh-scene .jh-content{text-align:left}
+#jh-thanks .jh-content{text-align:center}
+.jh-scene h2,.jh-names,.jh-famCard .jh-who{color:var(--jh-ivory)}
+.jh-panel{text-align:left}
+.jh-choice button{width:auto;flex:0 0 auto}
+.jh-scrollCue{letter-spacing:.06em}
+.jh-galHint{letter-spacing:.06em}
+.jh-famPhoto{width:110px;height:110px;object-fit:cover;border-radius:50%;margin:0 auto 14px;border:3px solid var(--jh-gold);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+`;
+  document.head.appendChild(styleEl);
+  const font=document.createElement('link');
+  font.rel='stylesheet';
+  font.href='https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&family=Rozha+One&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap';
+  document.head.appendChild(font);
+  document.body.className='jh-locked';
+  document.body.removeAttribute('style');
+  document.body.innerHTML=`
+<div id="jh-progress"></div>
+<canvas id="jh-petals" aria-hidden="true"></canvas>
+<div id="jh-grain" aria-hidden="true"></div>
+<div id="jh-flash" aria-hidden="true"></div>
+
+<header id="jh-intro" role="button" tabindex="0" aria-label="दीये को छूकर निमंत्रण खोलें">
+  <div class="jh-bgwrap"><img src="${JH_IMG.opening}" alt="झील के किनारे महल — सूर्यास्त" fetchpriority="high"></div>
+  <div class="jh-shade"></div>
+  <div class="jh-bar jh-top"></div><div class="jh-bar jh-bot"></div>
+  <div id="jh-introTxt">
+    <div class="jh-mantra">॥ श्री गणेशाय नमः ॥</div>
+    <div class="jh-shubh">शुभ विवाह</div>
+    <h1 class="jh-names">${namesHtml}</h1>
+    <div class="jh-introDate">${esc(dateLong)} · ${esc(city)}</div>
+    <div id="jh-tapHint">
+      <div class="jh-diyaGlow" aria-hidden="true"></div>
+      <span>दीये को छुएँ</span>
+      <small>Tap the diya</small>
+    </div>
+  </div>
+</header>
+
+<main id="jh-journey">
+  <section class="jh-scene" id="jh-welcome">
+    <div class="jh-bgwrap"><img src="${JH_IMG.courtyard}" alt="महल आँगन में सजा मंडप" loading="lazy"></div>
+    <div class="jh-shade"></div>
+    <div class="jh-content">
+      <h2 class="jh-reveal jh-d1"><span class="jh-hindi">स्वागतम्</span>Welcome</h2>
+      <div class="jh-fam">
+        ${parentCard(groom,C.groom.parents,'Son',C.groom.photo)}
+        ${parentCard(bride,C.bride.parents,'Daughter',C.bride.photo)}
+      </div>
+      <div class="jh-scrollCue jh-reveal jh-d3">आगे देखें<i></i></div>
+    </div>
+  </section>
+
+  <section class="jh-scene" id="jh-countdown">
+    <div class="jh-bgwrap"><img src="${JH_IMG.diya}" alt="घाट पर तैरते दीये, झील और महल" loading="lazy"></div>
+    <div class="jh-shade"></div>
+    <div class="jh-content">
+      <h2 class="jh-reveal jh-d1"><span class="jh-hindi">शुभ घड़ी</span>Countdown</h2>
+      <div class="jh-lanterns jh-reveal jh-d2" role="timer" aria-label="शादी तक का समय">
+        <div class="jh-lantern"><div class="jh-string"></div><div class="jh-lamp"><b id="jh-cdD">--</b><small>Days · दिन</small></div></div>
+        <div class="jh-lantern"><div class="jh-string"></div><div class="jh-lamp"><b id="jh-cdH">--</b><small>Hours · घंटे</small></div></div>
+        <div class="jh-lantern"><div class="jh-string"></div><div class="jh-lamp"><b id="jh-cdM">--</b><small>Mins · मिनट</small></div></div>
+        <div class="jh-lantern"><div class="jh-string"></div><div class="jh-lamp"><b id="jh-cdS">--</b><small>Secs · सेकंड</small></div></div>
+      </div>
+      <p class="jh-cdNote jh-reveal jh-d3">${esc(dateLong)} · ${esc(timeLong)} · ${esc(venueTitle)}</p>
+    </div>
+  </section>
+
+  ${eventsHtml}
+
+  ${galleryHtml}
+
+  <section class="jh-scene" id="jh-venue">
+    <div class="jh-bgwrap"><img src="${JH_IMG.opening}" alt="${esc(venueTitle)}" loading="lazy"></div>
+    <div class="jh-shade"></div>
+    <div class="jh-content">
+      <h2 class="jh-reveal jh-d1"><span class="jh-hindi">स्थान</span>Venue</h2>
+      <p class="jh-tagline jh-reveal jh-d2">${esc(venueTitle)}</p>
+      <div class="jh-mapFrame jh-reveal jh-d2">
+        <iframe title="${esc(venueTitle)} का नक्शा" loading="lazy"
+          src="https://maps.google.com/maps?q=${encodeURIComponent(mapEmbedQ)}&amp;z=15&amp;output=embed"></iframe>
+      </div>
+      <a class="jh-mapLink jh-reveal jh-d3" target="_blank" rel="noopener"
+         href="${esc(mapHref(mapQ))}">🧭 Directions — रास्ता देखें</a>
+    </div>
+  </section>
+
+  ${rsvpHtml}
+
+  <section class="jh-scene" id="jh-thanks">
+    <div class="jh-bgwrap"><img src="${JH_IMG.diya}" alt="संध्या में झील पर तैरते दीये" loading="lazy"></div>
+    <div class="jh-shade"></div>
+    <div class="jh-content">
+      <h2 class="jh-reveal jh-d1"><span class="jh-hindi">धन्यवाद</span>Thank You</h2>
+      <p class="jh-tagline jh-reveal jh-d2">आपके आशीर्वाद की प्रतीक्षा रहेगी</p>
+      <div class="jh-names jh-reveal jh-d2" style="font-size:clamp(32px,9vw,54px)">${namesHtml}</div>
+      ${hashtag?'<div class="jh-hash jh-reveal jh-d3">'+esc(hashtag)+'</div>':''}
+      <div class="jh-brand jh-reveal jh-d3"><b>NR INVITATIONS</b>By NR Capturez</div>
+    </div>
+  </section>
+</main>
+
+<nav id="jh-nav" aria-label="Card sections">
+  <a href="#jh-countdown">Countdown</a>${JH_EVENTS.length?'<a href="#jh-ev-0">Events</a>':''}${gallery.length?'<a href="#jh-gallery">Gallery</a>':''}${JH_EVENTS.length?'<a href="#jh-rsvp">RSVP</a>':''}
+</nav>
+<button id="jh-musicBtn" aria-label="संगीत चालू या बंद करें">♪</button>
+
+<div id="jh-lightbox" role="dialog" aria-label="बड़ी photo">
+  <button id="jh-lbClose" aria-label="बंद करें">✕</button>
+  <img id="jh-lbImg" src="${esc(gallery[0]||JH_IMG.couple1)}" alt="बड़ी हुई gallery photo">
+</div>`;
+
+  /* ---------- jheel film behaviour (from final demo) ---------- */
+  const $j=s=>document.querySelector(s);
+  const $$j=s=>Array.prototype.slice.call(document.querySelectorAll(s));
+
+  const cv=$j("#jh-petals"),ctx=cv.getContext("2d");
+  let W,H; const petals=[];
+  function sizeCv(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+  sizeCv();addEventListener("resize",sizeCv);
+  for(let i=0;i<26;i++)petals.push({x:Math.random(),y:Math.random(),s:5+Math.random()*9,v:.00045+Math.random()*.0009,
+    ph:Math.random()*6.28,rot:Math.random()*6.28,vr:(Math.random()-.5)*.02,hue:Math.random()});
+  function drawPetals(t){
+    ctx.clearRect(0,0,W,H);
+    petals.forEach(p=>{
+      p.y+=p.v; if(p.y>1.05){p.y=-.05;p.x=Math.random()}
+      p.rot+=p.vr;
+      const x=(p.x+Math.sin(t/1600+p.ph)*.018)*W, y=p.y*H;
+      ctx.save();ctx.translate(x,y);ctx.rotate(p.rot);
+      ctx.fillStyle=p.hue<.5?"rgba(255,183,120,.75)":"rgba(255,214,170,.7)";
+      ctx.beginPath();ctx.ellipse(0,0,p.s,p.s*.55,0,0,6.29);ctx.fill();ctx.restore();
+    });
+    requestAnimationFrame(drawPetals);
+  }
+  requestAnimationFrame(drawPetals);
+
+  let AC=null,musicTimer=null,playing=false,step=0;
+  const scale=[293.66,349.23,392,440,523.25,587.33,698.46];
+  function tone(freq,dur,vol,type){
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.type=type||"sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(0,AC.currentTime);
+    g.gain.linearRampToValueAtTime(vol,AC.currentTime+.04);
+    g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+dur);
+    o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+dur+.1);
+  }
+  function musicStep(){
+    if(step%8===0)tone(146.83,3.4,.05,"triangle");
+    if(step%8===4)tone(220,3,.035,"triangle");
+    if(step%2===0)tone(scale[[0,2,4,3,5,4,2,1][(step/2)%8]],1.6,.045);
+    step++;
+  }
+  function startMusic(){
+    if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended")AC.resume();
+    if(playing)return; playing=true;
+    musicStep(); musicTimer=setInterval(musicStep,620);
+    $j("#jh-musicBtn").classList.add("jh-playing"); $j("#jh-musicBtn").textContent="♪";
+  }
+  function stopMusic(){
+    playing=false; clearInterval(musicTimer);
+    $j("#jh-musicBtn").classList.remove("jh-playing"); $j("#jh-musicBtn").textContent="✕";
+  }
+  $j("#jh-musicBtn").addEventListener("click",()=>{playing?stopMusic():startMusic()});
+
+  const intro=$j("#jh-intro"); let opened=false;
+  function openCard(){
+    if(opened)return; opened=true;
+    intro.classList.add("jh-dive");
+    startMusic();
+    setTimeout(()=>$j("#jh-flash").classList.add("jh-go"),1250);
+    setTimeout(()=>{
+      intro.style.display="none";
+      document.body.classList.remove("jh-locked");
+      document.body.classList.add("jh-open");
+      observeScenes(); parallax();
+    },2050);
+  }
+  intro.addEventListener("click",openCard);
+  intro.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCard()}});
+
+  function burst(section,kind){
+    const n=kind==="reception"?26:34;
+    for(let i=0;i<n;i++){
+      const s=document.createElement("span");
+      s.className="jh-spark";
+      if(kind==="reception"){
+        const sz=4+Math.random()*10;
+        s.style.cssText="left:"+(Math.random()*96)+"%;width:"+sz+"px;height:"+sz+"px;animation-duration:"+(2.6+Math.random()*2.6)+"s;animation-delay:"+(Math.random()*1.2)+"s";
+      }else{
+        const sz2=7+Math.random()*11;
+        s.style.cssText="left:"+(Math.random()*96)+"%;bottom:auto;top:-16px;width:"+sz2+"px;height:"+(sz2*.6)+"px;border-radius:60% 40%;"+
+          "background:radial-gradient(circle,#ffe08a,#f5a623 65%,transparent 75%);animation-duration:"+(2.4+Math.random()*2.4)+"s;animation-delay:"+(Math.random()*1.1)+"s";
+        s.animate([{transform:"translateY(0) rotate(0deg)",opacity:1},
+                   {transform:"translateY(105svh) translateX("+(Math.random()*90-45)+"px) rotate(560deg)",opacity:0}],
+                  {duration:2600+Math.random()*2400,delay:Math.random()*1100,easing:"ease-in",fill:"both"});
+      }
+      section.appendChild(s);
+      setTimeout(()=>s.remove(),6500);
+    }
+  }
+  function observeScenes(){
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting&&!en.target.classList.contains("jh-in")){
+          en.target.classList.add("jh-in");
+          const a=en.target.getAttribute("data-anim");
+          if(a==="haldi"||a==="wedding")burst(en.target,"petals");
+          if(a==="reception")burst(en.target,"reception");
+        }
+      });
+    },{threshold:.32});
+    $$j(".jh-scene").forEach(s=>io.observe(s));
+  }
+
+  let ticking=false;
+  function parallax(){
+    const vh=innerHeight;
+    $$j(".jh-scene .jh-bgwrap").forEach(w=>{
+      const r=w.parentElement.getBoundingClientRect();
+      if(r.bottom<0||r.top>vh)return;
+      const off=((r.top+r.height/2)-vh/2)/vh;
+      w.style.transform="translateY("+(off*-46)+"px)";
+    });
+    const max=document.documentElement.scrollHeight-vh;
+    $j("#jh-progress").style.width=(max>0?(scrollY/max*100):0)+"%";
+    ticking=false;
+  }
+  addEventListener("scroll",()=>{
+    if(!ticking){ticking=true;requestAnimationFrame(parallax)}
+  },{passive:true});
+  addEventListener("resize",parallax);
+
+  const els={d:$j("#jh-cdD"),h:$j("#jh-cdH"),m:$j("#jh-cdM"),s:$j("#jh-cdS")},prev={};
+  function setCd(key,val){
+    const t=String(val).padStart(2,"0");
+    if(prev[key]!==t){prev[key]=t;els[key].textContent=t;
+      els[key].classList.remove("jh-tick");void els[key].offsetWidth;els[key].classList.add("jh-tick");}
+  }
+  function cd(){
+    const diff=Math.max(0,JH_TARGET-Date.now());
+    setCd("d",Math.floor(diff/864e5));
+    setCd("h",Math.floor(diff/36e5)%24);
+    setCd("m",Math.floor(diff/6e4)%60);
+    setCd("s",Math.floor(diff/1e3)%60);
+  }
+  cd();setInterval(cd,1000);
+
+  if(gallery.length){
+    const track=$j("#jh-filmTrack");
+    gallery.concat(gallery).forEach(src=>{
+      const b=document.createElement("button");
+      b.setAttribute("aria-label","Photo बड़ी देखें");
+      const im=document.createElement("img");im.src=src;im.alt="Gallery photo";im.loading="lazy";
+      b.appendChild(im);
+      b.addEventListener("click",()=>{
+        $j("#jh-lbImg").src=src;$j("#jh-lightbox").classList.add("jh-show");
+      });
+      track.appendChild(b);
+    });
+  }
+  $j("#jh-lbClose").addEventListener("click",()=>$j("#jh-lightbox").classList.remove("jh-show"));
+  $j("#jh-lightbox").addEventListener("click",function(e){if(e.target===this)this.classList.remove("jh-show")});
+
+  if(JH_EVENTS.length){
+    const answers={};
+    const rows=$j("#jh-rsvpRows");
+    JH_EVENTS.forEach(ev=>{
+      const row=document.createElement("div");row.className="jh-rsvpRow";
+      row.innerHTML='<div class="jh-ev">'+esc(ev.name)+(ev.when?'<small>'+esc(ev.when)+'</small>':'')+'</div>';
+      const ch=document.createElement("div");ch.className="jh-choice";
+      [["Attending ✓","jh-yes"],["Can't attend ✕","jh-no"]].forEach(opt=>{
+        const b=document.createElement("button");
+        b.type="button";b.textContent=opt[0];b.className=opt[1];
+        b.setAttribute("aria-pressed","false");
+        b.setAttribute("aria-label",ev.name+" — "+opt[0]);
+        b.addEventListener("click",()=>{
+          answers[ev.idx]=opt[1]==="jh-yes"?"Attending ✓":"Can't attend ✕";
+          Array.prototype.forEach.call(ch.children,c=>c.setAttribute("aria-pressed","false"));
+          b.setAttribute("aria-pressed","true");
+          updateWa();
+        });
+        ch.appendChild(b);
+      });
+      row.appendChild(ch);rows.appendChild(row);
+    });
+    function updateWa(){
+      const name=$j("#jh-guestName").value.trim();
+      const lines=["Namaste! Main "+(name||"____")+" — "+groom+" & "+bride+" ke vivah ke liye mera jawab:"];
+      JH_EVENTS.forEach(ev=>{
+        lines.push(ev.name+(ev.when?" ("+ev.when+")":"")+": "+(answers[ev.idx]||"—"));
+      });
+      if(hashtag)lines.push(hashtag);
+      $j("#jh-waSend").href="https://wa.me/"+JH_WA+"?text="+encodeURIComponent(lines.join("\n"));
+    }
+    $j("#jh-guestName").addEventListener("input",updateWa);
+    updateWa();
+  }
+}
+
+
 function build(){
   document.documentElement.classList.remove('nr-loading');
   const selectedDesign = CONFIG.design || 'royal-maroon-gold';
@@ -6118,6 +6791,9 @@ function build(){
 
   } else if (selectedDesign === 'nagada-courtyard') {
     buildNagada();
+
+  } else if (selectedDesign === 'jheel-mahal-film') {
+    buildJheel();
 
   } else if (selectedDesign === 'ivory-gold') {
     buildIvory();
@@ -6242,7 +6918,7 @@ if (slug && !rpbCardLoaded) {
 }
 build();
 /* Royal Palace Book has its own init (rpbInit): skip the old shared countdown/RSVP/canvas/music/open handlers */
-if (document.body.dataset.design === 'royal-palace-book' || document.body.dataset.design === 'lotus-lake-palace' || document.body.dataset.design === 'royal-palace-gate' || document.body.dataset.design === 'shaadi-wala-ghar' || document.body.dataset.design === 'peacock-temple-ghat' || document.body.dataset.design === 'nakshatra-mandap' || document.body.dataset.design === 'nagada-courtyard') return;
+if (document.body.dataset.design === 'royal-palace-book' || document.body.dataset.design === 'lotus-lake-palace' || document.body.dataset.design === 'royal-palace-gate' || document.body.dataset.design === 'shaadi-wala-ghar' || document.body.dataset.design === 'peacock-temple-ghat' || document.body.dataset.design === 'nakshatra-mandap' || document.body.dataset.design === 'nagada-courtyard' || document.body.dataset.design === 'jheel-mahal-film') return;
 
 /* countdown */
 (function(){const t=new Date(C.weddingDate).getTime(),p=n=>String(n).padStart(2,'0');
