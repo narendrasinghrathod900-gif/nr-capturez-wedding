@@ -1601,6 +1601,7 @@ if (!slug && !demo) {
         <div class="phones"><a class="phone l" href="?demo=ghat" aria-label="Peacock Temple Ghat demo"><img decoding="async" fetchpriority="high" src="assets/home/ghat-hero.webp" alt="Peacock Temple Ghat"></a><a class="phone mid" href="?demo=nakshatra" aria-label="Nakshatra Mandap demo"><img decoding="async" fetchpriority="high" src="assets/home/nakshatra-hero.webp" alt="Nakshatra Mandap"></a><a class="phone r" href="?demo=lotus" aria-label="Lotus Lake Palace demo"><img decoding="async" fetchpriority="high" src="assets/home/lotus-hero.webp" alt="Lotus Lake Palace"></a></div>
       </section>
       <section class="catalog" id="designs"><h2>Apna Design Chunein, <em>Live Dekhkar</em></h2><div class="grid">
+        <article class="dcard"><a class="pv" href="?demo=badal" aria-label="Badlon Ke Upar Mandap demo dekhein"><img loading="lazy" decoding="async" src="assets/home/badal.webp" alt="Badlon Ke Upar Mandap first page"><span class="live-pill">▶ LIVE</span></a><div class="dinfo"><p class="dtag">Sunrise · Badal &amp; Mandap</p><h3>Badlon Ke Upar Mandap</h3><div class="btns"><a class="view" href="?demo=badal">VIEW DEMO</a><a class="book" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Badlon%20Ke%20Upar%20Mandap%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a></div></div></article>
         <article class="dcard"><a class="pv" href="?demo=jheel" aria-label="Jheel Mahal Film demo dekhein"><img loading="lazy" decoding="async" src="assets/home/jheel.webp" alt="Jheel Mahal Film first page"><span class="live-pill">▶ LIVE</span></a><div class="dinfo"><p class="dtag">Sunset · Jheel &amp; Mahal</p><h3>Jheel Mahal Film</h3><div class="btns"><a class="view" href="?demo=jheel">VIEW DEMO</a><a class="book" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Jheel%20Mahal%20Film%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a></div></div></article>
         <article class="dcard"><a class="pv" href="?demo=nagada" aria-label="Nagada Courtyard demo dekhein"><img loading="lazy" decoding="async" src="assets/home/nagada.webp" alt="Nagada Courtyard first page"><span class="live-pill">▶ LIVE</span></a><div class="dinfo"><p class="dtag">Plum · Nagada &amp; Courtyard</p><h3>Nagada Courtyard</h3><div class="btns"><a class="view" href="?demo=nagada">VIEW DEMO</a><a class="book" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Nagada%20Courtyard%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a></div></div></article>
         <article class="dcard"><a class="pv" href="?demo=ghat" aria-label="Peacock Temple Ghat demo dekhein"><img loading="lazy" decoding="async" src="assets/home/ghat-hero.webp" alt="Peacock Temple Ghat first page"><span class="live-pill">▶ LIVE</span></a><div class="dinfo"><p class="dtag">Teal · Temple & Diya</p><h3>Peacock Temple Ghat</h3><div class="btns"><a class="view" href="?demo=ghat">VIEW DEMO</a><a class="book" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Peacock%20Temple%20Ghat%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a></div></div></article>
@@ -1867,6 +1868,28 @@ if (demo === 'jheel') {
     { id:'sangeet', icon:'🎶', title:'Sangeet', hi:'मंच सजेगा, थिरकेगी रात', start:'2027-02-20T19:00', end:'2027-02-20T22:00', venue:'City Palace', address:'Udaipur', dress:'Chamkeela · Glam evening', note:'परिवार की प्रस्तुतियाँ, दोस्तों का धमाल और झूमती रोशनी — संगीत की रात में हर कदम ताल पर होगा। अपनी performance तैयार रखिए!', map:'City Palace, Udaipur', dark:true },
     { id:'reception', icon:'🌹', title:'Reception', hi:'शाम की रोशनी में स्वागत', start:'2027-02-21T17:00', end:'2027-02-21T18:30', venue:'City Palace', address:'Udaipur', dress:'Shahi · Royal formal', note:'विवाह से ठीक पहले, झील किनारे जगमगाते महल में मेहमानों का स्वागत होगा — मुलाकात, मुस्कान और शाही आतिथ्य की शाम।', map:'City Palace, Udaipur', dark:false },
     { id:'wedding', icon:'🪔', title:'Wedding', hi:'अग्नि के फेरे, जन्मों का साथ', start:'2027-02-21T19:00', end:'2027-02-21T23:00', venue:'City Palace', address:'Udaipur', dress:'Paramparik · Traditional royal', note:'पवित्र अग्नि के सामने सात फेरे और सात वचन — आरव और मीरा का शुभ विवाह। आपकी उपस्थिति और आशीर्वाद ही सबसे बड़ा उपहार है।', map:'City Palace, Udaipur', dark:true }
+  ];
+}
+
+if (demo === 'badal') {
+  CONFIG.design = 'badlon-ke-upar-mandap';
+  Object.assign(CONFIG.bride, { name:'Meera', full:'Meera', parents:'Daughter of Mr. Arjun Mehta & Mrs. Kavita Mehta', caption:'', photo:'' });
+  Object.assign(CONFIG.groom, { name:'Aarav', full:'Aarav', parents:'Son of Mr. Vikram Singh Rathore & Mrs. Sunita Rathore', caption:'', photo:'' });
+  CONFIG.weddingDate = '2027-02-21T20:00:00+05:30';
+  CONFIG.weddingVenue = 'City Palace, Udaipur';
+  CONFIG.weddingTime = '8:00 PM';
+  CONFIG.mainVenueMap = 'City Palace, Udaipur';
+  CONFIG.hashtag = '#AaravMeera';
+  CONFIG.inviteMessage = '';
+  CONFIG.dressCode = '';
+  CONFIG.couplePhoto = '';
+  CONFIG.galleryPhotos = [];
+  CONFIG.events = [
+    { id:'haldi', icon:'🌼', title:'Haldi', hi:'Turmeric, marigold and laughter', start:'2027-02-19T10:00', end:'2027-02-19T12:00', venue:'City Palace Lawns', address:'Udaipur', dress:'Yellow & ivory', note:"Join us for the Haldi ceremony with dhol, marigold showers and a festive brunch.", map:'City Palace, Udaipur', dark:false },
+    { id:'mehendi', icon:'🌿', title:'Mehendi', hi:'Henna, music and green drapes', start:'2027-02-19T16:00', end:'2027-02-19T19:00', venue:'City Palace Courtyard', address:'Udaipur', dress:'Green & festive colours', note:"An afternoon of mehendi, folk songs and dancing as Meera's hands are adorned with henna.", map:'City Palace, Udaipur', dark:false },
+    { id:'sangeet', icon:'🎶', title:'Sangeet', hi:'A night of dance and celebration', start:'2027-02-20T19:00', end:'2027-02-20T23:00', venue:'City Palace Durbar Hall', address:'Udaipur', dress:'Glitter & glam', note:'Family performances, dhol beats and a dance floor that stays open all night.', map:'City Palace, Udaipur', dark:true },
+    { id:'reception', icon:'🌹', title:'Reception', hi:'Dinner under the evening sky', start:'2027-02-22T19:30', end:'2027-02-22T22:30', venue:'City Palace Terrace', address:'Udaipur', dress:'Formal & elegant', note:'Celebrate with the newlyweds over dinner, blessings and photographs.', map:'City Palace, Udaipur', dark:false },
+    { id:'wedding', icon:'🪔', title:'Wedding', hi:'The sacred pheras', start:'2027-02-21T20:00', end:'2027-02-21T23:00', venue:'City Palace', address:'Udaipur', dress:'Traditional royal', note:'Aarav and Meera exchange vows in the mandap, followed by dinner for all guests.', map:'City Palace, Udaipur', dark:true }
   ];
 }
 
@@ -6760,6 +6783,338 @@ body.jh-open #jh-musicBtn{opacity:1;pointer-events:auto}
 }
 
 
+/* ===== BADLON KE UPAR MANDAP design (final demo v1, frozen reference) ===== */
+const BD_IMG={mandap:"assets/badal/mandap.webp",couple:"assets/badal/couple.webp",islands:"assets/badal/islands.webp",thali:"assets/badal/thali.webp"};
+function buildBadal(){
+  document.documentElement.classList.remove('nr-loading');
+  const isDemo=!slug;
+  const groom=(C.groom.name||'').trim()||'Aarav', bride=(C.bride.name||'').trim()||'Meera';
+  document.title=groom+' & '+bride+' — बादलों के ऊपर मंडप';
+  const firstWord=n=>{const w=String(n||'').trim().split(/\s+/)[0].replace(/[^A-Za-z0-9]/g,'');return w?w.charAt(0).toUpperCase()+w.slice(1):'';};
+  const hashtag=(firstWord(groom)&&firstWord(bride))?'#'+firstWord(groom)+firstWord(bride):(C.hashtag||'');
+  const bdInstant=s=>{
+    s=String(s||'').trim(); if(!s) return null;
+    let iso=s;
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)) iso=s+'T00:00:00+05:30';
+    else if(/^\d{4}-\d{2}-\d{2}[T ]\d{1,2}:\d{2}(:\d{2})?$/.test(s)) iso=s.replace(' ','T')+(s.length===16?':00':'')+'+05:30';
+    const d=new Date(iso); return isNaN(d)?null:d;
+  };
+  let wdate=bdInstant(C.weddingDate);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(String(C.weddingDate||'').trim())){
+    let hh=20,mm=0; const m=String(C.weddingTime||'').match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+    if(m){hh=+m[1];mm=+(m[2]||0);const ap=(m[3]||'').toLowerCase();if(ap==='pm'&&hh<12)hh+=12;if(ap==='am'&&hh===12)hh=0;}
+    wdate=bdInstant(String(C.weddingDate).trim()+'T'+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'));
+  }
+  if(!wdate) wdate=new Date('2027-02-21T20:00:00+05:30');
+  const venueTitle=(C.weddingVenue||'').trim()||'City Palace, Udaipur';
+  const mapQ=(C.mainVenueMap||venueTitle).trim();
+  const mapEmbedQ=/^https?:\/\//i.test(mapQ)?venueTitle:mapQ;
+  const mapHref=q=>/^https?:\/\//i.test(q||'')?q:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q||venueTitle);
+  const dateShort=wdate.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,' · ');
+  const dateLong=wdate.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const parents=(raw,who)=>{
+    let p=String(raw||'').trim(); if(!p) return '';
+    if(!/^(son|daughter) of\b/i.test(p)) p=who+' of '+p;
+    return esc(p);
+  };
+  const coupleBg=C.couplePhoto||BD_IMG.couple;
+  const gallery=(Array.isArray(C.galleryPhotos)&&C.galleryPhotos.length?C.galleryPhotos.slice()
+    :(isDemo?[BD_IMG.couple,BD_IMG.mandap,BD_IMG.couple,BD_IMG.islands]:[]));
+  const galPos=['50% 20%','50% 40%','50% 65%','50% 55%'];
+  const evParts=s=>{
+    const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2}))?/);
+    if(!m) return null;
+    return {y:+m[1],mo:+m[2],d:+m[3],h:m[4]==null?null:+m[4],mi:m[5]==null?0:+m[5]};
+  };
+  const fmtEvDate=s=>{
+    const p=evParts(s); if(!p) return '';
+    return new Date(Date.UTC(p.y,p.mo-1,p.d)).toLocaleDateString('en-IN',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  };
+  const fmtEvShort=s=>{
+    const p=evParts(s); if(!p) return '';
+    return new Date(Date.UTC(p.y,p.mo-1,p.d)).toLocaleDateString('en-IN',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
+  };
+  const fmtEvTime=s=>{
+    const p=evParts(s); if(!p||p.h==null) return '';
+    const ap=p.h>=12?'PM':'AM'; let hh=p.h%12; if(hh===0)hh=12;
+    return hh+':'+String(p.mi).padStart(2,'0')+' '+ap;
+  };
+  const timeLabel=s=>{
+    const p=evParts(s); if(!p||p.h==null) return '';
+    return p.h<12?'Morning':p.h<17?'Afternoon':p.h<21?'Evening':'Night';
+  };
+  const islandPos=['22% 8%','78% 30%','20% 52%','80% 62%','30% 88%','50% 40%','60% 70%'];
+  const events=(Array.isArray(C.events)?C.events:[]).map((e,i)=>({
+    name:(e.title||'').trim()||('Function '+(i+1)),
+    tag:(e.hi||'').trim(),
+    date:fmtEvDate(e.start), short:fmtEvShort(e.start),
+    start:fmtEvTime(e.start), end:fmtEvTime(e.end),
+    label:timeLabel(e.start),
+    venue:(e.venue||'').trim(), address:(e.address||'').trim(),
+    dress:(e.dress||'').trim(), desc:(e.note||'').trim(),
+    map:(e.map||'').trim(), photo:(e.photo||'').trim(),
+    pos:islandPos[i%islandPos.length]
+  }));
+  const waNum=isDemo?'':String(C.whatsappNumber||'').replace(/\D/g,'');
+
+  const styleEl=document.createElement('style');
+  styleEl.textContent=`
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Allura&family=Tiro+Devanagari+Hindi&family=Jost:wght@400;500;600&display=swap');
+  body.bd-body{margin:0;font-family:Jost,sans-serif;color:#3a2430;background:#2b1d2a;overflow:hidden}
+  body.bd-body.bd-open{overflow:auto}
+  body.bd-body::before{content:"";position:fixed;inset:0;background:url(${BD_IMG.mandap}) center/cover;filter:blur(30px) brightness(.5);transform:scale(1.15);z-index:-1}
+  .bd-wrap,.bd-wrap *{box-sizing:border-box}
+  .bd-wrap{max-width:520px;margin:auto;position:relative;background:#f7e8dd;box-shadow:0 0 80px rgba(0,0,0,.6)}
+  .bd-wrap section{position:relative;overflow:hidden}
+  .bd-bg{position:absolute;inset:-7%;background-size:cover;background-position:center;will-change:transform}
+  .bd-kb{animation:bd-kb 26s ease-in-out infinite alternate}@keyframes bd-kb{from{transform:scale(1.03) translateY(0)}to{transform:scale(1.18) translateY(-2.5%)}}
+  .bd-kb2{animation:bd-kb2 30s ease-in-out infinite alternate}@keyframes bd-kb2{from{transform:scale(1.16) translate(1.5%,1%)}to{transform:scale(1.04) translate(-1%,-1%)}}
+  .bd-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,30,40,.45),transparent 30%,transparent 55%,rgba(58,30,40,.72))}
+  .bd-shade2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,250,240,.25),rgba(255,244,225,.55) 55%,rgba(255,250,240,.92))}
+  .bd-rel{position:relative;z-index:2}
+  .bd-hindi{font-family:'Tiro Devanagari Hindi',serif}.bd-script{font-family:Allura,cursive}.bd-serif{font-family:Marcellus,serif}
+  .bd-eyebrow{letter-spacing:.32em;font-size:11px;text-transform:uppercase;font-weight:600}
+  .bd-reveal{opacity:0;transform:translateY(36px);transition:all .9s cubic-bezier(.2,.7,.2,1)}.bd-reveal.bd-in{opacity:1;transform:none}
+  #bd-petals{position:fixed;inset:0;pointer-events:none;z-index:60}
+  #bd-cover{min-height:100svh;color:#fff;text-align:center}
+  #bd-cover .bd-bg{transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+  #bd-cover.bd-zoom .bd-bg{transform:scale(1.55) translateY(-4%)}
+  .bd-cover-in{padding:44px 24px 30px;min-height:100svh;display:flex;flex-direction:column;align-items:center}
+  .bd-mantra{font-size:19px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+  .bd-names{font-size:46px;white-space:nowrap;line-height:1.05;margin:6px 0 0;text-shadow:0 3px 22px rgba(0,0,0,.5);font-weight:400}
+  .bd-amp{color:#e9c979}
+  .bd-sun{margin-top:auto;width:104px;height:104px;border-radius:50%;border:none;cursor:pointer;position:relative;
+   background:radial-gradient(circle at 50% 45%,#fff8dc,#ffd97a 45%,#ff9d45 78%,rgba(255,140,60,0) 100%);
+   box-shadow:0 0 55px 22px rgba(255,190,90,.75);animation:bd-pulse 2.2s ease-in-out infinite}
+  @keyframes bd-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+  .bd-sun span{position:absolute;inset:0;display:grid;place-items:center;font-family:Marcellus,serif;font-size:15px;color:#7a3c10;letter-spacing:.08em}
+  .bd-tap-hint{margin-top:14px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .bd-date-line{margin-top:16px;font-size:16px;letter-spacing:.14em;text-shadow:0 2px 12px rgba(0,0,0,.65);text-transform:uppercase}
+  .bd-invite{min-height:100svh;color:#fff;text-align:center}
+  .bd-invite .bd-rel{padding:64px 28px 56px;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+  .bd-parents{font-size:15.5px;line-height:1.65;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+  .bd-big-names{font-size:46px;white-space:nowrap;margin:10px 0;text-shadow:0 3px 20px rgba(0,0,0,.55)}
+  .bd-count{min-height:92svh;text-align:center;color:#fff}
+  .bd-count .bd-rel{padding:58px 20px 50px}
+  .bd-puffs{display:flex;align-items:flex-start;justify-content:center;gap:6px;margin-top:150px}
+  .bd-puff{width:24%;aspect-ratio:1.25/1;border-radius:50% 50% 44% 56%/72% 74% 30% 32%;
+   background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.98),rgba(255,244,228,.92) 55%,rgba(255,214,178,.85));
+   box-shadow:0 18px 34px rgba(120,60,40,.35),inset 0 -10px 18px rgba(255,190,140,.55);
+   display:flex;flex-direction:column;align-items:center;justify-content:center;color:#6b3418;animation:bd-drift 5s ease-in-out infinite alternate}
+  .bd-puff:nth-child(2){margin-top:26px;animation-delay:.7s}.bd-puff:nth-child(3){margin-top:8px;animation-delay:1.3s}.bd-puff:nth-child(4){margin-top:34px;animation-delay:2s}
+  @keyframes bd-drift{from{transform:translateY(0) translateX(-3px)}to{transform:translateY(-12px) translateX(4px)}}
+  .bd-puff b{font-family:Marcellus,serif;font-size:28px;font-weight:400;line-height:1}
+  .bd-puff small{letter-spacing:.18em;text-transform:uppercase;font-size:10px;margin-top:5px;color:#9a5a28}
+  .bd-events{padding:56px 0 64px;color:#3a2430}
+  .bd-events>.bd-rel{padding:0 18px}
+  .bd-title{font-family:Marcellus,serif;font-weight:400;font-size:36px;text-align:center;margin:8px 0 4px}
+  .bd-sub{text-align:center;color:#7a5560;margin:0 0 26px;font-size:15px}
+  .bd-island{margin:0 2px 22px;border-radius:26px;overflow:hidden;background:rgba(255,252,246,.94);box-shadow:0 20px 44px rgba(90,45,40,.28);cursor:pointer}
+  .bd-island .bd-ph{height:210px;background-size:cover;transition:transform 1.2s ease}
+  .bd-island.bd-open .bd-ph{transform:scale(1.07)}
+  .bd-island .bd-bd{padding:16px 20px 18px}
+  .bd-island h3{font-family:Marcellus,serif;font-weight:400;font-size:27px;margin:2px 0;display:flex;justify-content:space-between;align-items:baseline}
+  .bd-island h3 .bd-when{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#b8862b;font-weight:600}
+  .bd-tag{color:#8a5a3a;font-size:14.5px;margin:0}
+  .bd-detail{max-height:0;overflow:hidden;transition:max-height .7s ease}
+  .bd-island.bd-open .bd-detail{max-height:420px}
+  .bd-detail .bd-in2{padding-top:12px;font-size:15px;line-height:1.65;color:#54363f;border-top:1px solid #ecd9bd;margin-top:12px}
+  .bd-detail a{color:#9a6414;font-weight:600}
+  .bd-gallery{padding:56px 18px 64px;color:#fff;text-align:center}
+  .bd-ggrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+  .bd-ggrid figure{margin:0;border-radius:110px 110px 26px 26px;overflow:hidden;aspect-ratio:9/13;box-shadow:0 18px 38px rgba(60,25,35,.45);cursor:pointer}
+  .bd-ggrid img{width:100%;height:100%;object-fit:cover;animation:bd-kb 22s ease-in-out infinite alternate}
+  .bd-rsvp{padding:56px 18px 64px;text-align:center}
+  .bd-rsvp .bd-card{background:rgba(255,252,246,.95);border-radius:26px;padding:24px 18px;box-shadow:0 22px 48px rgba(90,45,40,.3);text-align:left}
+  .bd-rrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 2px;border-bottom:1px solid #f0dec2;flex-wrap:wrap}
+  .bd-rrow:last-of-type{border-bottom:none}
+  .bd-rrow .bd-fn{font-family:Marcellus,serif;font-size:19px}
+  .bd-rrow .bd-fd{font-size:12.5px;color:#8a6a55}
+  .bd-choices{display:flex;gap:8px;flex-shrink:0}
+  .bd-choices button{border:1.5px solid #d9b678;background:#fff;color:#7a4d16;border-radius:999px;padding:8px 13px;font-family:Jost,sans-serif;font-size:13.5px;font-weight:600;cursor:pointer}
+  .bd-choices button.bd-sel-y{background:#2e7d4f;border-color:#2e7d4f;color:#fff}
+  .bd-choices button.bd-sel-n{background:#b3261e;border-color:#b3261e;color:#fff}
+  .bd-guest{width:100%;padding:13px 16px;border:1.5px solid #e3c896;border-radius:14px;font-family:Jost,sans-serif;font-size:16px;margin:14px 0 4px;background:#fff;box-sizing:border-box}
+  .bd-wa{display:block;text-align:center;margin-top:16px;background:#1faa55;color:#fff;text-decoration:none;font-weight:600;font-size:16.5px;padding:15px;border-radius:999px;box-shadow:0 12px 28px rgba(20,120,60,.35)}
+  .bd-mapsec{padding:52px 18px 60px;text-align:center;color:#fff}
+  .bd-mapsec iframe{width:100%;height:300px;border:0;border-radius:22px;margin-top:20px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .bd-dir{display:inline-block;margin-top:16px;background:#b8862b;color:#fff;text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:600}
+  .bd-thanks{min-height:96svh;color:#fff;text-align:center}
+  .bd-thanks .bd-rel{padding:60px 26px 48px;min-height:96svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+  .bd-hash{font-size:14px;letter-spacing:.12em;color:#e9c979;margin-top:10px}
+  #bd-lightbox{position:fixed;inset:0;background:rgba(20,10,16,.93);z-index:80;display:none;place-items:center}
+  #bd-lightbox img{max-width:94vw;max-height:88svh;border-radius:18px}
+  `;
+  document.head.appendChild(styleEl);
+
+  const eventsHtml=events.map(e=>{
+    const ph=e.photo
+      ? 'background-image:url('+esc(e.photo)+');background-position:center;background-size:cover'
+      : 'background-image:url('+BD_IMG.islands+');background-position:'+e.pos+';background-size:230%';
+    const venueLine=[e.venue,e.address].filter(Boolean).join(', ');
+    return '<article class="bd-island bd-reveal"><div class="bd-ph" style="'+ph+'"></div>'
+      +'<div class="bd-bd"><h3>'+esc(e.name)+(e.label?'<span class="bd-when">'+esc(e.label)+'</span>':'')+'</h3>'
+      +(e.tag?'<p class="bd-tag">'+esc(e.tag)+'</p>':'')
+      +'<div class="bd-detail"><div class="bd-in2">'
+      +(e.date?'<b>'+esc(e.date)+'</b><br>':'')
+      +(e.start?esc(e.start)+(e.end?' – '+esc(e.end):'')+'<br>':'')
+      +(venueLine?esc(venueLine)+'<br>':'')
+      +(e.dress?'Dress code: '+esc(e.dress)+'<br>':'')
+      +(e.desc?esc(e.desc)+'<br>':'')
+      +'<a target="_blank" rel="noopener" href="'+esc(mapHref(e.map||venueLine))+'">View on map</a>'
+      +'</div></div></div></article>';
+  }).join('');
+
+  const galleryHtml=gallery.length
+    ? '<section class="bd-gallery"><div class="bd-bg bd-kb2" style="background-image:url('+esc(coupleBg)+');background-position:center 20%"></div><div class="bd-shade"></div>'
+      +'<div class="bd-rel bd-reveal"><div class="bd-eyebrow" style="color:#e9c979">Gallery</div>'
+      +'<h2 class="bd-title" style="color:#fff">'+esc(groom)+' &amp; '+esc(bride)+'</h2>'
+      +'<div class="bd-ggrid" id="bd-ggrid">'
+      +gallery.map((src,i)=>'<figure><img src="'+esc(src)+'" style="object-position:'+galPos[i%galPos.length]+'" alt="'+esc(groom)+' and '+esc(bride)+'"></figure>').join('')
+      +'</div></div></section>'
+    : '';
+
+  const rsvpRows=events.map((e,i)=>'<div class="bd-rrow"><div><div class="bd-fn">'+esc(e.name)+'</div>'
+    +'<div class="bd-fd">'+esc(e.short)+(e.start?' · '+esc(e.start):'')+'</div></div>'
+    +'<div class="bd-choices"><button type="button" data-ev="'+i+'" data-val="Attending">Attending</button>'
+    +'<button type="button" data-ev="'+i+'" data-val="Can\'t attend" aria-label="Can\'t attend '+esc(e.name)+'">Can\'t attend</button></div></div>').join('');
+
+  document.body.className='bd-body';
+  document.body.removeAttribute('style');
+  document.body.innerHTML='<canvas id="bd-petals"></canvas><div class="bd-wrap">'
+    +'<section id="bd-cover"><div class="bd-bg bd-kb" style="background-image:url('+BD_IMG.mandap+')"></div><div class="bd-shade"></div>'
+    +'<div class="bd-rel bd-cover-in"><div class="bd-hindi bd-mantra">॥ श्री गणेशाय नमः ॥</div>'
+    +'<div class="bd-hindi" style="font-size:22px;margin-top:10px;text-shadow:0 2px 12px rgba(0,0,0,.55)">शुभ विवाह</div>'
+    +'<h1 class="bd-script bd-names">'+esc(groom)+' <span class="bd-amp">&amp;</span> '+esc(bride)+'</h1>'
+    +'<button class="bd-sun" id="bd-sunBtn" aria-label="Open invitation"><span>OPEN</span></button>'
+    +'<div class="bd-tap-hint">Tap the sun</div>'
+    +'<div class="bd-date-line">'+esc(dateShort)+' &nbsp;|&nbsp; '+esc(venueTitle)+'</div>'
+    +'</div></section>'
+
+    +'<section class="bd-invite" id="bd-invite"><div class="bd-bg bd-kb2" style="background-image:url('+esc(coupleBg)+')"></div><div class="bd-shade"></div>'
+    +'<div class="bd-rel bd-reveal"><div class="bd-eyebrow" style="color:#e9c979">With the blessings of our families</div>'
+    +(parents(C.groom.parents,'Son')?'<p class="bd-parents" style="margin-top:16px">'+parents(C.groom.parents,'Son')+'</p>':'')
+    +'<div class="bd-script bd-big-names">'+esc(groom)+' &amp; '+esc(bride)+'</div>'
+    +(parents(C.bride.parents,'Daughter')?'<p class="bd-parents">'+parents(C.bride.parents,'Daughter')+'</p>':'')
+    +'<p class="bd-parents" style="margin-top:16px">'+esc(dateLong)+'<br>'+esc(venueTitle)+'</p>'
+    +'</div></section>'
+
+    +'<section class="bd-count"><div class="bd-bg bd-kb" style="background-image:url('+BD_IMG.mandap+');background-position:center 30%"></div><div class="bd-shade"></div>'
+    +'<div class="bd-rel bd-reveal"><div class="bd-eyebrow" style="color:#ffe9bd">Counting down to</div>'
+    +'<h2 class="bd-title" style="color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.5)">The Wedding Day</h2>'
+    +'<div class="bd-puffs">'
+    +'<div class="bd-puff"><b id="bd-cd-d">–</b><small>Days</small></div>'
+    +'<div class="bd-puff"><b id="bd-cd-h">–</b><small>Hours</small></div>'
+    +'<div class="bd-puff"><b id="bd-cd-m">–</b><small>Minutes</small></div>'
+    +'<div class="bd-puff"><b id="bd-cd-s">–</b><small>Seconds</small></div>'
+    +'</div></div></section>'
+
+    +'<section class="bd-events"><div class="bd-bg" style="background-image:url('+BD_IMG.islands+');filter:blur(2px) brightness(1.12)"></div><div class="bd-shade2"></div>'
+    +'<div class="bd-rel"><div class="bd-eyebrow" style="text-align:center;color:#b8862b">Celebrations</div>'
+    +'<h2 class="bd-title">Wedding Functions</h2><p class="bd-sub">Tap a function to see its details</p>'
+    +eventsHtml+'</div></section>'
+
+    +galleryHtml
+
+    +'<section class="bd-rsvp"><div class="bd-bg bd-kb" style="background-image:url('+BD_IMG.thali+')"></div><div class="bd-shade2"></div>'
+    +'<div class="bd-rel bd-reveal"><div class="bd-eyebrow" style="color:#b8862b">RSVP</div>'
+    +'<h2 class="bd-title">Will You Join Us?</h2><p class="bd-sub">Reply for each function</p>'
+    +'<div class="bd-card">'+rsvpRows
+    +'<input class="bd-guest" id="bd-guest" placeholder="Your name" autocomplete="name">'
+    +'<a class="bd-wa" id="bd-waBtn" href="#" target="_blank" rel="noopener">Send RSVP on WhatsApp</a>'
+    +'</div></div></section>'
+
+    +'<section class="bd-mapsec"><div class="bd-bg bd-kb2" style="background-image:url('+BD_IMG.mandap+');background-position:center 70%"></div><div class="bd-shade"></div>'
+    +'<div class="bd-rel bd-reveal"><div class="bd-eyebrow" style="color:#e9c979">Venue</div>'
+    +'<h2 class="bd-title" style="color:#fff">'+esc(venueTitle)+'</h2>'
+    +'<iframe title="'+esc(venueTitle)+' map" loading="lazy" src="https://maps.google.com/maps?q='+encodeURIComponent(mapEmbedQ)+'&output=embed"></iframe>'
+    +'<a class="bd-dir" target="_blank" rel="noopener" href="'+esc(mapHref(mapQ))+'">Get Directions</a>'
+    +'</div></section>'
+
+    +'<section class="bd-thanks"><div class="bd-bg bd-kb" style="background-image:url('+esc(coupleBg)+');background-position:center 15%"></div><div class="bd-shade"></div>'
+    +'<div class="bd-rel bd-reveal"><div class="bd-script" style="font-size:56px;text-shadow:0 3px 20px rgba(0,0,0,.55)">Thank You</div>'
+    +'<p style="font-size:16px;line-height:1.7;text-shadow:0 2px 12px rgba(0,0,0,.7)">Your presence and blessings<br>will make our day complete.</p>'
+    +'<div class="bd-serif" style="font-size:21px;margin-top:8px">'+esc(groom)+' &amp; '+esc(bride)+'</div>'
+    +(hashtag?'<div class="bd-hash">'+esc(hashtag)+'</div>':'')
+    +'</div></section>'
+    +'</div><div id="bd-lightbox"><img alt="Gallery photo"></div>';
+
+  const $b=(s,r=document)=>r.querySelector(s), $$b=(s,r=document)=>[...r.querySelectorAll(s)];
+
+  $$b('.bd-island').forEach(d=>{
+    d.addEventListener('click',ev=>{if(ev.target.tagName!=='A')d.classList.toggle('bd-open');});
+  });
+  const lb=$b('#bd-lightbox');
+  $$b('#bd-ggrid figure').forEach(f=>{
+    f.addEventListener('click',()=>{lb.querySelector('img').src=f.querySelector('img').src;lb.style.display='grid';});
+  });
+  lb.addEventListener('click',()=>{lb.style.display='none';});
+
+  const answers={};
+  const upd=()=>{
+    const name=$b('#bd-guest').value.trim();
+    const lines=['Namaste! RSVP for '+groom+' & '+bride+"'s wedding"+(name?' — '+name:'')];
+    events.forEach((e,i)=>lines.push(e.name+': '+(answers[i]||'—')));
+    const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    $b('#bd-waBtn').href=waNum
+      ? (isMobile?'whatsapp://send?phone='+waNum+'&text='+encodeURIComponent(lines.join('\n'))
+                 :'https://wa.me/'+waNum+'?text='+encodeURIComponent(lines.join('\n')))
+      : 'https://wa.me/?text='+encodeURIComponent(lines.join('\n'));
+  };
+  $$b('.bd-choices button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const i=btn.dataset.ev, val=btn.dataset.val;
+      answers[i]=val;
+      $$b('.bd-choices button[data-ev="'+i+'"]').forEach(b=>{b.className='';});
+      btn.className=(val==='Attending'?'bd-sel-y':'bd-sel-n');
+      upd();
+    });
+  });
+  $b('#bd-guest').addEventListener('input',upd); upd();
+
+  const target=wdate.getTime();
+  const cd=(id,v)=>{const el=document.getElementById(id); if(el) el.textContent=String(v).padStart(2,'0');};
+  const tick=()=>{
+    let s=Math.max(0,Math.floor((target-Date.now())/1000));
+    const d=Math.floor(s/86400); s%=86400;
+    const h=Math.floor(s/3600); s%=3600;
+    const m=Math.floor(s/60);
+    cd('bd-cd-d',d); cd('bd-cd-h',h); cd('bd-cd-m',m); cd('bd-cd-s',s%60);
+  };
+  tick(); setInterval(tick,1000);
+
+  let opened=false;
+  const openCard=()=>{
+    if(opened) return; opened=true;
+    $b('#bd-cover').classList.add('bd-zoom');
+    setTimeout(()=>{
+      document.body.classList.add('bd-open');
+      window.scrollTo({top:$b('#bd-invite').offsetTop,behavior:'smooth'});
+    },1500);
+  };
+  $b('#bd-sunBtn').addEventListener('click',openCard);
+  setTimeout(()=>{document.body.classList.add('bd-open');},9000);
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('bd-in');}),{threshold:.12});
+  $$b('.bd-reveal').forEach(el=>io.observe(el));
+
+  const cv=$b('#bd-petals'),cx=cv.getContext('2d'); let W,H; const ps=[];
+  const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};
+  size(); addEventListener('resize',size);
+  for(let i=0;i<26;i++) ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:3+Math.random()*5,s:.4+Math.random()*.9,a:Math.random()*6.28,c:['#ffb347','#ff8fab','#ffd97a','#fff1d6'][i%4]});
+  (function draw(){
+    cx.clearRect(0,0,W,H);
+    ps.forEach(p=>{
+      p.y+=p.s; p.x+=Math.sin(p.a+=.01)*.6;
+      if(p.y>H+12){p.y=-12;p.x=Math.random()*W;}
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.globalAlpha=.75;
+      cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,6.29);cx.fill();cx.restore();
+    });
+    requestAnimationFrame(draw);
+  })();
+}
+
+
 function build(){
   document.documentElement.classList.remove('nr-loading');
   const selectedDesign = CONFIG.design || 'royal-maroon-gold';
@@ -6794,6 +7149,9 @@ function build(){
 
   } else if (selectedDesign === 'jheel-mahal-film') {
     buildJheel();
+
+  } else if (selectedDesign === 'badlon-ke-upar-mandap') {
+    buildBadal();
 
   } else if (selectedDesign === 'ivory-gold') {
     buildIvory();
@@ -6918,7 +7276,7 @@ if (slug && !rpbCardLoaded) {
 }
 build();
 /* Royal Palace Book has its own init (rpbInit): skip the old shared countdown/RSVP/canvas/music/open handlers */
-if (document.body.dataset.design === 'royal-palace-book' || document.body.dataset.design === 'lotus-lake-palace' || document.body.dataset.design === 'royal-palace-gate' || document.body.dataset.design === 'shaadi-wala-ghar' || document.body.dataset.design === 'peacock-temple-ghat' || document.body.dataset.design === 'nakshatra-mandap' || document.body.dataset.design === 'nagada-courtyard' || document.body.dataset.design === 'jheel-mahal-film') return;
+if (document.body.dataset.design === 'royal-palace-book' || document.body.dataset.design === 'lotus-lake-palace' || document.body.dataset.design === 'royal-palace-gate' || document.body.dataset.design === 'shaadi-wala-ghar' || document.body.dataset.design === 'peacock-temple-ghat' || document.body.dataset.design === 'nakshatra-mandap' || document.body.dataset.design === 'nagada-courtyard' || document.body.dataset.design === 'jheel-mahal-film' || document.body.dataset.design === 'badlon-ke-upar-mandap') return;
 
 /* countdown */
 (function(){const t=new Date(C.weddingDate).getTime(),p=n=>String(n).padStart(2,'0');
