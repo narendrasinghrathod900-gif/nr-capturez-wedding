@@ -1,0 +1,25 @@
+name: Unpack light website
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - website-light-upload.zip
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack website
+        run: |
+          unzip -o website-light-upload.zip
+          rm website-light-upload.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Unpack light website"
+          git push
