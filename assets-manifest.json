@@ -1,0 +1,811 @@
+[
+ {
+  "n": 1,
+  "group": "gate",
+  "path": "assets/gate/leaf-left.webp",
+  "bytes": 30794,
+  "mime": "image/webp"
+ },
+ {
+  "n": 2,
+  "group": "gate",
+  "path": "assets/gate/leaf-right.webp",
+  "bytes": 31058,
+  "mime": "image/webp"
+ },
+ {
+  "n": 3,
+  "group": "gate",
+  "path": "assets/gate/farman-sheet.webp",
+  "bytes": 33422,
+  "mime": "image/webp"
+ },
+ {
+  "n": 4,
+  "group": "gate",
+  "path": "assets/gate/roll-body.webp",
+  "bytes": 5376,
+  "mime": "image/webp"
+ },
+ {
+  "n": 5,
+  "group": "gate",
+  "path": "assets/gate/roll-end.webp",
+  "bytes": 13848,
+  "mime": "image/webp"
+ },
+ {
+  "n": 6,
+  "group": "gate",
+  "path": "assets/gate/rope.webp",
+  "bytes": 24350,
+  "mime": "image/webp"
+ },
+ {
+  "n": 7,
+  "group": "home",
+  "path": "assets/home/ghat-hero.webp",
+  "bytes": 25004,
+  "mime": "image/webp"
+ },
+ {
+  "n": 8,
+  "group": "home",
+  "path": "assets/home/nakshatra-hero.webp",
+  "bytes": 36238,
+  "mime": "image/webp"
+ },
+ {
+  "n": 9,
+  "group": "home",
+  "path": "assets/home/lotus-hero.webp",
+  "bytes": 17540,
+  "mime": "image/webp"
+ },
+ {
+  "n": 10,
+  "group": "home",
+  "path": "assets/home/nagada.webp",
+  "bytes": 56222,
+  "mime": "image/webp"
+ },
+ {
+  "n": 11,
+  "group": "home",
+  "path": "assets/home/ghat-hero.webp",
+  "dup": true
+ },
+ {
+  "n": 12,
+  "group": "home",
+  "path": "assets/home/nakshatra-hero.webp",
+  "dup": true
+ },
+ {
+  "n": 13,
+  "group": "home",
+  "path": "assets/home/lotus-hero.webp",
+  "dup": true
+ },
+ {
+  "n": 14,
+  "group": "home",
+  "path": "assets/home/gate.webp",
+  "bytes": 25222,
+  "mime": "image/webp"
+ },
+ {
+  "n": 15,
+  "group": "home",
+  "path": "assets/home/ghar.webp",
+  "bytes": 35838,
+  "mime": "image/webp"
+ },
+ {
+  "n": 16,
+  "group": "lotus",
+  "path": "assets/lotus/cover.webp",
+  "bytes": 26646,
+  "mime": "image/webp"
+ },
+ {
+  "n": 17,
+  "group": "lotus",
+  "path": "assets/lotus/hero.webp",
+  "bytes": 21904,
+  "mime": "image/webp"
+ },
+ {
+  "n": 18,
+  "group": "lotus",
+  "path": "assets/lotus/mehndi.webp",
+  "bytes": 36460,
+  "mime": "image/webp"
+ },
+ {
+  "n": 19,
+  "group": "lotus",
+  "path": "assets/lotus/sangeet.webp",
+  "bytes": 26400,
+  "mime": "image/webp"
+ },
+ {
+  "n": 20,
+  "group": "lotus",
+  "path": "assets/lotus/haldi.webp",
+  "bytes": 19312,
+  "mime": "image/webp"
+ },
+ {
+  "n": 21,
+  "group": "lotus",
+  "path": "assets/lotus/wedding.webp",
+  "bytes": 13120,
+  "mime": "image/webp"
+ },
+ {
+  "n": 22,
+  "group": "lotus",
+  "path": "assets/lotus/reception.webp",
+  "bytes": 24628,
+  "mime": "image/webp"
+ },
+ {
+  "n": 23,
+  "group": "lotus",
+  "path": "assets/lotus/closing.webp",
+  "bytes": 24422,
+  "mime": "image/webp"
+ },
+ {
+  "n": 24,
+  "group": "lotus",
+  "path": "assets/lotus/gal4.webp",
+  "bytes": 43194,
+  "mime": "image/webp"
+ },
+ {
+  "n": 25,
+  "group": "lotus",
+  "path": "assets/lotus/gal5.webp",
+  "bytes": 39262,
+  "mime": "image/webp"
+ },
+ {
+  "n": 26,
+  "group": "lotus",
+  "path": "assets/lotus/gal6.webp",
+  "bytes": 28250,
+  "mime": "image/webp"
+ },
+ {
+  "n": 27,
+  "group": "lotus",
+  "path": "assets/lotus/gal7.webp",
+  "bytes": 32540,
+  "mime": "image/webp"
+ },
+ {
+  "n": 28,
+  "group": "lotus",
+  "path": "assets/lotus/gal8.webp",
+  "bytes": 30538,
+  "mime": "image/webp"
+ },
+ {
+  "n": 29,
+  "group": "lotus",
+  "path": "assets/lotus/ganesh.webp",
+  "bytes": 9834,
+  "mime": "image/webp"
+ },
+ {
+  "n": 30,
+  "group": "gate",
+  "path": "assets/gate/palace.webp",
+  "bytes": 46666,
+  "mime": "image/webp"
+ },
+ {
+  "n": 31,
+  "group": "gate",
+  "path": "assets/gate/frame.webp",
+  "bytes": 64272,
+  "mime": "image/webp"
+ },
+ {
+  "n": 32,
+  "group": "gate",
+  "path": "assets/gate/ganesh.webp",
+  "bytes": 9730,
+  "mime": "image/webp"
+ },
+ {
+  "n": 33,
+  "group": "gate",
+  "path": "assets/gate/couple.webp",
+  "bytes": 19700,
+  "mime": "image/webp"
+ },
+ {
+  "n": 34,
+  "group": "gate",
+  "path": "assets/gate/pujan.webp",
+  "bytes": 26592,
+  "mime": "image/webp"
+ },
+ {
+  "n": 35,
+  "group": "gate",
+  "path": "assets/gate/mehndi.webp",
+  "bytes": 31810,
+  "mime": "image/webp"
+ },
+ {
+  "n": 36,
+  "group": "gate",
+  "path": "assets/gate/haldi.webp",
+  "bytes": 17586,
+  "mime": "image/webp"
+ },
+ {
+  "n": 37,
+  "group": "gate",
+  "path": "assets/gate/sangeet.webp",
+  "bytes": 22794,
+  "mime": "image/webp"
+ },
+ {
+  "n": 38,
+  "group": "gate",
+  "path": "assets/gate/wedding.webp",
+  "bytes": 11920,
+  "mime": "image/webp"
+ },
+ {
+  "n": 39,
+  "group": "gate",
+  "path": "assets/gate/gal1.webp",
+  "bytes": 27136,
+  "mime": "image/webp"
+ },
+ {
+  "n": 40,
+  "group": "gate",
+  "path": "assets/gate/gal2.webp",
+  "bytes": 25592,
+  "mime": "image/webp"
+ },
+ {
+  "n": 41,
+  "group": "gate",
+  "path": "assets/gate/gal3.webp",
+  "bytes": 19094,
+  "mime": "image/webp"
+ },
+ {
+  "n": 42,
+  "group": "gate",
+  "path": "assets/gate/gal4.webp",
+  "bytes": 21238,
+  "mime": "image/webp"
+ },
+ {
+  "n": 43,
+  "group": "gate",
+  "path": "assets/gate/gal5.webp",
+  "bytes": 20452,
+  "mime": "image/webp"
+ },
+ {
+  "n": 44,
+  "group": "ghar",
+  "path": "assets/ghar/road.webp",
+  "bytes": 286604,
+  "mime": "image/webp"
+ },
+ {
+  "n": 45,
+  "group": "ghar",
+  "path": "assets/ghar/welcome.webp",
+  "bytes": 542198,
+  "mime": "image/webp"
+ },
+ {
+  "n": 46,
+  "group": "ghar",
+  "path": "assets/ghar/mehendi.webp",
+  "bytes": 385398,
+  "mime": "image/webp"
+ },
+ {
+  "n": 47,
+  "group": "ghar",
+  "path": "assets/ghar/haldi.webp",
+  "bytes": 506774,
+  "mime": "image/webp"
+ },
+ {
+  "n": 48,
+  "group": "ghar",
+  "path": "assets/ghar/sangeet.webp",
+  "bytes": 374382,
+  "mime": "image/webp"
+ },
+ {
+  "n": 49,
+  "group": "ghar",
+  "path": "assets/ghar/reception.webp",
+  "bytes": 614932,
+  "mime": "image/webp"
+ },
+ {
+  "n": 50,
+  "group": "ghar",
+  "path": "assets/ghar/mandap.webp",
+  "bytes": 538170,
+  "mime": "image/webp"
+ },
+ {
+  "n": 51,
+  "group": "ghar",
+  "path": "assets/ghar/house.webp",
+  "bytes": 562496,
+  "mime": "image/webp"
+ },
+ {
+  "n": 52,
+  "group": "ghar",
+  "path": "assets/ghar/rickshaw.webp",
+  "bytes": 196690,
+  "mime": "image/webp"
+ },
+ {
+  "n": 53,
+  "group": "ghar",
+  "path": "assets/ghar/rickshaw-pedal.webp",
+  "bytes": 179138,
+  "mime": "image/webp"
+ },
+ {
+  "n": 54,
+  "group": "ghar",
+  "path": "assets/ghar/song.mp3",
+  "bytes": 2367414,
+  "mime": "audio/mpeg"
+ },
+ {
+  "n": 55,
+  "group": "ghat",
+  "path": "assets/ghat/scene.webp",
+  "bytes": 237584,
+  "mime": "image/webp"
+ },
+ {
+  "n": 56,
+  "group": "ghat",
+  "path": "assets/ghat/ganesh.webp",
+  "bytes": 331650,
+  "mime": "image/webp"
+ },
+ {
+  "n": 57,
+  "group": "ghat",
+  "path": "assets/ghat/couple.webp",
+  "bytes": 404640,
+  "mime": "image/webp"
+ },
+ {
+  "n": 58,
+  "group": "ghat",
+  "path": "assets/ghat/haldi.webp",
+  "bytes": 174500,
+  "mime": "image/webp"
+ },
+ {
+  "n": 59,
+  "group": "ghat",
+  "path": "assets/ghat/mehendi.webp",
+  "bytes": 151724,
+  "mime": "image/webp"
+ },
+ {
+  "n": 60,
+  "group": "ghat",
+  "path": "assets/ghat/sangeet.webp",
+  "bytes": 181444,
+  "mime": "image/webp"
+ },
+ {
+  "n": 61,
+  "group": "ghat",
+  "path": "assets/ghat/wedding.webp",
+  "bytes": 194734,
+  "mime": "image/webp"
+ },
+ {
+  "n": 62,
+  "group": "nakshatra",
+  "path": "assets/nakshatra/hero.webp",
+  "bytes": 242600,
+  "mime": "image/webp"
+ },
+ {
+  "n": 63,
+  "group": "nakshatra",
+  "path": "assets/nakshatra/haldi.webp",
+  "bytes": 260680,
+  "mime": "image/webp"
+ },
+ {
+  "n": 64,
+  "group": "nakshatra",
+  "path": "assets/nakshatra/mehendi.webp",
+  "bytes": 364708,
+  "mime": "image/webp"
+ },
+ {
+  "n": 65,
+  "group": "nakshatra",
+  "path": "assets/nakshatra/sangeet.webp",
+  "bytes": 207820,
+  "mime": "image/webp"
+ },
+ {
+  "n": 66,
+  "group": "nakshatra",
+  "path": "assets/nakshatra/wedding.jpg",
+  "bytes": 160212,
+  "mime": "image/jpeg"
+ },
+ {
+  "n": 67,
+  "group": "nakshatra",
+  "path": "assets/nakshatra/couple.jpg",
+  "bytes": 87712,
+  "mime": "image/jpeg"
+ },
+ {
+  "n": 68,
+  "group": "nakshatra",
+  "path": "assets/nakshatra/gal1.jpg",
+  "bytes": 131420,
+  "mime": "image/jpeg"
+ },
+ {
+  "n": 69,
+  "group": "nakshatra",
+  "path": "assets/nakshatra/gal2.jpg",
+  "bytes": 126265,
+  "mime": "image/jpeg"
+ },
+ {
+  "n": 70,
+  "group": "nakshatra",
+  "path": "assets/nakshatra/gal3.jpg",
+  "bytes": 105716,
+  "mime": "image/jpeg"
+ },
+ {
+  "n": 71,
+  "group": "nakshatra",
+  "path": "assets/nakshatra/gal4.jpg",
+  "bytes": 112652,
+  "mime": "image/jpeg"
+ },
+ {
+  "n": 72,
+  "group": "nakshatra",
+  "path": "assets/nakshatra/gal5.jpg",
+  "bytes": 107210,
+  "mime": "image/jpeg"
+ },
+ {
+  "n": 73,
+  "group": "nakshatra",
+  "path": "assets/nakshatra/shankh.mp3",
+  "bytes": 144092,
+  "mime": "audio/mpeg"
+ },
+ {
+  "n": 74,
+  "group": "nagada",
+  "path": "assets/nagada/hero.webp",
+  "bytes": 142288,
+  "mime": "image/webp"
+ },
+ {
+  "n": 75,
+  "group": "nagada",
+  "path": "assets/nagada/courtyard.webp",
+  "bytes": 185824,
+  "mime": "image/webp"
+ },
+ {
+  "n": 76,
+  "group": "nagada",
+  "path": "assets/nagada/couple.webp",
+  "bytes": 125604,
+  "mime": "image/webp"
+ },
+ {
+  "n": 77,
+  "group": "nagada",
+  "path": "assets/nagada/yantra.webp",
+  "bytes": 60964,
+  "mime": "image/webp"
+ },
+ {
+  "n": 78,
+  "group": "nagada",
+  "path": "assets/nagada/haldi.webp",
+  "bytes": 145076,
+  "mime": "image/webp"
+ },
+ {
+  "n": 79,
+  "group": "nagada",
+  "path": "assets/nagada/mehendi.webp",
+  "bytes": 93094,
+  "mime": "image/webp"
+ },
+ {
+  "n": 80,
+  "group": "nagada",
+  "path": "assets/nagada/sangeet.webp",
+  "bytes": 150670,
+  "mime": "image/webp"
+ },
+ {
+  "n": 81,
+  "group": "nagada",
+  "path": "assets/nagada/reception.webp",
+  "bytes": 194014,
+  "mime": "image/webp"
+ },
+ {
+  "n": 82,
+  "group": "nagada",
+  "path": "assets/nagada/wedding.webp",
+  "bytes": 223040,
+  "mime": "image/webp"
+ },
+ {
+  "n": 83,
+  "group": "nagada",
+  "path": "assets/nagada/g1.webp",
+  "bytes": 93622,
+  "mime": "image/webp"
+ },
+ {
+  "n": 84,
+  "group": "nagada",
+  "path": "assets/nagada/g2.webp",
+  "bytes": 142202,
+  "mime": "image/webp"
+ },
+ {
+  "n": 85,
+  "group": "nagada",
+  "path": "assets/nagada/g3.webp",
+  "bytes": 105760,
+  "mime": "image/webp"
+ },
+ {
+  "n": 86,
+  "group": "nagada",
+  "path": "assets/nagada/g4.webp",
+  "bytes": 97916,
+  "mime": "image/webp"
+ },
+ {
+  "n": 87,
+  "group": "nagada",
+  "path": "assets/nagada/g5.webp",
+  "bytes": 63334,
+  "mime": "image/webp"
+ },
+ {
+  "n": 88,
+  "group": "nagada",
+  "path": "assets/nagada/thali.webp",
+  "bytes": 51498,
+  "mime": "image/webp"
+ },
+ {
+  "n": 89,
+  "group": "nagada",
+  "path": "assets/nagada/pigeons.webp",
+  "bytes": 217932,
+  "mime": "image/webp"
+ },
+ {
+  "n": 90,
+  "group": "nagada",
+  "path": "assets/nagada/flower1.webp",
+  "bytes": 8716,
+  "mime": "image/webp"
+ },
+ {
+  "n": 91,
+  "group": "nagada",
+  "path": "assets/nagada/flower2.webp",
+  "bytes": 10310,
+  "mime": "image/webp"
+ },
+ {
+  "n": 92,
+  "group": "nagada",
+  "path": "assets/nagada/flower3.webp",
+  "bytes": 10616,
+  "mime": "image/webp"
+ },
+ {
+  "n": 93,
+  "group": "nagada",
+  "path": "assets/nagada/flower4.webp",
+  "bytes": 8992,
+  "mime": "image/webp"
+ },
+ {
+  "n": 94,
+  "group": "nagada",
+  "path": "assets/nagada/flower5.webp",
+  "bytes": 11256,
+  "mime": "image/webp"
+ },
+ {
+  "n": 95,
+  "group": "home",
+  "path": "assets/home/jheel.webp",
+  "bytes": 41608,
+  "mime": "image/webp"
+ },
+ {
+  "n": 96,
+  "group": "jheel",
+  "path": "assets/jheel/couple1.webp",
+  "bytes": 222704,
+  "mime": "image/webp"
+ },
+ {
+  "n": 97,
+  "group": "jheel",
+  "path": "assets/jheel/couple2.webp",
+  "bytes": 147380,
+  "mime": "image/webp"
+ },
+ {
+  "n": 98,
+  "group": "jheel",
+  "path": "assets/jheel/courtyard.webp",
+  "bytes": 120366,
+  "mime": "image/webp"
+ },
+ {
+  "n": 99,
+  "group": "jheel",
+  "path": "assets/jheel/diya.webp",
+  "bytes": 85178,
+  "mime": "image/webp"
+ },
+ {
+  "n": 100,
+  "group": "jheel",
+  "path": "assets/jheel/haldi.webp",
+  "bytes": 164876,
+  "mime": "image/webp"
+ },
+ {
+  "n": 101,
+  "group": "jheel",
+  "path": "assets/jheel/mehendi.webp",
+  "bytes": 104170,
+  "mime": "image/webp"
+ },
+ {
+  "n": 102,
+  "group": "jheel",
+  "path": "assets/jheel/opening.webp",
+  "bytes": 119846,
+  "mime": "image/webp"
+ },
+ {
+  "n": 103,
+  "group": "jheel",
+  "path": "assets/jheel/reception.webp",
+  "bytes": 144878,
+  "mime": "image/webp"
+ },
+ {
+  "n": 104,
+  "group": "jheel",
+  "path": "assets/jheel/sangeet.webp",
+  "bytes": 322846,
+  "mime": "image/webp"
+ },
+ {
+  "n": 105,
+  "group": "jheel",
+  "path": "assets/jheel/thali.webp",
+  "bytes": 149464,
+  "mime": "image/webp"
+ },
+ {
+  "n": 106,
+  "group": "jheel",
+  "path": "assets/jheel/wedding.webp",
+  "bytes": 241648,
+  "mime": "image/webp"
+ },
+ {
+  "n": 107,
+  "group": "home",
+  "path": "assets/home/badal.webp",
+  "bytes": 34804,
+  "mime": "image/webp"
+ },
+ {
+  "n": 108,
+  "group": "badal",
+  "path": "assets/badal/mandap.webp",
+  "bytes": 193140,
+  "mime": "image/webp"
+ },
+ {
+  "n": 109,
+  "group": "badal",
+  "path": "assets/badal/couple.webp",
+  "bytes": 256956,
+  "mime": "image/webp"
+ },
+ {
+  "n": 110,
+  "group": "badal",
+  "path": "assets/badal/islands.webp",
+  "bytes": 230054,
+  "mime": "image/webp"
+ },
+ {
+  "n": 111,
+  "group": "badal",
+  "path": "assets/badal/thali.webp",
+  "bytes": 148220,
+  "mime": "image/webp"
+ },
+ {
+  "n": 112,
+  "group": "home",
+  "path": "assets/home/barf.webp",
+  "bytes": 37830,
+  "mime": "image/webp"
+ },
+ {
+  "n": 113,
+  "group": "barf",
+  "path": "assets/barf/peaks.webp",
+  "bytes": 174260,
+  "mime": "image/webp"
+ },
+ {
+  "n": 114,
+  "group": "barf",
+  "path": "assets/barf/valley.webp",
+  "bytes": 237314,
+  "mime": "image/webp"
+ },
+ {
+  "n": 115,
+  "group": "barf",
+  "path": "assets/barf/palace.webp",
+  "bytes": 266208,
+  "mime": "image/webp"
+ },
+ {
+  "n": 116,
+  "group": "barf",
+  "path": "assets/barf/couple.webp",
+  "bytes": 124922,
+  "mime": "image/webp"
+ }
+]

@@ -1601,6 +1601,7 @@ if (!slug && !demo) {
         <div class="phones"><a class="phone l" href="?demo=ghat" aria-label="Peacock Temple Ghat demo"><img decoding="async" fetchpriority="high" src="assets/home/ghat-hero.webp" alt="Peacock Temple Ghat"></a><a class="phone mid" href="?demo=nakshatra" aria-label="Nakshatra Mandap demo"><img decoding="async" fetchpriority="high" src="assets/home/nakshatra-hero.webp" alt="Nakshatra Mandap"></a><a class="phone r" href="?demo=lotus" aria-label="Lotus Lake Palace demo"><img decoding="async" fetchpriority="high" src="assets/home/lotus-hero.webp" alt="Lotus Lake Palace"></a></div>
       </section>
       <section class="catalog" id="designs"><h2>Apna Design Chunein, <em>Live Dekhkar</em></h2><div class="grid">
+        <article class="dcard"><a class="pv" href="?demo=barf" aria-label="Barf Pahad Yatra demo dekhein"><img loading="lazy" decoding="async" src="assets/home/barf.webp" alt="Barf Pahad Yatra first page"><span class="live-pill">▶ LIVE</span></a><div class="dinfo"><p class="dtag">Barf · Pahad &amp; Suraj</p><h3>Barf Pahad Yatra</h3><div class="btns"><a class="view" href="?demo=barf">VIEW DEMO</a><a class="book" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Barf%20Pahad%20Yatra%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a></div></div></article>
         <article class="dcard"><a class="pv" href="?demo=badal" aria-label="Badlon Ke Upar Mandap demo dekhein"><img loading="lazy" decoding="async" src="assets/home/badal.webp" alt="Badlon Ke Upar Mandap first page"><span class="live-pill">▶ LIVE</span></a><div class="dinfo"><p class="dtag">Sunrise · Badal &amp; Mandap</p><h3>Badlon Ke Upar Mandap</h3><div class="btns"><a class="view" href="?demo=badal">VIEW DEMO</a><a class="book" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Badlon%20Ke%20Upar%20Mandap%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a></div></div></article>
         <article class="dcard"><a class="pv" href="?demo=jheel" aria-label="Jheel Mahal Film demo dekhein"><img loading="lazy" decoding="async" src="assets/home/jheel.webp" alt="Jheel Mahal Film first page"><span class="live-pill">▶ LIVE</span></a><div class="dinfo"><p class="dtag">Sunset · Jheel &amp; Mahal</p><h3>Jheel Mahal Film</h3><div class="btns"><a class="view" href="?demo=jheel">VIEW DEMO</a><a class="book" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Jheel%20Mahal%20Film%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a></div></div></article>
         <article class="dcard"><a class="pv" href="?demo=nagada" aria-label="Nagada Courtyard demo dekhein"><img loading="lazy" decoding="async" src="assets/home/nagada.webp" alt="Nagada Courtyard first page"><span class="live-pill">▶ LIVE</span></a><div class="dinfo"><p class="dtag">Plum · Nagada &amp; Courtyard</p><h3>Nagada Courtyard</h3><div class="btns"><a class="view" href="?demo=nagada">VIEW DEMO</a><a class="book" href="https://wa.me/918955480877?text=Namaste%20NR%20INVITATIONS%2C%20mujhe%20Nagada%20Courtyard%20Wedding%20Card%20pasand%20aaya%20hai.%20Kripya%20price%20aur%20booking%20process%20batayein.">BOOK NOW</a></div></div></article>
@@ -1890,6 +1891,29 @@ if (demo === 'badal') {
     { id:'sangeet', icon:'🎶', title:'Sangeet', hi:'A night of dance and celebration', start:'2027-02-20T19:00', end:'2027-02-20T23:00', venue:'City Palace Durbar Hall', address:'Udaipur', dress:'Glitter & glam', note:'Family performances, dhol beats and a dance floor that stays open all night.', map:'City Palace, Udaipur', dark:true },
     { id:'reception', icon:'🌹', title:'Reception', hi:'Dinner under the evening sky', start:'2027-02-22T19:30', end:'2027-02-22T22:30', venue:'City Palace Terrace', address:'Udaipur', dress:'Formal & elegant', note:'Celebrate with the newlyweds over dinner, blessings and photographs.', map:'City Palace, Udaipur', dark:false },
     { id:'wedding', icon:'🪔', title:'Wedding', hi:'The sacred pheras', start:'2027-02-21T20:00', end:'2027-02-21T23:00', venue:'City Palace', address:'Udaipur', dress:'Traditional royal', note:'Aarav and Meera exchange vows in the mandap, followed by dinner for all guests.', map:'City Palace, Udaipur', dark:true }
+  ];
+}
+
+if (demo === 'barf') {
+  CONFIG.design = 'barf-pahad-yatra';
+  Object.assign(CONFIG.bride, { name:'Meera', full:'Meera', parents:'Daughter of Mr. Arjun Mehta & Mrs. Kavita Mehta', caption:'', photo:'' });
+  Object.assign(CONFIG.groom, { name:'Aarav', full:'Aarav', parents:'Son of Mr. Vikram Singh Rathore & Mrs. Sunita Rathore', caption:'', photo:'' });
+  CONFIG.weddingDate = '2027-02-21T19:00:00+05:30';
+  CONFIG.weddingVenue = 'City Palace, Udaipur';
+  CONFIG.weddingTime = '7:00 PM';
+  CONFIG.mainVenueMap = 'City Palace, Udaipur';
+  CONFIG.whatsappNumber = '918955480877';
+  CONFIG.hashtag = '#AaravMeera';
+  CONFIG.inviteMessage = '';
+  CONFIG.dressCode = '';
+  CONFIG.couplePhoto = '';
+  CONFIG.galleryPhotos = [];
+  CONFIG.events = [
+    { id:'haldi', icon:'🌼', title:'Haldi', hi:'हल्दी की रस्म', start:'2027-02-18T10:00', end:'2027-02-18T12:30', venue:'City Palace', address:'Udaipur', dress:'Yellow / Mustard traditional', note:'Haldi ceremony with family blessings, dhol and traditional songs. Please arrive on time so the ritual can begin together.', map:'City Palace, Udaipur', dark:false },
+    { id:'mehendi', icon:'🌿', title:'Mehendi', hi:'मेहंदी की शाम', start:'2027-02-19T16:00', end:'2027-02-19T19:00', venue:'City Palace', address:'Udaipur', dress:'Green / Festive traditional', note:'Mehendi artists, folk music and refreshments for all guests. Come ready for colour, songs and celebration.', map:'City Palace, Udaipur', dark:false },
+    { id:'sangeet', icon:'🎶', title:'Sangeet', hi:'संगीत की रात', start:'2027-02-20T19:00', end:'2027-02-20T22:30', venue:'City Palace', address:'Udaipur', dress:'Glitter / Evening traditional', note:'Family performances, dance and music night. Both families will perform — your presence will make the evening complete.', map:'City Palace, Udaipur', dark:true },
+    { id:'reception', icon:'🌹', title:'Reception', hi:'स्वागत समारोह', start:'2027-02-21T17:00', end:'2027-02-21T18:30', venue:'City Palace', address:'Udaipur', dress:'Elegant traditional / Formal', note:'Reception and dinner with the couple and both families, just before the wedding ceremony.', map:'City Palace, Udaipur', dark:false },
+    { id:'wedding', icon:'🪔', title:'Wedding', hi:'शुभ विवाह समारोह', start:'2027-02-21T19:00', end:'2027-02-21T23:00', venue:'City Palace', address:'Udaipur', dress:'Royal traditional', note:'The wedding ceremony with varmala, pheras and blessings of elders, followed by dinner.', map:'City Palace, Udaipur', dark:true }
   ];
 }
 
@@ -7115,6 +7139,378 @@ function buildBadal(){
 }
 
 
+const BRF_IMG={couple:"assets/barf/couple.webp",palace:"assets/barf/palace.webp",peaks:"assets/barf/peaks.webp",valley:"assets/barf/valley.webp"};
+function buildBarf(){
+  document.documentElement.classList.remove('nr-loading');
+  const isDemo=!slug;
+  const groom=(C.groom.name||'').trim()||'Aarav', bride=(C.bride.name||'').trim()||'Meera';
+  document.title=groom+' & '+bride+' — बर्फ़ पहाड़ यात्रा';
+  const firstWord=n=>{const w=String(n||'').trim().split(/\s+/)[0].replace(/[^A-Za-z0-9]/g,'');return w?w.charAt(0).toUpperCase()+w.slice(1):'';};
+  const hashtag=(firstWord(groom)&&firstWord(bride))?'#'+firstWord(groom)+firstWord(bride):(C.hashtag||'');
+  const bfInstant=s=>{
+    s=String(s||'').trim(); if(!s) return null;
+    let iso=s;
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)) iso=s+'T00:00:00+05:30';
+    else if(/^\d{4}-\d{2}-\d{2}[T ]\d{1,2}:\d{2}(:\d{2})?$/.test(s)) iso=s.replace(' ','T')+(s.length===16?':00':'')+'+05:30';
+    const d=new Date(iso); return isNaN(d)?null:d;
+  };
+  let wdate=bfInstant(C.weddingDate);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(String(C.weddingDate||'').trim())){
+    let hh=19,mm=0; const m=String(C.weddingTime||'').match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+    if(m){hh=+m[1];mm=+(m[2]||0);const ap=(m[3]||'').toLowerCase();if(ap==='pm'&&hh<12)hh+=12;if(ap==='am'&&hh===12)hh=0;}
+    wdate=bfInstant(String(C.weddingDate).trim()+'T'+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'));
+  }
+  if(!wdate) wdate=new Date('2027-02-21T19:00:00+05:30');
+  const venueTitle=(C.weddingVenue||'').trim()||'City Palace, Udaipur';
+  const cityName=venueTitle.includes(',')?venueTitle.split(',').pop().trim():venueTitle;
+  const mapQ=(C.mainVenueMap||venueTitle).trim();
+  const mapEmbedQ=/^https?:\/\//i.test(mapQ)?venueTitle:mapQ;
+  const mapHref=q=>/^https?:\/\//i.test(q||'')?q:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q||venueTitle);
+  const coverDate=wdate.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'long',year:'numeric'});
+  const parents=(raw,who)=>{
+    let p=String(raw||'').trim(); if(!p) return '';
+    if(!/^(son|daughter) of\b/i.test(p)) p=who+' of '+p;
+    return esc(p);
+  };
+  const couplePhoto=C.couplePhoto||BRF_IMG.couple;
+  const gallery=(Array.isArray(C.galleryPhotos)&&C.galleryPhotos.length?C.galleryPhotos.slice()
+    :(isDemo?[BRF_IMG.couple,BRF_IMG.palace,BRF_IMG.peaks,BRF_IMG.valley,BRF_IMG.couple,BRF_IMG.palace]:[]));
+  const galPos=['50% 30%','50% 40%','50% 35%','50% 45%','50% 65%','50% 75%'];
+  const evParts=s=>{
+    const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2}))?/);
+    if(!m) return null;
+    return {y:+m[1],mo:+m[2],d:+m[3],h:m[4]==null?null:+m[4],mi:m[5]==null?0:+m[5]};
+  };
+  const fmtEvDate=s=>{
+    const p=evParts(s); if(!p) return '';
+    return new Date(Date.UTC(p.y,p.mo-1,p.d)).toLocaleDateString('en-IN',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  };
+  const fmtEvTime=s=>{
+    const p=evParts(s); if(!p||p.h==null) return '';
+    const ap=p.h>=12?'PM':'AM'; let hh=p.h%12; if(hh===0)hh=12;
+    return hh+':'+String(p.mi).padStart(2,'0')+' '+ap;
+  };
+  const timeLabel=s=>{
+    const p=evParts(s); if(!p||p.h==null) return '';
+    return p.h<12?'Morning':p.h<17?'Afternoon':p.h<20?'Evening':'Night';
+  };
+  const peakImgs=[BRF_IMG.valley,BRF_IMG.peaks,BRF_IMG.palace,BRF_IMG.valley,BRF_IMG.palace];
+  const peakPos=['20% 15%','80% 30%','50% 20%','75% 70%','50% 60%'];
+  const events=(Array.isArray(C.events)?C.events:[]).map((e,i)=>({
+    name:(e.title||'').trim()||('Function '+(i+1)),
+    tag:(e.hi||'').trim(),
+    date:fmtEvDate(e.start),
+    start:fmtEvTime(e.start), end:fmtEvTime(e.end),
+    label:timeLabel(e.start),
+    venue:(e.venue||'').trim(), address:(e.address||'').trim(),
+    dress:(e.dress||'').trim(), desc:(e.note||'').trim(),
+    map:(e.map||'').trim(), photo:(e.photo||'').trim(),
+    img:peakImgs[i%peakImgs.length], pos:peakPos[i%peakPos.length]
+  }));
+  const waNum=isDemo?'':String(C.whatsappNumber||'').replace(/\D/g,'');
+
+  const styleEl=document.createElement('style');
+  styleEl.textContent=`
+  @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Alex+Brush&family=Outfit:wght@400;500;600;700&family=Yatra+One&display=swap');
+  body.bf-body{margin:0;font-family:Outfit,system-ui,sans-serif;font-size:16px;line-height:normal;color:#16324a;background:#0a1e30;overflow:hidden}
+  body.bf-body.bf-open{overflow:auto}
+  body.bf-body::before{content:"";position:fixed;inset:0;background:url(${BRF_IMG.peaks}) center/cover;filter:blur(34px) brightness(.45);transform:scale(1.15);z-index:-1}
+  .bf-wrap,.bf-wrap *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  .bf-wrap{max-width:520px;margin:auto;position:relative;background:#dceef7;box-shadow:0 0 90px rgba(0,0,0,.65)}
+  .bf-wrap section{position:relative;overflow:hidden;padding:0}
+  .bf-bg{position:absolute;inset:-8% 0;background-size:cover;background-position:center;will-change:transform}
+  .bf-kb{animation:bf-kb 28s ease-in-out infinite alternate}
+  @keyframes bf-kb{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.2) translateY(-3%)}}
+  .bf-kb2{animation:bf-kb2 34s ease-in-out infinite alternate}
+  @keyframes bf-kb2{from{transform:scale(1.18) translate(1.5%,1.5%)}to{transform:scale(1.05) translate(-1.5%,-1%)}}
+  .bf-mist{position:absolute;left:-20%;right:-20%;height:34%;bottom:8%;background:radial-gradient(ellipse at center,rgba(255,255,255,.5),transparent 70%);filter:blur(14px);animation:bf-mist 16s ease-in-out infinite alternate;pointer-events:none}
+  @keyframes bf-mist{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+  .bf-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,32,52,.5),transparent 32%,transparent 52%,rgba(10,32,52,.78))}
+  .bf-shadeL{position:absolute;inset:0;background:linear-gradient(180deg,rgba(238,248,253,.35),rgba(238,248,253,.72) 55%,rgba(238,248,253,.96))}
+  .bf-rel{position:relative;z-index:2}
+  .bf-hindi{font-family:'Yatra One',serif;font-weight:400}
+  .bf-script{font-family:'Alex Brush',cursive}
+  .bf-display{font-family:Italiana,serif}
+  .bf-eyebrow{letter-spacing:.34em;font-size:11px;text-transform:uppercase;font-weight:600}
+  .bf-reveal{opacity:0;transform:translateY(38px);transition:all .95s cubic-bezier(.2,.7,.2,1)}
+  .bf-reveal.bf-in{opacity:1;transform:none}
+  #bf-snow{position:fixed;inset:0;pointer-events:none;z-index:60}
+  #bf-musicBtn{position:fixed;right:16px;bottom:16px;z-index:80;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(13,36,56,.72);color:#fff;font-size:21px;cursor:pointer;display:none;backdrop-filter:blur(6px)}
+  body.bf-open #bf-musicBtn{display:block}
+  #bf-cover{min-height:100svh;color:#fff;text-align:center}
+  #bf-cover .bf-bg{transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+  #bf-cover.bf-zoom .bf-bg{transform:scale(1.6) translateY(-5%)}
+  #bf-cover.bf-gone{opacity:0;pointer-events:none;transition:opacity .9s}
+  .bf-cover-in{padding:42px 22px 26px;min-height:100svh;display:flex;flex-direction:column;align-items:center}
+  .bf-mantra{font-size:20px;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+  .bf-subh{font-size:34px;margin:14px 0 0;text-shadow:0 3px 20px rgba(0,0,0,.55);letter-spacing:.02em}
+  .bf-names{font-size:52px;white-space:nowrap;line-height:1.1;margin:2px 0 0;text-shadow:0 3px 24px rgba(0,0,0,.55);font-weight:400}
+  .bf-names .bf-amp{color:#ffd98a;font-size:40px}
+  .bf-cover-date{margin-top:8px;font-size:15px;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  #bf-sunTap{margin-top:auto;width:150px;height:150px;border-radius:50%;border:none;cursor:pointer;position:relative;background:radial-gradient(circle at 50% 50%,rgba(255,244,200,.95),rgba(255,205,110,.75) 34%,rgba(255,190,90,.28) 58%,transparent 72%);animation:bf-pulse 2.6s ease-in-out infinite}
+  @keyframes bf-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+  .bf-tap-hint{margin:10px 0 4px;font-size:15px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+  .bf-pad{padding:64px 26px;text-align:center}
+  .bf-couple-frame{width:min(300px,78vw);aspect-ratio:3/4;margin:26px auto 6px;border-radius:170px 170px 22px 22px;overflow:hidden;border:3px solid rgba(255,255,255,.9);box-shadow:0 24px 50px rgba(13,36,56,.4)}
+  .bf-couple-frame img{width:100%;height:100%;object-fit:cover;animation:bf-kb 24s ease-in-out infinite alternate}
+  .bf-parents{font-size:15.5px;line-height:1.65;margin:14px 0 0}
+  .bf-parents b{color:#0d2438}
+  .bf-big-names{font-size:46px;white-space:nowrap;margin:16px 0 0;color:#0d2438;font-weight:400}
+  .bf-big-names .bf-amp{color:#2e7fa8;font-size:36px}
+  .bf-globes{display:flex;justify-content:center;gap:10px;margin-top:34px}
+  .bf-globe{width:76px;text-align:center}
+  .bf-ball{width:76px;height:76px;border-radius:50%;position:relative;overflow:hidden;margin:auto;
+   background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(191,227,242,.55) 42%,rgba(46,127,168,.5) 100%);
+   border:2px solid rgba(255,255,255,.95);box-shadow:inset 0 -14px 24px rgba(46,127,168,.45),0 14px 28px rgba(13,36,56,.35)}
+  .bf-ball::before{content:"";position:absolute;left:14%;top:8%;width:34%;height:20%;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(3px);transform:rotate(-24deg)}
+  .bf-ball .bf-flake{position:absolute;color:#fff;font-size:11px;animation:bf-fall linear infinite;opacity:.95}
+  @keyframes bf-fall{from{transform:translateY(-14px)}to{transform:translateY(84px)}}
+  .bf-ball .bf-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Italiana,serif;font-size:31px;color:#0d2438;text-shadow:0 1px 0 #fff}
+  .bf-base{width:56px;height:14px;margin:-3px auto 0;background:linear-gradient(180deg,#d7e6ef,#8fb6cb);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);border-radius:3px}
+  .bf-globe label{display:block;margin-top:7px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:#0d2438}
+  .bf-ev-head{padding:58px 26px 8px;text-align:center;color:#fff}
+  .bf-peak{margin:20px 18px;border-radius:26px;overflow:hidden;position:relative;box-shadow:0 22px 46px rgba(10,32,52,.45);cursor:pointer;color:#fff;min-height:210px}
+  .bf-peak .bf-bg{inset:-10% 0;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+  .bf-peak.bf-open .bf-bg{transform:scale(1.28) translateY(-3%)}
+  .bf-peak-in{position:relative;z-index:2;padding:26px 24px}
+  .bf-peak .bf-when{display:inline-block;background:rgba(255,255,255,.92);color:#0d2438;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .bf-peak h3{font-family:Italiana,serif;font-size:38px;margin:12px 0 0;font-weight:400}
+  .bf-peak .bf-tag{font-size:18px;margin:4px 0 0;color:#ffe2a8}
+  .bf-peak .bf-tapline{margin-top:16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.95}
+  .bf-details{max-height:0;overflow:hidden;transition:max-height .9s cubic-bezier(.2,.7,.2,1)}
+  .bf-peak.bf-open .bf-details{max-height:560px}
+  .bf-det-card{margin-top:18px;background:rgba(240,249,253,.96);color:#16324a;border-radius:18px;padding:20px;text-align:left;font-size:15px;line-height:1.6}
+  .bf-det-card p{margin:0 0 10px}
+  .bf-det-card .bf-row{display:flex;gap:8px;margin:6px 0}
+  .bf-det-card .bf-k{min-width:92px;font-weight:700;color:#0d2438}
+  .bf-maplink{display:inline-block;margin-top:10px;background:#2e7fa8;color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px}
+  .bf-g-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+  .bf-g-item{aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:3px solid rgba(255,255,255,.9);box-shadow:0 16px 34px rgba(13,36,56,.35);cursor:pointer;padding:0;background:none}
+  .bf-g-item img{width:100%;height:100%;object-fit:cover;display:block}
+  #bf-lightbox{position:fixed;inset:0;background:rgba(8,24,40,.94);z-index:90;display:none;align-items:center;justify-content:center;padding:20px}
+  #bf-lightbox.bf-show{display:flex}
+  #bf-lightbox img{max-width:100%;max-height:88svh;border-radius:16px;border:3px solid #fff}
+  .bf-rsvp-row{background:rgba(240,249,253,.94);border-radius:20px;padding:18px;margin:16px 0;text-align:left;box-shadow:0 14px 30px rgba(13,36,56,.28)}
+  .bf-rsvp-row h4{font-family:Italiana,serif;font-size:26px;margin:0;color:#0d2438;font-weight:400}
+  .bf-choices{display:flex;gap:10px;margin-top:12px}
+  .bf-choice{flex:1;padding:13px 8px;border-radius:999px;border:2px solid #9fc6da;background:#fff;font-family:Outfit,sans-serif;font-size:15px;font-weight:600;color:#16324a;cursor:pointer}
+  .bf-choice.bf-yes.bf-sel{background:#2e7fa8;border-color:#2e7fa8;color:#fff;box-shadow:0 8px 20px rgba(46,127,168,.45)}
+  .bf-choice.bf-no.bf-sel{background:#b3372f;border-color:#b3372f;color:#fff;box-shadow:0 8px 20px rgba(179,55,47,.4)}
+  .bf-no-banner{display:none;margin-top:12px;background:#b3372f;color:#fff;font-size:19px;font-weight:700;text-align:center;padding:12px;border-radius:14px}
+  .bf-no-banner.bf-show{display:block}
+  #bf-guestName{width:100%;padding:15px 18px;border-radius:999px;border:2px solid #9fc6da;font-size:16px;font-family:Outfit,sans-serif;margin-top:8px;background:#fff;color:#16324a;box-sizing:border-box}
+  .bf-wa-btn{display:inline-block;margin-top:22px;background:#1faa55;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px 30px;border-radius:999px;box-shadow:0 14px 30px rgba(31,170,85,.4)}
+  .bf-map-frame{margin:28px 18px 0;border-radius:24px;overflow:hidden;border:3px solid rgba(255,255,255,.9);box-shadow:0 20px 42px rgba(13,36,56,.4)}
+  .bf-map-frame iframe{width:100%;height:320px;border:0;display:block}
+  .bf-dir-btn{display:inline-block;margin-top:20px;background:#0d2438;color:#fff;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:999px}
+  .bf-hashtag{font-size:14px;letter-spacing:.06em;color:#ffe2a8;font-weight:700;margin-top:14px}
+  .bf-title{font-family:Italiana,serif;font-weight:400;font-size:40px;margin:10px 0 0;color:#0d2438}
+  .bf-lead{font-size:16px;line-height:1.65;margin:14px auto 0;max-width:420px}
+  @media(max-width:400px){.bf-names{font-size:44px}.bf-big-names{font-size:39px}.bf-globe{width:70px}.bf-ball{width:70px;height:70px}}
+  `;
+  document.head.appendChild(styleEl);
+
+  const eventsHtml=events.map(e=>{
+    const venueLine=[e.venue,e.address].filter(Boolean).join(', ');
+    const mapLabel=e.map||venueLine;
+    return '<article class="bf-peak bf-reveal" data-name="'+esc(e.name)+'">'
+      +'<div class="bf-bg" style="background-image:url('+esc(e.photo||e.img)+');background-position:'+(e.photo?'center':e.pos)+'"></div>'
+      +'<div class="bf-shade"></div><div class="bf-mist"></div>'
+      +'<div class="bf-peak-in">'
+      +(e.label?'<span class="bf-when">'+esc(e.label)+'</span>':'')
+      +'<h3>'+esc(e.name)+'</h3>'
+      +(e.tag?'<p class="bf-tag bf-hindi">'+esc(e.tag)+'</p>':'')
+      +'<p class="bf-tapline">Tap to open ▾</p>'
+      +'<div class="bf-details"><div class="bf-det-card">'
+      +(e.desc?'<p>'+esc(e.desc)+'</p>':'')
+      +(e.date?'<div class="bf-row"><span class="bf-k">Date</span><span>'+esc(e.date)+'</span></div>':'')
+      +(e.start?'<div class="bf-row"><span class="bf-k">Time</span><span>'+esc(e.start)+(e.end?' – '+esc(e.end):'')+'</span></div>':'')
+      +(e.venue?'<div class="bf-row"><span class="bf-k">Venue</span><span>'+esc(e.venue)+'</span></div>':'')
+      +(e.address?'<div class="bf-row"><span class="bf-k">Address</span><span>'+esc(e.address)+'</span></div>':'')
+      +(e.dress?'<div class="bf-row"><span class="bf-k">Dress Code</span><span>'+esc(e.dress)+'</span></div>':'')
+      +(mapLabel?'<a class="bf-maplink" href="'+esc(mapHref(e.map||venueLine))+'" target="_blank" rel="noopener">📍 '+esc(mapLabel)+' — Open Map</a>':'')
+      +'</div></div></div></article>';
+  }).join('');
+
+  const galleryHtml=gallery.length
+    ? '<section id="bf-gallery"><div class="bf-bg bf-kb" style="background-image:url('+BRF_IMG.peaks+');background-position:center 20%"></div><div class="bf-shadeL"></div>'
+      +'<div class="bf-pad bf-rel bf-reveal"><div class="bf-eyebrow" style="color:#2e7fa8">Gallery</div>'
+      +'<h2 class="bf-title">'+esc(groom)+' &amp; '+esc(bride)+'</h2>'
+      +'<div class="bf-g-grid" id="bf-gGrid">'
+      +gallery.map((src,i)=>'<button type="button" class="bf-g-item"><img src="'+esc(src)+'" alt="'+esc(groom)+' and '+esc(bride)+'" style="object-position:'+galPos[i%galPos.length]+'" loading="lazy"></button>').join('')
+      +'</div></div></section>'
+    : '';
+
+  const globesHtml=['Days','Hours','Mins','Secs'].map((lab,i)=>{
+    let flakes=''; for(let f=0;f<7;f++) flakes+='<span class="bf-flake" style="left:'+(8+f*13)+'%;animation-duration:'+(2.4+f*.5)+'s;animation-delay:'+(f*.35)+'s">❄</span>';
+    return '<div class="bf-globe"><div class="bf-ball">'+flakes+'<span class="bf-num" id="bf-cd'+i+'">--</span></div><div class="bf-base"></div><label>'+lab+'</label></div>';
+  }).join('');
+
+  const rsvpHtml=events.map(e=>'<div class="bf-rsvp-row" data-name="'+esc(e.name)+'"><h4>'+esc(e.name)+'</h4>'
+    +'<div style="font-size:13px;color:#4a6b80">'+esc(e.date)+(e.start?' · '+esc(e.start):'')+'</div>'
+    +'<div class="bf-choices"><button type="button" class="bf-choice bf-yes">✓ Attending</button>'
+    +'<button type="button" class="bf-choice bf-no" aria-label="Can\'t attend '+esc(e.name)+'">✕ Can\'t attend</button></div>'
+    +'<div class="bf-no-banner">✕ Can\'t attend — '+esc(e.name)+'</div></div>').join('');
+
+  document.body.className='bf-body';
+  document.body.removeAttribute('style');
+  document.body.innerHTML='<canvas id="bf-snow"></canvas>'
+    +'<button id="bf-musicBtn" aria-label="Music on/off">♪</button>'
+    +'<div class="bf-wrap">'
+
+    +'<section id="bf-cover"><div class="bf-bg bf-kb" style="background-image:url('+BRF_IMG.peaks+')"></div>'
+    +'<div class="bf-shade"></div><div class="bf-mist"></div>'
+    +'<div class="bf-cover-in bf-rel"><div class="bf-mantra bf-hindi">॥ श्री गणेशाय नमः ॥</div>'
+    +'<div class="bf-subh bf-hindi">शुभ विवाह</div>'
+    +'<h1 class="bf-names bf-script">'+esc(groom)+' <span class="bf-amp">&amp;</span> '+esc(bride)+'</h1>'
+    +'<div class="bf-cover-date">'+esc(coverDate)+' · '+esc(cityName)+'</div>'
+    +'<button id="bf-sunTap" aria-label="Open invitation"></button>'
+    +'<p class="bf-tap-hint bf-hindi">सूरज की किरण को छुएँ</p>'
+    +'</div></section>'
+
+    +'<section id="bf-invite"><div class="bf-bg bf-kb2" style="background-image:url('+BRF_IMG.valley+');background-position:center 30%"></div><div class="bf-shadeL"></div>'
+    +'<div class="bf-pad bf-rel bf-reveal"><div class="bf-eyebrow" style="color:#2e7fa8">With the blessings of our families</div>'
+    +'<div class="bf-couple-frame"><img src="'+esc(couplePhoto)+'" alt="'+esc(groom)+' and '+esc(bride)+'"></div>'
+    +'<h2 class="bf-big-names bf-script">'+esc(groom)+' <span class="bf-amp">&amp;</span> '+esc(bride)+'</h2>'
+    +(parents(C.groom.parents,'Son')?'<p class="bf-parents"><b>'+esc(groom)+'</b><br>'+parents(C.groom.parents,'Son')+'</p>':'')
+    +(parents(C.bride.parents,'Daughter')?'<p class="bf-parents"><b>'+esc(bride)+'</b><br>'+parents(C.bride.parents,'Daughter')+'</p>':'')
+    +'<p class="bf-lead">Request the honour of your presence at their wedding celebrations.</p>'
+    +'</div></section>'
+
+    +'<section id="bf-countdown"><div class="bf-bg bf-kb" style="background-image:url('+BRF_IMG.peaks+');background-position:center 70%"></div><div class="bf-shadeL"></div><div class="bf-mist"></div>'
+    +'<div class="bf-pad bf-rel bf-reveal"><div class="bf-eyebrow" style="color:#2e7fa8">Countdown</div>'
+    +'<h2 class="bf-title">The Wedding Day</h2>'
+    +'<div class="bf-globes" id="bf-globes">'+globesHtml+'</div>'
+    +'</div></section>'
+
+    +'<section id="bf-events"><div class="bf-bg bf-kb2" style="background-image:url('+BRF_IMG.valley+')"></div><div class="bf-shade"></div><div class="bf-mist"></div>'
+    +'<div class="bf-rel"><div class="bf-ev-head bf-reveal"><div class="bf-eyebrow" style="color:#ffe2a8">Wedding Functions</div>'
+    +'<h2 class="bf-title" style="color:#fff">Five Peaks, Five Celebrations</h2></div>'
+    +'<div id="bf-peakList" style="padding-bottom:44px">'+eventsHtml+'</div>'
+    +'</div></section>'
+
+    +galleryHtml
+
+    +'<section id="bf-rsvp"><div class="bf-bg bf-kb2" style="background-image:url('+BRF_IMG.valley+');background-position:center 75%"></div><div class="bf-shadeL"></div><div class="bf-mist"></div>'
+    +'<div class="bf-pad bf-rel bf-reveal"><div class="bf-eyebrow" style="color:#2e7fa8">RSVP</div>'
+    +'<h2 class="bf-title bf-hindi" style="font-size:34px">बर्फ़ पर अपना निशान लगाएँ</h2>'
+    +'<p class="bf-lead">Please reply for each function separately.</p>'
+    +'<div id="bf-rsvpList">'+rsvpHtml+'</div>'
+    +'<input id="bf-guestName" type="text" placeholder="Your name" autocomplete="name">'
+    +'<br><a class="bf-wa-btn" id="bf-waBtn" href="#" target="_blank" rel="noopener">Send RSVP on WhatsApp</a>'
+    +'</div></section>'
+
+    +'<section id="bf-map"><div class="bf-bg bf-kb" style="background-image:url('+BRF_IMG.palace+');background-position:center 25%"></div><div class="bf-shadeL"></div>'
+    +'<div class="bf-pad bf-rel bf-reveal" style="padding-left:0;padding-right:0"><div class="bf-eyebrow" style="color:#2e7fa8">Venue</div>'
+    +'<h2 class="bf-title">'+esc(venueTitle)+'</h2>'
+    +'<div class="bf-map-frame"><iframe title="'+esc(venueTitle)+' map" loading="lazy" src="https://www.google.com/maps?q='+encodeURIComponent(mapEmbedQ)+'&output=embed"></iframe></div>'
+    +'<a class="bf-dir-btn" href="'+esc(mapHref(mapQ))+'" target="_blank" rel="noopener">Get Directions</a>'
+    +'</div></section>'
+
+    +'<section id="bf-thanks"><div class="bf-bg bf-kb2" style="background-image:url('+BRF_IMG.palace+')"></div><div class="bf-shade"></div><div class="bf-mist"></div>'
+    +'<div class="bf-pad bf-rel bf-reveal" style="color:#fff;padding-top:110px;padding-bottom:110px">'
+    +'<h2 class="bf-title" style="color:#fff;font-size:48px">Thank You</h2>'
+    +'<p class="bf-hindi" style="font-size:26px;margin:10px 0 0">धन्यवाद</p>'
+    +'<p class="bf-script" style="font-size:40px;margin:22px 0 0;white-space:nowrap">'+esc(groom)+' &amp; '+esc(bride)+'</p>'
+    +(hashtag?'<div class="bf-hashtag">'+esc(hashtag)+'</div>':'')
+    +'</div></section>'
+    +'</div><div id="bf-lightbox"><img id="bf-lightImg" alt="Gallery photo"></div>';
+
+  const $b=(s,r=document)=>r.querySelector(s), $$b=(s,r=document)=>[...r.querySelectorAll(s)];
+
+  $$b('.bf-peak').forEach(d=>{
+    d.addEventListener('click',ev=>{if(!ev.target.closest('a'))d.classList.toggle('bf-open');});
+  });
+  const lb=$b('#bf-lightbox');
+  $$b('.bf-g-item').forEach(b=>{
+    b.addEventListener('click',()=>{$b('#bf-lightImg').src=b.querySelector('img').src;lb.classList.add('bf-show');});
+  });
+  lb.addEventListener('click',()=>lb.classList.remove('bf-show'));
+
+  const answers={};
+  const upd=()=>{
+    const name=$b('#bf-guestName').value.trim();
+    const lines=['Namaste, I am '+(name||'...')+'. My RSVP for '+groom+' & '+bride+"'s wedding:"];
+    events.forEach(e=>lines.push(e.name+': '+(answers[e.name]||'—')));
+    const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    $b('#bf-waBtn').href=waNum
+      ? (isMobile?'whatsapp://send?phone='+waNum+'&text='+encodeURIComponent(lines.join('\n'))
+                 :'https://wa.me/'+waNum+'?text='+encodeURIComponent(lines.join('\n')))
+      : 'https://wa.me/?text='+encodeURIComponent(lines.join('\n'));
+  };
+  $$b('.bf-rsvp-row').forEach(r=>{
+    const name=r.dataset.name, yes=r.querySelector('.bf-yes'), no=r.querySelector('.bf-no'), banner=r.querySelector('.bf-no-banner');
+    yes.addEventListener('click',()=>{answers[name]='Attending';yes.classList.add('bf-sel');no.classList.remove('bf-sel');banner.classList.remove('bf-show');upd();});
+    no.addEventListener('click',()=>{answers[name]="Can't attend";no.classList.add('bf-sel');yes.classList.remove('bf-sel');banner.classList.add('bf-show');upd();});
+  });
+  $b('#bf-guestName').addEventListener('input',upd); upd();
+
+  const target=wdate.getTime();
+  const tick=()=>{
+    let diff=Math.max(0,target-Date.now());
+    const v=[Math.floor(diff/864e5),Math.floor(diff/36e5)%24,Math.floor(diff/6e4)%60,Math.floor(diff/1e3)%60];
+    v.forEach((n,i)=>{const el=document.getElementById('bf-cd'+i); if(el) el.textContent=String(n).padStart(2,'0');});
+  };
+  tick(); setInterval(tick,1000);
+
+  let audioCtx=null,musicOn=false,musicTimer=null;
+  const playTone=(freq,when,dur)=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='sine';o.frequency.value=freq;
+    g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(.07,when+.4);
+    g.gain.exponentialRampToValueAtTime(.0001,when+dur);
+    o.connect(g).connect(audioCtx.destination);o.start(when);o.stop(when+dur);
+  };
+  const startMusic=()=>{
+    try{
+      if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended')audioCtx.resume();
+    }catch(e){return;}
+    musicOn=true;$b('#bf-musicBtn').textContent='♪';
+    const notes=[261.63,329.63,392,523.25,392,329.63];let i=0;
+    const step=()=>{if(!musicOn)return;playTone(notes[i%notes.length],audioCtx.currentTime,2.6);playTone(130.81,audioCtx.currentTime,2.6);i++;musicTimer=setTimeout(step,1400);};
+    step();
+  };
+  const stopMusic=()=>{musicOn=false;clearTimeout(musicTimer);$b('#bf-musicBtn').textContent='✕';};
+  $b('#bf-musicBtn').addEventListener('click',()=>musicOn?stopMusic():startMusic());
+
+  $b('#bf-sunTap').addEventListener('click',()=>{
+    const cover=$b('#bf-cover');
+    cover.classList.add('bf-zoom');startMusic();
+    setTimeout(()=>{
+      cover.classList.add('bf-gone');document.body.classList.add('bf-open');
+      $b('#bf-invite').scrollIntoView({behavior:'smooth'});
+      setTimeout(()=>{cover.remove();const inv=$b('#bf-invite');window.scrollTo(0,inv.getBoundingClientRect().top+scrollY);},1000);
+    },1500);
+  });
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('bf-in');}),{threshold:.12});
+  $$b('.bf-reveal').forEach(el=>io.observe(el));
+  let ticking=false;
+  addEventListener('scroll',()=>{
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(()=>{
+      $$b('.bf-wrap section .bf-bg').forEach(bg=>{
+        const r=bg.parentElement.getBoundingClientRect();
+        if(r.bottom>0&&r.top<innerHeight&&!bg.closest('.bf-peak'))
+          bg.style.translate='0 '+((r.top+r.height/2-innerHeight/2)*-.06)+'px';
+      });ticking=false;
+    });
+  },{passive:true});
+
+  const cv=$b('#bf-snow'),cx=cv.getContext('2d');let W,H,flakes=[];
+  const resize=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;
+    flakes=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.4,s:.4+Math.random()*1.1,ph:Math.random()*6.28}));};
+  resize();addEventListener('resize',resize);
+  (function snow(t){
+    cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.9)';
+    flakes.forEach(f=>{f.y+=f.s;f.x+=Math.sin(t/900+f.ph)*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}
+      cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.29);cx.fill();});
+    requestAnimationFrame(snow);
+  })(0);
+}
+
+
 function build(){
   document.documentElement.classList.remove('nr-loading');
   const selectedDesign = CONFIG.design || 'royal-maroon-gold';
@@ -7152,6 +7548,9 @@ function build(){
 
   } else if (selectedDesign === 'badlon-ke-upar-mandap') {
     buildBadal();
+
+  } else if (selectedDesign === 'barf-pahad-yatra') {
+    buildBarf();
 
   } else if (selectedDesign === 'ivory-gold') {
     buildIvory();
@@ -7276,7 +7675,7 @@ if (slug && !rpbCardLoaded) {
 }
 build();
 /* Royal Palace Book has its own init (rpbInit): skip the old shared countdown/RSVP/canvas/music/open handlers */
-if (document.body.dataset.design === 'royal-palace-book' || document.body.dataset.design === 'lotus-lake-palace' || document.body.dataset.design === 'royal-palace-gate' || document.body.dataset.design === 'shaadi-wala-ghar' || document.body.dataset.design === 'peacock-temple-ghat' || document.body.dataset.design === 'nakshatra-mandap' || document.body.dataset.design === 'nagada-courtyard' || document.body.dataset.design === 'jheel-mahal-film' || document.body.dataset.design === 'badlon-ke-upar-mandap') return;
+if (document.body.dataset.design === 'royal-palace-book' || document.body.dataset.design === 'lotus-lake-palace' || document.body.dataset.design === 'royal-palace-gate' || document.body.dataset.design === 'shaadi-wala-ghar' || document.body.dataset.design === 'peacock-temple-ghat' || document.body.dataset.design === 'nakshatra-mandap' || document.body.dataset.design === 'nagada-courtyard' || document.body.dataset.design === 'jheel-mahal-film' || document.body.dataset.design === 'badlon-ke-upar-mandap' || document.body.dataset.design === 'barf-pahad-yatra') return;
 
 /* countdown */
 (function(){const t=new Date(C.weddingDate).getTime(),p=n=>String(n).padStart(2,'0');
